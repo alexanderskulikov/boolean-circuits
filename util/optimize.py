@@ -37,6 +37,8 @@ def job(args):
         elif tool == 'eslim_from_u2':
             cu = best_circuit(fname, 'u2', n)
             r = tools.eslim(cu, 'b2', T=T, seed=seed) if cu is not None else None
+        elif tool == 'ci':
+            r = tools.circuit_improvement(c, basis, T=T)
         elif tool.startswith('abc_u2:'):
             r = tools.abc_u2(c, tool.split(':', 1)[1], T=T, seed=seed)
         elif tool.startswith('abc_b2:'):
@@ -56,7 +58,7 @@ def job(args):
         return None
 
 
-def make_jobs(funcs, bases, ns, eslim_T, abc_T, rnd):
+def make_jobs(funcs, bases, ns, eslim_T, abc_T, rnd, ci_T=0):
     jobs = []
     for f in funcs:
         for n in ns:
@@ -72,7 +74,11 @@ def make_jobs(funcs, bases, ns, eslim_T, abc_T, rnd):
                             jobs.append((f, b, n, 'abc_u2:dch', abc_T, seed))
                     if eslim_T:
                         jobs.append((f, b, n, 'eslim', eslim_T, seed))
+                    if ci_T:
+                        jobs.append((f, b, n, 'ci', ci_T, seed))
                 else:
+                    if ci_T:
+                        jobs.append((f, b, n, 'ci', ci_T, seed))
                     if eslim_T:
                         jobs.append((f, b, n, 'eslim', eslim_T, seed))
                         if rnd == 0:
@@ -88,6 +94,7 @@ def main():
     ap.add_argument('--rounds', type=int, default=1)
     ap.add_argument('--eslim', type=int, default=120)
     ap.add_argument('--abc-T', type=int, default=30)
+    ap.add_argument('--ci', type=int, default=0, help='circuit_improvement time limit (0 = off)')
     ap.add_argument('--funcs', default=','.join(FUNCTIONS))
     ap.add_argument('--bases', default='b2,u2')
     ap.add_argument('--nmin', type=int, default=2)
@@ -97,7 +104,7 @@ def main():
     bases = a.bases.split(',')
     ns = list(range(a.nmin, a.nmax + 1))
     for rnd in range(a.rounds):
-        jobs = make_jobs(funcs, bases, ns, a.eslim, a.abc_T, rnd)
+        jobs = make_jobs(funcs, bases, ns, a.eslim, a.abc_T, rnd, a.ci)
         # larger n first: they take longest
         jobs.sort(key=lambda j: -j[2])
         print('round %d: %d jobs' % (rnd, len(jobs)), flush=True)

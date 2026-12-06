@@ -207,8 +207,14 @@ def main(funcs):
             for n in range(2, 32):
                 if is_trivial(fname, n):
                     continue
-                c = from_sum(fname, n, blocks)
-                save(c, fname, basis, n, 'compressor tree of best SUM_k blocks + final function')
+                try:
+                    c = from_sum(fname, n, blocks)
+                except AttributeError:  # no final function found in time
+                    c = None
+                if c is not None:
+                    save(c, fname, basis, n, 'compressor tree of best SUM_k blocks + final function')
+                    if basis == 'u2':
+                        save(c, fname, 'b2', n, 'U2 compressor tree of best SUM_k blocks + final function')
                 t = threshold_of(fname, n)
                 if t is not None:
                     for where in ('low', 'high'):
@@ -216,8 +222,6 @@ def main(funcs):
                         save(c, fname, basis, n, 'compressor tree with the constant 2^m - %d added, carry out' % t)
                         if basis == 'u2':
                             save(c, fname, 'b2', n, 'U2 compressor tree with constant, carry out')
-                if basis == 'u2':
-                    save(c, fname, 'b2', n, 'U2 compressor tree of best SUM_k blocks + final function')
             if fname == 'sum':
                 blocks = Blocks(basis)  # new blocks may have been saved
 

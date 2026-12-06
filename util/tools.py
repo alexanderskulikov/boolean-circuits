@@ -112,3 +112,27 @@ def eslim(c, basis, T=60, seed=None, extra=(), timeout=None):
         return r
     finally:
         shutil.rmtree(d, ignore_errors=True)
+
+
+CI_PY = os.environ.get('CI_PY', HOME + '/github/circuit_improvement/venv/bin/python')
+CI_RUNNER = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ci_runner.py')
+
+
+def circuit_improvement(c, basis, T=120, speed='easy', timeout=None):
+    """SAT-based circuit local improvement (github.com/alexanderskulikov/circuit_improvement)."""
+    d = _tmpdir()
+    try:
+        inp = os.path.join(d, 'in.bench')
+        out = os.path.join(d, 'out.bench')
+        if basis == 'u2' and not c.is_aig():
+            c = xor_to_and(c)
+        write_bench(c, inp)
+        _run([CI_PY, CI_RUNNER, inp, out, 'aig' if basis == 'u2' else 'xaig', speed, str(T)], d,
+             timeout or (2 * T + 120))
+        if not os.path.exists(out):
+            return None
+        r = read_bench(out)
+        r.output_names = c.output_names
+        return r
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
