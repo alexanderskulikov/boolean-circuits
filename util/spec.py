@@ -1,0 +1,52 @@
+"""Specifications of the symmetric functions.
+
+A symmetric function of n inputs is given by, for each output, its value on
+inputs with exactly c ones, c = 0..n.
+"""
+
+FUNCTIONS = ['majority', 'mod3', 'sort', 'sum', 'threshold2', 'threshold3', 'exact2', 'exact3']
+BASES = ['b2', 'u2']
+NS = list(range(2, 32))
+
+
+def num_sum_bits(n):
+    return n.bit_length()  # ceil(log2(n + 1))
+
+
+def spec(fname, n):
+    """List of outputs; each output is a list of n+1 values (by count of ones)."""
+    cs = range(n + 1)
+    if fname == 'majority':
+        return [[int(2 * c > n) for c in cs]]
+    if fname == 'mod3':
+        return [[int(c % 3 == 0) for c in cs]]
+    if fname == 'sum':
+        return [[(c >> j) & 1 for c in cs] for j in range(num_sum_bits(n))]
+    if fname == 'sort':
+        # outputs y1 <= y2 <= ... <= yn: the input bits sorted ascending
+        return [[int(c >= n + 1 - i) for c in cs] for i in range(1, n + 1)]
+    if fname.startswith('threshold'):
+        k = int(fname[len('threshold'):])
+        return [[int(c >= k) for c in cs]]
+    if fname.startswith('exact'):
+        k = int(fname[len('exact'):])
+        return [[int(c == k) for c in cs]]
+    raise ValueError(fname)
+
+
+def output_names(fname, n):
+    if fname == 'sum':
+        return ['s%d' % j for j in range(num_sum_bits(n))]
+    if fname == 'sort':
+        return ['y%d' % i for i in range(1, n + 1)]
+    return ['y']
+
+
+def is_trivial(fname, n):
+    """Some output is constant or equal to an input (no gates needed or
+    impossible to write as a circuit)."""
+    return any(len(set(o)) == 1 for o in spec(fname, n))
+
+
+def file_name(fname, basis, n, size):
+    return '%s_%s_n%02d_size%d.bench' % (fname, basis, n, size)

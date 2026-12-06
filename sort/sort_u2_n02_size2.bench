@@ -1,0 +1,10 @@
+# sort, n = 2, basis U2, size 2 (NOT gates are free)
+# source: circuit-synthesis/codex/truth_table_library/solutions/eda_bit_sorter_zeros_low_n2/truth_truth_compress2rs_1_2.bench
+INPUT(x1)
+INPUT(x2)
+OUTPUT(y1)
+OUTPUT(y2)
+g1 = AND(x1, x2)
+g2 = NOR(x1, x2)
+y1 = BUFF(g1)
+y2 = NOT(g2)

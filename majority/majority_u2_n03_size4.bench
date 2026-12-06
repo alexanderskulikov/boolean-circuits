@@ -1,0 +1,12 @@
+# majority, n = 3, basis U2, size 4 (NOT gates are free)
+# source: circuit_improvement/circuits/maj/maj03_size4.ckt
+INPUT(x1)
+INPUT(x2)
+INPUT(x3)
+OUTPUT(y)
+g1 = NOR(x1, x2)
+g1_n = NOT(g1)
+g2 = AND(x3, g1_n)
+g3 = AND(x1, x2)
+g4 = NOR(g2, g3)
+y = NOT(g4)

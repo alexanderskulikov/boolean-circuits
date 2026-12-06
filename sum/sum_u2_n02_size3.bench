@@ -1,0 +1,11 @@
+# sum, n = 2, basis U2, size 3 (NOT gates are free)
+# source: circuit-synthesis/codex/truth_table_library/solutions/eda_popcount_n2/truth_truth_compress2rs_2_3.bench
+INPUT(x1)
+INPUT(x2)
+OUTPUT(s0)
+OUTPUT(s1)
+g1 = NOR(x1, x2)
+g2 = AND(x1, x2)
+g3 = NOR(g1, g2)
+s0 = BUFF(g3)
+s1 = BUFF(g2)

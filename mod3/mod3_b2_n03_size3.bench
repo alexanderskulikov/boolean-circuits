@@ -1,0 +1,10 @@
+# mod3, n = 3, basis B2, size 3 (NOT gates are free)
+# source: circuit_improvement/circuits/mod3/mod3_3_0_size3.ckt
+INPUT(x1)
+INPUT(x2)
+INPUT(x3)
+OUTPUT(y)
+g1 = XOR(x1, x2)
+g2 = XOR(x2, x3)
+g3 = NOR(g1, g2)
+y = BUFF(g3)

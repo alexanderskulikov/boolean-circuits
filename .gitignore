@@ -1,0 +1,4 @@
+.venv/
+work/
+util/.store.lock
+__pycache__/

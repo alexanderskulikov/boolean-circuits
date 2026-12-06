@@ -1,0 +1,7 @@
+# exact2, n = 2, basis U2, size 1 (NOT gates are free)
+# source: circuit_improvement/circuits/ex/ex2_2_size1.ckt
+INPUT(x1)
+INPUT(x2)
+OUTPUT(y)
+g1 = AND(x1, x2)
+y = BUFF(g1)

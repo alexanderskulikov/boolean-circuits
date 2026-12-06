@@ -1,0 +1,7 @@
+# mod3, n = 2, basis B2, size 1 (NOT gates are free)
+# source: exact synthesis (SAT)
+INPUT(x1)
+INPUT(x2)
+OUTPUT(y)
+g1 = NOR(x1, x2)
+y = BUFF(g1)

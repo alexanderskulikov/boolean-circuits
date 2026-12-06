@@ -1,0 +1,222 @@
+{
+ "exact2 b2 2": {
+  "lower_bound": 1,
+  "optimal": true,
+  "size": 1
+ },
+ "exact2 b2 3": {
+  "lower_bound": 4,
+  "optimal": true,
+  "size": 4
+ },
+ "exact2 b2 4": {
+  "lower_bound": 6,
+  "optimal": true,
+  "size": 6
+ },
+ "exact2 u2 2": {
+  "lower_bound": 1,
+  "optimal": true,
+  "size": 1
+ },
+ "exact2 u2 3": {
+  "lower_bound": 6,
+  "optimal": true,
+  "size": 6
+ },
+ "exact2 u2 4": {
+  "lower_bound": 8,
+  "optimal": false,
+  "size": 9
+ },
+ "exact3 b2 3": {
+  "lower_bound": 2,
+  "optimal": true,
+  "size": 2
+ },
+ "exact3 b2 4": {
+  "lower_bound": 7,
+  "optimal": true,
+  "size": 7
+ },
+ "exact3 u2 3": {
+  "lower_bound": 2,
+  "optimal": true,
+  "size": 2
+ },
+ "exact3 u2 4": {
+  "lower_bound": 8,
+  "optimal": false,
+  "size": 9
+ },
+ "majority b2 2": {
+  "lower_bound": 1,
+  "optimal": true,
+  "size": 1
+ },
+ "majority b2 3": {
+  "lower_bound": 4,
+  "optimal": true,
+  "size": 4
+ },
+ "majority b2 4": {
+  "lower_bound": 7,
+  "optimal": true,
+  "size": 7
+ },
+ "majority u2 2": {
+  "lower_bound": 1,
+  "optimal": true,
+  "size": 1
+ },
+ "majority u2 3": {
+  "lower_bound": 4,
+  "optimal": true,
+  "size": 4
+ },
+ "majority u2 4": {
+  "lower_bound": 7,
+  "optimal": true,
+  "size": 7
+ },
+ "mod3 b2 2": {
+  "lower_bound": 1,
+  "optimal": true,
+  "size": 1
+ },
+ "mod3 b2 3": {
+  "lower_bound": 3,
+  "optimal": true,
+  "size": 3
+ },
+ "mod3 b2 4": {
+  "lower_bound": 7,
+  "optimal": true,
+  "size": 7
+ },
+ "mod3 u2 2": {
+  "lower_bound": 1,
+  "optimal": true,
+  "size": 1
+ },
+ "mod3 u2 3": {
+  "lower_bound": 5,
+  "optimal": true,
+  "size": 5
+ },
+ "mod3 u2 4": {
+  "lower_bound": 8,
+  "optimal": false,
+  "size": null
+ },
+ "sort b2 2": {
+  "lower_bound": 2,
+  "optimal": true,
+  "size": 2
+ },
+ "sort b2 3": {
+  "lower_bound": 6,
+  "optimal": true,
+  "size": 6
+ },
+ "sort b2 4": {
+  "lower_bound": 9,
+  "optimal": false,
+  "size": 10
+ },
+ "sort u2 2": {
+  "lower_bound": 2,
+  "optimal": true,
+  "size": 2
+ },
+ "sort u2 3": {
+  "lower_bound": 6,
+  "optimal": true,
+  "size": 6
+ },
+ "sort u2 4": {
+  "lower_bound": 10,
+  "optimal": true,
+  "size": 10
+ },
+ "sum b2 2": {
+  "lower_bound": 2,
+  "optimal": true,
+  "size": 2
+ },
+ "sum b2 3": {
+  "lower_bound": 5,
+  "optimal": true,
+  "size": 5
+ },
+ "sum b2 4": {
+  "lower_bound": 8,
+  "optimal": false,
+  "size": 9
+ },
+ "sum u2 2": {
+  "lower_bound": 3,
+  "optimal": true,
+  "size": 3
+ },
+ "sum u2 3": {
+  "lower_bound": 7,
+  "optimal": true,
+  "size": 7
+ },
+ "sum u2 4": {
+  "lower_bound": 10,
+  "optimal": false,
+  "size": 13
+ },
+ "threshold2 b2 2": {
+  "lower_bound": 1,
+  "optimal": true,
+  "size": 1
+ },
+ "threshold2 b2 3": {
+  "lower_bound": 4,
+  "optimal": true,
+  "size": 4
+ },
+ "threshold2 b2 4": {
+  "lower_bound": 7,
+  "optimal": true,
+  "size": 7
+ },
+ "threshold2 u2 2": {
+  "lower_bound": 1,
+  "optimal": true,
+  "size": 1
+ },
+ "threshold2 u2 3": {
+  "lower_bound": 4,
+  "optimal": true,
+  "size": 4
+ },
+ "threshold2 u2 4": {
+  "lower_bound": 7,
+  "optimal": true,
+  "size": 7
+ },
+ "threshold3 b2 3": {
+  "lower_bound": 2,
+  "optimal": true,
+  "size": 2
+ },
+ "threshold3 b2 4": {
+  "lower_bound": 7,
+  "optimal": true,
+  "size": 7
+ },
+ "threshold3 u2 3": {
+  "lower_bound": 2,
+  "optimal": true,
+  "size": 2
+ },
+ "threshold3 u2 4": {
+  "lower_bound": 7,
+  "optimal": true,
+  "size": 7
+ }
+}
