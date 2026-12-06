@@ -19,29 +19,31 @@ from store import save  # noqa: E402
 from spec import is_trivial  # noqa: E402
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'sorting_networks.json')
+# m -> list of networks (all networks of the list, any depth)
 NETS = {int(k): v for k, v in json.load(open(DATA)).items()}
-NETS[2] = [[0, 1]]
+NETS[2] = [[[0, 1]]]
 
 
-def sorted_wires(n, m, ones):
+def sorted_wires(n, m, ones, net):
     """Sort n inputs with the m-input network; `ones` of the extra inputs are
     constant 1, the others constant 0.  Returns (circuit, wires ascending of
     the n real inputs)."""
     c = XAIG(n)
     zeros = m - n - ones
     w = [0] * zeros + c.inputs() + [1] * ones
-    for a, b in NETS[m]:
+    for a, b in net:
         lo, hi = c.AND(w[a], w[b]), c.OR(w[a], w[b])
         w[a], w[b] = lo, hi
     return c, w[zeros:zeros + n]
 
 
 def candidates(fname, n):
-    for m in range(n, 33):
-        if m not in NETS:
-            continue
+    for m in range(n, min(n + 8, 41)):
+      if m not in NETS:
+        continue
+      for net in NETS[m]:
         for ones in range(0, m - n + 1):
-            c, y = sorted_wires(n, m, ones)
+            c, y = sorted_wires(n, m, ones, net)
             # y[i] = y_{i+1} = [count >= n - i]
             ge = {n - i: y[i] for i in range(n)}
             if fname == 'sort':
@@ -56,7 +58,41 @@ def candidates(fname, n):
             else:
                 return
             yield c.cleanup(), 'sorting network (%d comparators for %d inputs, %d inputs fixed)' % (
-                len(NETS[m]), m, m - n)
+                len(net), m, m - n)
+
+
+def insertion_candidates(fname, n):
+    """Pruned network on m < n inputs keeping the wires Th_1..Th_K, then the
+    remaining inputs are inserted one by one:
+    Th_t <- Th_t | (Th_{t-1} & x)."""
+    if fname.startswith('threshold'):
+        k = int(fname[-1])
+        K = k
+    elif fname.startswith('exact'):
+        k = int(fname[-1])
+        K = k + 1
+    else:
+        return
+    for m in range(max(K, n - 4), n):
+        if m not in NETS:
+            continue
+        for net in NETS[m]:
+            for ones in range(0, 1):
+                c = XAIG(n)
+                xs = c.inputs()
+                w = list(xs[:m])
+                for a, b in net:
+                    w[a], w[b] = c.AND(w[a], w[b]), c.OR(w[a], w[b])
+                th = [1] + [w[m - t] for t in range(1, K + 1)]  # th[t] = [count >= t]
+                for x in xs[m:]:
+                    for t in range(K, 0, -1):
+                        th[t] = c.OR(th[t], c.AND(th[t - 1], x))
+                if fname.startswith('threshold'):
+                    c.outputs = [th[k]]
+                else:
+                    c.outputs = [c.AND(th[k], 1 ^ th[k + 1])]
+                yield c.cleanup(), 'sorting network (%d comparators, %d inputs) pruned to Th1..Th%d, ' \
+                    'then %d inputs inserted' % (len(net), m, K, n - m)
 
 
 def main():
@@ -65,7 +101,7 @@ def main():
             if is_trivial(fname, n):
                 continue
             best = None
-            for c, src in candidates(fname, n):
+            for c, src in list(candidates(fname, n)) + list(insertion_candidates(fname, n)):
                 if best is None or c.size() < best[0].size():
                     best = (c, src)
             if best:

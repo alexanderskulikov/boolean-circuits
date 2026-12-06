@@ -172,6 +172,34 @@ def from_split_sums(fname, n, blocks, parts):
     return c.cleanup()
 
 
+def threshold_const(t, n, blocks, where='low'):
+    """[c >= t] as the carry out of c + K, K = 2^m - t (constant bits are
+    added to the columns of the compressor tree and propagated)."""
+    m = num_sum_bits(n)
+    K = (1 << m) - t
+    c = XAIG(n)
+    cols = [list(c.inputs())]
+    for j in range(m):
+        if (K >> j) & 1:
+            while len(cols) <= j:
+                cols.append([])
+            if where == 'low':
+                cols[j].insert(0, 1)
+            else:
+                cols[j].append(1)
+    bits = compress(c, cols, blocks)
+    c.outputs = [bits[m] if len(bits) > m else 0]
+    return c.cleanup()
+
+
+def threshold_of(fname, n):
+    if fname == 'majority':
+        return n // 2 + 1
+    if fname.startswith('threshold'):
+        return int(fname[-1])
+    return None
+
+
 def main(funcs):
     for basis in ('b2', 'u2'):
         blocks = Blocks(basis)
@@ -181,6 +209,13 @@ def main(funcs):
                     continue
                 c = from_sum(fname, n, blocks)
                 save(c, fname, basis, n, 'compressor tree of best SUM_k blocks + final function')
+                t = threshold_of(fname, n)
+                if t is not None:
+                    for where in ('low', 'high'):
+                        c = threshold_const(t, n, blocks, where)
+                        save(c, fname, basis, n, 'compressor tree with the constant 2^m - %d added, carry out' % t)
+                        if basis == 'u2':
+                            save(c, fname, 'b2', n, 'U2 compressor tree with constant, carry out')
                 if basis == 'u2':
                     save(c, fname, 'b2', n, 'U2 compressor tree of best SUM_k blocks + final function')
             if fname == 'sum':
