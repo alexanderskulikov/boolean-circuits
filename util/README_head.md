@@ -20,17 +20,17 @@ $$s = x_1 + x_2 + \dotsb + x_n .$$
 
 | function | folder | outputs | definition |
 |---|---|---|---|
-| $\mathrm{MAJ}_n$ | `majority` | 1 | $[s > n/2]$ (for even $n$, a tie gives 0) |
-| $\mathrm{MOD3}_n$ | `mod3` | 1 | $[s \equiv 0 \pmod 3]$ |
-| $\mathrm{SORT}_n$ | `sort` | $n$ | the input bits sorted ascending: $y_i = [s \ge n+1-i]$, so $y_1 \le \dotsb \le y_n$ |
-| $\mathrm{SUM}_n$ | `sum` | $\lceil \log_2(n+1) \rceil$ | the binary representation of $s$; output $s_j$ is bit $j$ ($s_0$ is the least significant) |
+| $\mathrm{MAJ}$ | `majority` | 1 | $[s > n/2]$ (for even $n$, a tie gives 0) |
+| $\mathrm{MOD}_3$ | `mod3` | 1 | $[s \equiv 0 \pmod 3]$ |
+| $\mathrm{SORT}$ | `sort` | $n$ | the input bits sorted ascending: $y_i = [s \ge n+1-i]$, so $y_1 \le \dotsb \le y_n$ |
+| $\mathrm{SUM}$ | `sum` | $\lceil \log_2(n+1) \rceil$ | the binary representation of $s$; output $s_j$ is bit $j$ ($s_0$ is the least significant) |
 | $\mathrm{THR}_2$ | `threshold2` | 1 | $[s \ge 2]$ |
 | $\mathrm{THR}_3$ | `threshold3` | 1 | $[s \ge 3]$ |
 | $\mathrm{EXACT}_2$ | `exact2` | 1 | $[s = 2]$ |
 | $\mathrm{EXACT}_3$ | `exact3` | 1 | $[s = 3]$ |
 
 MAJ, SORT and SUM are defined as in [arXiv:2412.14933](https://arxiv.org/abs/2412.14933);
-MOD3 is $\mathrm{MOD}_n^{3,0}$ of [arXiv:2102.12579](https://arxiv.org/abs/2102.12579).
+$\mathrm{MOD}_3$ is $\mathrm{MOD}_n^{3,0}$ of [arXiv:2102.12579](https://arxiv.org/abs/2102.12579).
 For $n = 2$, $\mathrm{THR}_3$ and $\mathrm{EXACT}_3$ are the constant 0,
 so those files are missing.
 
