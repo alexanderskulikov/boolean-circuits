@@ -16,7 +16,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from xaig import XAIG  # noqa: E402
 from store import save  # noqa: E402
-from spec import is_trivial  # noqa: E402
+from spec import is_trivial, NMAX  # noqa: E402
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'sorting_networks.json')
 # m -> list of networks (all networks of the list, any depth)
@@ -38,7 +38,7 @@ def sorted_wires(n, m, ones, net):
 
 
 def candidates(fname, n):
-    for m in range(n, min(n + 8, 41)):
+    for m in range(n, min(n + 8, max(NETS) + 1)):
       if m not in NETS:
         continue
       for net in NETS[m]:
@@ -97,7 +97,7 @@ def insertion_candidates(fname, n):
 
 def main():
     for fname in ['sort', 'majority', 'threshold2', 'threshold3', 'exact2', 'exact3']:
-        for n in range(2, 32):
+        for n in range(2, NMAX + 1):
             if is_trivial(fname, n):
                 continue
             best = None

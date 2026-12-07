@@ -98,7 +98,7 @@ def main():
     ap.add_argument('--funcs', default=','.join(FUNCTIONS))
     ap.add_argument('--bases', default='b2,u2')
     ap.add_argument('--nmin', type=int, default=2)
-    ap.add_argument('--nmax', type=int, default=31)
+    ap.add_argument('--nmax', type=int, default=63)
     a = ap.parse_args()
     funcs = a.funcs.split(',')
     bases = a.bases.split(',')

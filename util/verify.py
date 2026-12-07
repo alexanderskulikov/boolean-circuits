@@ -1,7 +1,9 @@
 """Exhaustive verification of a circuit against a symmetric specification.
 
-All 2^n inputs are simulated, 64 per machine word, in chunks of 2^CHUNK
-inputs, so this works for n up to 31 (n = 31 takes several seconds).
+For n < 26 all 2^n inputs are simulated, 64 per machine word, in chunks of
+2^CHUNK inputs.  For larger n (up to 63) the check is exact with BDDs: the
+specification of a symmetric function has a BDD of O(n^2) nodes, the BDDs of
+the gates are built in order x1..xn and the outputs are compared.
 
 Usage: python verify.py file.bench [file.bench ...]
 The function, basis and n are read from the file name
@@ -108,13 +110,67 @@ def expected_chunk(table, n, b, high):
     return np.packbits(bits, bitorder='little').view(np.uint64)
 
 
+def check_bdd(c, tables):
+    """Exact check with BDDs (variable order x1..xn).  A symmetric function
+    has a BDD with O(n^2) nodes; the circuit's gates are built one by one and
+    the outputs are compared with the specification (canonical BDDs)."""
+    from dd.autoref import BDD
+    n = c.n
+    bdd = BDD()
+    names = ['x%d' % i for i in range(1, n + 1)]
+    bdd.declare(*names)
+    val = {0: bdd.false}
+    for i in range(1, n + 1):
+        val[i] = bdd.var(names[i - 1])
+    live = c.reachable()
+    fan = {}
+    for v in range(n + 1, len(c.nodes)):
+        if v in live:
+            _, a, b = c.nodes[v]
+            fan[a >> 1] = fan.get(a >> 1, 0) + 1
+            fan[b >> 1] = fan.get(b >> 1, 0) + 1
+    for l in c.outputs:
+        fan[l >> 1] = fan.get(l >> 1, 0) + 1
+
+    def get(l):
+        x = val[l >> 1]
+        return ~x if l & 1 else x
+
+    for v in range(n + 1, len(c.nodes)):
+        if v not in live:
+            continue
+        k, a, b = c.nodes[v]
+        x, y = get(a), get(b)
+        val[v] = (x & y) if k == AND else bdd.apply('xor', x, y)
+        for l in (a, b):
+            w = l >> 1
+            fan[w] -= 1
+            if fan[w] == 0 and w > n:
+                del val[w]
+    for j, (l, t) in enumerate(zip(c.outputs, tables)):
+        # spec: level i, count so far cnt -> value
+        row = [bdd.true if t[cnt] else bdd.false for cnt in range(n + 1)]
+        for i in range(n, 0, -1):
+            xi = bdd.var(names[i - 1])
+            row = [bdd.ite(xi, row[cnt + 1], row[cnt]) for cnt in range(i)]
+        if get(l) != row[0]:
+            return False, 'output %d differs (BDD)' % j
+    return True, 'ok'
+
+
+BDD_FROM = 26
+
+
 def check(c, fname, n, verbose=False):
-    """True iff c computes fname on n inputs.  Returns (ok, message)."""
+    """True iff c computes fname on n inputs.  Returns (ok, message).
+    Exhaustive simulation for n < BDD_FROM, BDDs otherwise."""
     tables = spec(fname, n)
     if c.n != n:
         return False, 'circuit has %d inputs, expected %d' % (c.n, n)
     if len(c.outputs) != len(tables):
         return False, 'circuit has %d outputs, expected %d' % (len(c.outputs), len(tables))
+    if n >= BDD_FROM:
+        return check_bdd(c, tables)
     b = min(n, CHUNK)
     for high in range(1 << (n - b)):
         got = simulate_chunk(c, b, high)

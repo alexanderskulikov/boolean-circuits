@@ -12,7 +12,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from xaig import read_any  # noqa: E402
-from spec import FUNCTIONS, spec  # noqa: E402
+from spec import FUNCTIONS, spec, NMAX  # noqa: E402
 from verify import check  # noqa: E402
 from store import save  # noqa: E402
 
@@ -23,7 +23,7 @@ def identify(c):
     """Yield (fname, circuit with outputs in the right order)."""
     n = c.n
     for f in FUNCTIONS:
-        if n < 2 or n > 31:
+        if n < 2 or n > NMAX:
             continue
         m = len(spec(f, n))
         if m != len(c.outputs):
@@ -53,7 +53,7 @@ def import_path(path):
     except Exception as e:  # noqa: BLE001
         print('skip %s: %s' % (path, e), file=sys.stderr)
         return
-    if not 2 <= c.n <= 31 or c.size() > 2000:
+    if not 2 <= c.n <= NMAX or c.size() > 2000:
         return
     for f, d in identify(c):
         save_both(d, f, c.n, os.path.relpath(path, os.path.expanduser('~/github')))

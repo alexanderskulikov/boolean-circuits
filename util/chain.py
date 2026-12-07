@@ -294,7 +294,7 @@ def build(lib, n, plan):
     return c
 
 
-def run(fname, basis, max_mid=2, timeout=20, N=31):
+def run(fname, basis, max_mid=2, timeout=20, N=63):
     lib = Library(fname, basis, timeout=timeout)
     print('%s %s: %d encodings' % (fname, basis, len(lib.encs)), flush=True)
     res = best_chains(lib, N, max_mid=max_mid)

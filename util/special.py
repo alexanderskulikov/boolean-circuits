@@ -64,7 +64,7 @@ def th2(c, lits):
 
 
 def main():
-    for n in range(3, 32):
+    for n in range(3, NMAX + 1):
         c = XAIG(n)
         c.outputs = [th2(c, c.inputs())]
         src = 'grid construction, cost %d' % th2_cost(n)[0]

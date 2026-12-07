@@ -11,7 +11,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from xaig import XAIG  # noqa: E402
-from spec import spec, num_sum_bits, FUNCTIONS, is_trivial  # noqa: E402
+from spec import spec, num_sum_bits, FUNCTIONS, is_trivial, NMAX  # noqa: E402
 from store import best_circuit, save  # noqa: E402
 from exact import minimize  # noqa: E402
 
@@ -201,10 +201,10 @@ def threshold_of(fname, n):
 
 
 def main(funcs):
-    for basis in ('b2', 'u2'):
+    for basis in os.environ.get('BASES', 'b2,u2').split(','):
         blocks = Blocks(basis)
         for fname in funcs:
-            for n in range(2, 32):
+            for n in range(2, NMAX + 1):
                 if is_trivial(fname, n):
                     continue
                 try:

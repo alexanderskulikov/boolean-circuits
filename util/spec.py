@@ -6,7 +6,8 @@ inputs with exactly c ones, c = 0..n.
 
 FUNCTIONS = ['majority', 'mod3', 'sort', 'sum', 'threshold2', 'threshold3', 'exact2', 'exact3']
 BASES = ['b2', 'u2']
-NS = list(range(2, 32))
+NMAX = 63
+NS = list(range(2, NMAX + 1))
 
 
 def num_sum_bits(n):

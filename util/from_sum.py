@@ -16,7 +16,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from xaig import XAIG  # noqa: E402
-from spec import spec, is_trivial, num_sum_bits  # noqa: E402
+from spec import spec, is_trivial, num_sum_bits, NMAX  # noqa: E402
 from store import best_circuit, save  # noqa: E402
 from exact import minimize  # noqa: E402
 
@@ -36,7 +36,7 @@ def final(rows_key, m, basis):
 def derive(f, n, basis, sums):
     table = spec(f, n)[0]
     best = None
-    for N in range(n, 32):
+    for N in range(n, NMAX + 1):
         S = sums.get(N)
         if S is None:
             continue
@@ -62,9 +62,9 @@ def derive(f, n, basis, sums):
 
 def main(funcs):
     for basis in ('b2', 'u2'):
-        sums = {N: best_circuit('sum', basis, N) for N in range(2, 32)}
+        sums = {N: best_circuit('sum', basis, N) for N in range(2, NMAX + 1)}
         for f in funcs:
-            for n in range(2, 32):
+            for n in range(2, NMAX + 1):
                 if is_trivial(f, n):
                     continue
                 r = derive(f, n, basis, sums)

@@ -24,6 +24,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from xaig import XAIG  # noqa: E402
 from store import best_circuit, save  # noqa: E402
+from spec import NMAX  # noqa: E402
 
 PMAX = 7
 TH3 = {}
@@ -178,7 +179,7 @@ def build(c, lits, need_or, basis):
 
 def main():
     for basis in ('b2', 'u2'):
-        for n in range(3, 32):
+        for n in range(3, NMAX + 1):
             co, plan = cost(n, False, basis)
             c = XAIG(n)
             _, t = build(c, c.inputs(), False, basis)
