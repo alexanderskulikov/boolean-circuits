@@ -34,7 +34,14 @@ def table():
     return '\n'.join(out)
 
 
+def plots():
+    rows = ['| b2 | u2 |', '|---|---|']
+    for f in FUNCTIONS:
+        rows.append('| ![%s b2](%s/%s_b2.png) | ![%s u2](%s/%s_u2.png) |' % (f, f, f, f, f, f))
+    return '\n'.join(rows)
+
+
 if __name__ == '__main__':
     with open(os.path.join(REPO, 'README.md'), 'w') as f:
-        f.write(HEAD.replace('{{TABLE}}', table()))
+        f.write(HEAD.replace('{{TABLE}}', table()).replace('{{PLOTS}}', plots()))
     print('README.md written')

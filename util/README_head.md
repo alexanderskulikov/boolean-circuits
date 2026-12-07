@@ -1,7 +1,8 @@
 # Small circuits for symmetric Boolean functions
 
-This repository has the smallest circuits we know for eight symmetric
-functions of n = 2..31 inputs, over two bases:
+This repository collects efficient (small) Boolean circuits for eight
+symmetric functions — majority, MOD3, sorting, summation, two threshold and
+two exact functions — for every $n = 2, \dots, 31$ inputs, over two bases:
 
 * **b2**: all binary Boolean functions (B2); NOT gates are free.
 * **u2**: all binary Boolean functions except XOR and XNOR (U2); NOT gates are
@@ -12,23 +13,40 @@ not counted).
 
 ## Functions
 
-Let c = x1 + ... + xn be the number of ones in the input.
+All eight functions are symmetric: they depend only on the number of ones
+in the input,
 
-| folder | outputs | definition |
-|---|---|---|
-| `majority` | 1 | MAJ_n = [c > n/2] (for even n, a tie gives 0), as in [arXiv:2412.14933](https://arxiv.org/abs/2412.14933) |
-| `mod3` | 1 | MOD3_n = [c ≡ 0 (mod 3)] |
-| `sort` | n | the input bits sorted ascending: y1 ≤ y2 ≤ ... ≤ yn, so y_i = [c ≥ n + 1 − i] (as in arXiv:2412.14933) |
-| `sum` | ⌈log2(n+1)⌉ | the binary representation of c, outputs s0 (least significant bit), s1, ... |
-| `threshold2` | 1 | TH2_n = [c ≥ 2] |
-| `threshold3` | 1 | TH3_n = [c ≥ 3] |
-| `exact2` | 1 | EX2_n = [c = 2] |
-| `exact3` | 1 | EX3_n = [c = 3] |
+$$s = x_1 + x_2 + \dotsb + x_n .$$
 
-The paper arXiv:2412.14933 defines SUM, MAJ and SORT.  The definitions of
-MOD3, the threshold and the exact functions are our assumptions (MOD3 is
-MOD_n^{3,0} of arXiv:2102.12579).  For n = 2, `threshold3` and `exact3` are the
-constant 0, so these files are missing.
+| function | folder | outputs | definition |
+|---|---|---|---|
+| $\operatorname{MAJ}_n$ | `majority` | 1 | $[s > n/2]$ (for even $n$, a tie gives 0) |
+| $\operatorname{MOD3}_n$ | `mod3` | 1 | $[s \equiv 0 \pmod 3]$ |
+| $\operatorname{SORT}_n$ | `sort` | $n$ | the input bits sorted ascending: $y_i = [s \ge n+1-i]$, so $y_1 \le \dotsb \le y_n$ |
+| $\operatorname{SUM}_n$ | `sum` | $\lceil \log_2(n+1) \rceil$ | the binary representation of $s$; output $s_j$ is bit $j$ ($s_0$ is the least significant) |
+| $\operatorname{THR}_2$ | `threshold2` | 1 | $[s \ge 2]$ |
+| $\operatorname{THR}_3$ | `threshold3` | 1 | $[s \ge 3]$ |
+| $\operatorname{EXACT}_2$ | `exact2` | 1 | $[s = 2]$ |
+| $\operatorname{EXACT}_3$ | `exact3` | 1 | $[s = 3]$ |
+
+MAJ, SORT and SUM are defined as in [arXiv:2412.14933](https://arxiv.org/abs/2412.14933);
+MOD3 is $\operatorname{MOD}_n^{3,0}$ of [arXiv:2102.12579](https://arxiv.org/abs/2102.12579).
+For $n = 2$, $\operatorname{THR}_3$ and $\operatorname{EXACT}_3$ are the constant 0,
+so those files are missing.
+
+## Contributing
+
+Any improvement is welcome!  If you have a smaller circuit for any function,
+$n$ and basis, please open a pull request that replaces the file (with the new
+size in its name).  Please run `python util/verify.py <file>` first: it checks
+the circuit on all $2^n$ inputs and checks the size in the file name.
+
+## Plots
+
+Red points are the sizes below; the gray line is the least-squares fit
+(`util/plot.py` redraws all plots).
+
+{{PLOTS}}
 
 ## Files
 
@@ -91,6 +109,3 @@ CaDiCaL are external).
 * `table.py --verify` re-verifies all stored circuits; `make_readme.py`
   regenerates this file.
 
-## Notes
-
-{{NOTES}}
