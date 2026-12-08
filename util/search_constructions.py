@@ -216,13 +216,30 @@ def identify_outputs(c, source_function, zeros, ones, complement=False):
     for fname in FUNCTIONS:
         if not is_trivial(fname, c.n):
             lookup.setdefault(tuple(tuple(t) for t in spec(fname, c.n)), []).append(fname)
-    for fname in lookup.get(tuple(shifted), []):
-        yield fname, c
-    for lit, table in zip(c.outputs, shifted):
+    # Removing fixed inputs can make high SUM bits or outer SORT wires
+    # constant. Drop these before matching the remaining multi-output map.
+    index_sets = [list(range(len(shifted))),
+                  [i for i, t in enumerate(shifted) if len(set(t)) > 1]]
+    emitted = set()
+    for indices in index_sets:
+        for reverse in (False, True):
+            order = indices[::-1] if reverse else indices
+            for polarity in (0, 1):
+                key = tuple(tuple(x ^ polarity for x in shifted[i]) for i in order)
+                outputs = tuple(c.outputs[i] ^ polarity for i in order)
+                for fname in lookup.get(key, []):
+                    if (fname, outputs) in emitted:
+                        continue
+                    emitted.add((fname, outputs))
+                    d = XAIG(c.n)
+                    all_outputs = d.compose(c, d.inputs())
+                    d.outputs = [all_outputs[i] ^ polarity for i in order]
+                    yield fname, d.cleanup()
+    for index, (lit, table) in enumerate(zip(c.outputs, shifted)):
         for polarity in (0, 1):
             key = (tuple(x ^ polarity for x in table),)
             for fname in lookup.get(key, []):
                 d = XAIG(c.n)
                 d.outputs = d.compose(c, d.inputs())
-                d.outputs = [d.outputs[c.outputs.index(lit)] ^ polarity]
+                d.outputs = [d.outputs[index] ^ polarity]
                 yield fname, d.cleanup()
