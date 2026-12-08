@@ -96,7 +96,7 @@ def insertion_candidates(fname, n):
 
 
 def main():
-    for fname in ['sort', 'majority', 'threshold2', 'threshold3', 'exact2', 'exact3']:
+    for fname in ['sort', 'majority', 'threshold2', 'threshold3', 'threshold4', 'exact2', 'exact3']:
         for n in range(2, NMAX + 1):
             if is_trivial(fname, n):
                 continue

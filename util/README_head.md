@@ -1,8 +1,9 @@
 # Small circuits for symmetric Boolean functions
 
-This repository collects efficient (small) Boolean circuits for eight
-symmetric functions — majority, MOD3, sorting, summation, two threshold and
-two exact functions — for every $n = 2, \dots, 31$ inputs, over two bases:
+This repository collects efficient (small) Boolean circuits for ten
+symmetric functions — majority, MOD3, MOD4, sorting, summation, three
+threshold and two exact functions — for every $n = 2, \dots, 63$ inputs, over
+two bases:
 
 * **b2**: all binary Boolean functions (B2); NOT gates are free.
 * **u2**: all binary Boolean functions except XOR and XNOR (U2); NOT gates are
@@ -13,7 +14,7 @@ not counted).
 
 ## Functions
 
-All eight functions are symmetric: they depend only on the number of ones
+All ten functions are symmetric: they depend only on the number of ones
 in the input,
 
 $$s = x_1 + x_2 + \dotsb + x_n .$$
@@ -22,17 +23,19 @@ $$s = x_1 + x_2 + \dotsb + x_n .$$
 |---|---|---|---|
 | $\mathrm{MAJ}$ | `majority` | 1 | $[s > n/2]$ (for even $n$, a tie gives 0) |
 | $\mathrm{MOD}_3$ | `mod3` | 1 | $[s \equiv 0 \pmod 3]$ |
+| $\mathrm{MOD}_4$ | `mod4` | 1 | $[s \equiv 0 \pmod 4]$ |
 | $\mathrm{SORT}$ | `sort` | $n$ | the input bits sorted ascending: $y_i = [s \ge n+1-i]$, so $y_1 \le \dotsb \le y_n$ |
 | $\mathrm{SUM}$ | `sum` | $\lceil \log_2(n+1) \rceil$ | the binary representation of $s$; output $s_j$ is bit $j$ ($s_0$ is the least significant) |
 | $\mathrm{THR}_2$ | `threshold2` | 1 | $[s \ge 2]$ |
 | $\mathrm{THR}_3$ | `threshold3` | 1 | $[s \ge 3]$ |
+| $\mathrm{THR}_4$ | `threshold4` | 1 | $[s \ge 4]$ |
 | $\mathrm{EXACT}_2$ | `exact2` | 1 | $[s = 2]$ |
 | $\mathrm{EXACT}_3$ | `exact3` | 1 | $[s = 3]$ |
 
 MAJ, SORT and SUM are defined as in [arXiv:2412.14933](https://arxiv.org/abs/2412.14933);
 $\mathrm{MOD}_3$ is $\mathrm{MOD}_n^{3,0}$ of [arXiv:2102.12579](https://arxiv.org/abs/2102.12579).
-For $n = 2$, $\mathrm{THR}_3$ and $\mathrm{EXACT}_3$ are the constant 0,
-so those files are missing.
+For $n = 2$, $\mathrm{THR}_3$ and $\mathrm{EXACT}_3$ are the constant 0, and
+for $n \le 3$ so is $\mathrm{THR}_4$, so those files are missing.
 
 ## Contributing
 
@@ -53,8 +56,9 @@ Red points are the sizes below; the gray line is the least-squares fit
 `<function>/<function>_<basis>_nNN_sizeS.bench`, for example
 `sum/sum_b2_n05_size11.bench`.  Inputs are `x1..xn`; outputs are named as in the
 table above.  The first comment lines say where the circuit comes from.
-Every circuit was verified on all 2^n inputs (`util/verify.py`; for n = 31
-this is 2^31 inputs, done in chunks with 64-bit words).
+Every circuit is verified (`util/verify.py`): for n ≤ 25 by simulation on all
+2^n inputs (in chunks with 64-bit words), for larger n by comparing BDDs
+with the specification.
 
 ## Sizes
 
@@ -78,13 +82,17 @@ CaDiCaL are external).
 * `exact.py`, `exact_small.py`: SAT-based exact synthesis (the
   Kojevnikov–Kulikov–Yaroslavtsev encoding with symmetry breaking, CaDiCaL).
   Used for small n and for the building blocks below.
-* `chain.py`: for `mod3`, `threshold2`, `threshold3`, `exact2`.  The count of
-  ones is reduced to a state (c mod 3, or min(c, K)) and passed along a chain
+* `chain.py`: for `mod3`, `mod4`, `threshold2`, `threshold3`, `exact2`.  The count of
+  ones is reduced to a state (c mod 3, c mod 4, or min(c, K)) and passed along a chain
   of blocks on two wires.  Every block (first block on j inputs, middle block
   on 2 wires + k inputs, last block) is found by exact synthesis for every
   encoding of the states by the 4 codes (several codes may encode the same
   state); a dynamic program picks the best chain for each n.  This
-  generalizes the MOD3 construction of arXiv:2102.12579.
+  generalizes the MOD3 construction of arXiv:2102.12579; for `mod4` over B2
+  it gives 2.5n + O(1), the bound of Stockmeyer (1977).
+* `thr4_carries.py`: $s = c_0 + 2S$, where $c_0$ is the parity and $S$ is the
+  number of carries of a chain of full adders, so
+  $\mathrm{THR}_4(x) = \mathrm{THR}_2(\text{carries})$ (about 3.5n in B2).
 * `sumtree.py`: SUM_n as a compressor tree built from the best known SUM_k
   blocks (k ≤ 16), chosen by a dynamic program over column heights; the other
   functions as SUM_n followed by an exactly synthesized function of the count

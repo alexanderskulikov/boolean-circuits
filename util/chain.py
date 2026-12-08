@@ -28,6 +28,7 @@ CACHE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'blocks')
 COUNTERS = {
     # name: (number of states, step(state, add), output(state))
     'mod3': (3, lambda s, a: (s + a) % 3, lambda s: int(s == 0)),
+    'mod4': (4, lambda s, a: (s + a) % 4, lambda s: int(s == 0)),
     'threshold2': (3, lambda s, a: min(s + a, 2), lambda s: int(s >= 2)),
     'threshold3': (4, lambda s, a: min(s + a, 3), lambda s: int(s >= 3)),
     'exact2': (4, lambda s, a: min(s + a, 3), lambda s: int(s == 2)),

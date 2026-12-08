@@ -4,7 +4,7 @@ A symmetric function of n inputs is given by, for each output, its value on
 inputs with exactly c ones, c = 0..n.
 """
 
-FUNCTIONS = ['majority', 'mod3', 'sort', 'sum', 'threshold2', 'threshold3', 'exact2', 'exact3']
+FUNCTIONS = ['majority', 'mod3', 'mod4', 'sort', 'sum', 'threshold2', 'threshold3', 'threshold4', 'exact2', 'exact3']
 BASES = ['b2', 'u2']
 NMAX = 63
 NS = list(range(2, NMAX + 1))
@@ -19,8 +19,9 @@ def spec(fname, n):
     cs = range(n + 1)
     if fname == 'majority':
         return [[int(2 * c > n) for c in cs]]
-    if fname == 'mod3':
-        return [[int(c % 3 == 0) for c in cs]]
+    if fname.startswith('mod'):
+        k = int(fname[len('mod'):])
+        return [[int(c % k == 0) for c in cs]]
     if fname == 'sum':
         return [[(c >> j) & 1 for c in cs] for j in range(num_sum_bits(n))]
     if fname == 'sort':

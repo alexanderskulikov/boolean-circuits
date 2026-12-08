@@ -109,6 +109,66 @@
   "optimal": false,
   "size": null
  },
+ "mod4 b2 2": {
+  "lower_bound": 1,
+  "optimal": true,
+  "size": 1
+ },
+ "mod4 b2 3": {
+  "lower_bound": 2,
+  "optimal": true,
+  "size": 2
+ },
+ "mod4 b2 4": {
+  "lower_bound": 5,
+  "optimal": true,
+  "size": 5
+ },
+ "mod4 b2 5": {
+  "lower_bound": 7,
+  "optimal": false,
+  "size": 10
+ },
+ "mod4 b2 6": {
+  "lower_bound": 8,
+  "optimal": false,
+  "size": 12
+ },
+ "mod4 b2 7": {
+  "lower_bound": 7,
+  "optimal": false,
+  "size": 14
+ },
+ "mod4 u2 2": {
+  "lower_bound": 1,
+  "optimal": true,
+  "size": 1
+ },
+ "mod4 u2 3": {
+  "lower_bound": 2,
+  "optimal": true,
+  "size": 2
+ },
+ "mod4 u2 4": {
+  "lower_bound": 7,
+  "optimal": true,
+  "size": 7
+ },
+ "mod4 u2 5": {
+  "lower_bound": 9,
+  "optimal": false,
+  "size": null
+ },
+ "mod4 u2 6": {
+  "lower_bound": 9,
+  "optimal": false,
+  "size": 22
+ },
+ "mod4 u2 7": {
+  "lower_bound": 8,
+  "optimal": false,
+  "size": 26
+ },
  "sort b2 2": {
   "lower_bound": 2,
   "optimal": true,
@@ -218,5 +278,45 @@
   "lower_bound": 7,
   "optimal": true,
   "size": 7
+ },
+ "threshold4 b2 4": {
+  "lower_bound": 3,
+  "optimal": true,
+  "size": 3
+ },
+ "threshold4 b2 5": {
+  "lower_bound": 7,
+  "optimal": false,
+  "size": 10
+ },
+ "threshold4 b2 6": {
+  "lower_bound": 7,
+  "optimal": false,
+  "size": 14
+ },
+ "threshold4 b2 7": {
+  "lower_bound": 7,
+  "optimal": false,
+  "size": 16
+ },
+ "threshold4 u2 4": {
+  "lower_bound": 3,
+  "optimal": true,
+  "size": 3
+ },
+ "threshold4 u2 5": {
+  "lower_bound": 8,
+  "optimal": false,
+  "size": 10
+ },
+ "threshold4 u2 6": {
+  "lower_bound": 8,
+  "optimal": false,
+  "size": 15
+ },
+ "threshold4 u2 7": {
+  "lower_bound": 8,
+  "optimal": false,
+  "size": 22
  }
 }
