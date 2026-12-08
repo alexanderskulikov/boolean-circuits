@@ -1,5 +1,6 @@
 # majority, n = 9, basis B2, size 23 (NOT gates are free)
 # source: circuit_improvement/circuits/maj/maj09_size23.bench
+# authors: Zachary Wilson (Prompt Solutions LLC), with Claude and a local open-weights model
 INPUT(x1)
 INPUT(x2)
 INPUT(x3)
