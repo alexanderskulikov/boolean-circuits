@@ -54,7 +54,7 @@ are in [Sizes](#sizes), and the linear coefficients they suggest are in
 | $\mathrm{MAJ}$ | b2 | $2.5n - O(1)$ [St77] | $4.5n + o(n)$ [DKKY10] (via $\mathrm{SUM}$) |
 | | u2 | $2.5n - O(1)$ [St77] | $7n + o(n)$ [Zw91] |
 | $\mathrm{MOD}_3$ | b2 | $2.5n - O(1)$ [St77] | $3n - 5 - [n \equiv 0 \pmod 3]$ [KPS22] (conjectured exact [Kn15]) |
-| | u2 | $4n - O(1)$ [Zw91] | $7n + o(n)$ [Zw91] |
+| | u2 | $4n - O(1)$ [Zw91] | $5.5n + O(1)$ [KKY09] |
 | $\mathrm{MOD}_4$ | b2 | $2.5n - O(1)$ [St77] | $2.5n + O(1)$ [St77] |
 | | u2 | $4n - O(1)$ [Zw91] | $5n - 7$ for odd $n$ [Zw91] |
 | $\mathrm{SORT}$ | b2 | $3n - 6$ [KM65, LS73, Se26] | $6.5n + O(\sqrt n)$ [Se26] (via $\mathrm{SUM}$) |
@@ -75,7 +75,8 @@ Notes.
 * $m = \lceil \log_2(n+1) \rceil$ is the number of outputs of $\mathrm{SUM}$.
   [GKL25] proves $4.5n - 2m$ more generally, for adding $n$ bits of arbitrary
   weights into $m$ output bits.  [DKKY10] proves $4.5n + o(n)$ for every
-  symmetric function (and $3n + O(1)$ for $\mathrm{MOD}_3$).
+  symmetric function (and $3n + O(1)$ for $\mathrm{MOD}_3$, first shown in
+  [KKY09]).
 * [St77] proves $2.5n - O(1)$ for $\mathrm{MOD}_k$ for every $k \ge 3$, and for
   $\mathrm{MOD}_4$ this is tight.  For $\mathrm{THR}_k = [s \ge k]$ it gives
   $2n + \min\{k, n - k\} - O(1)$ (as quoted in [Se26]), hence $2.5n - O(1)$
@@ -100,6 +101,12 @@ Notes.
   do not apply to u2.  [KPS22] gives
   $(4.5 - 2^{2 - \lceil \log_2 k \rceil}) n + o(n)$ over b2 for constant
   $k \ge 4$.
+* [KKY09] builds $\mathrm{MOD}_3$ from a chain of blocks, each adding 2 inputs
+  to a 2-wire encoding of $s \bmod 3$ with 11 u2 gates (and 3 inputs with
+  9 b2 gates).  `util/chain.py` searches all such chains (all encodings,
+  exactly synthesized first, middle and last blocks), so the u2 circuits here
+  contain this construction with optimized ends; their sizes are exactly
+  $5.5n - 13 + [n \text{ odd}]/2$ for $7 \le n \le 63$.
 * Knuth [Kn15] conjectured that $C(\mathrm{MOD}_n^{3,r}) = 3n - 5 - [(n + r) \equiv 0 \pmod 3]$
   for $n \ge 3$ and every $r$; the circuits here match it for $r = 0$ and
   $3 \le n \le 63$.
@@ -120,6 +127,7 @@ References.
 * [GKL25] M. Goncharov, A. S. Kulikov, G. Levtsov. Smaller circuits for bit addition. 2025. [arXiv:2509.13966](https://arxiv.org/abs/2509.13966)
 * [IM02] K. Iwama, H. Morizumi. An explicit lower bound of 5n − o(n) for Boolean circuits. *MFCS 2002*, LNCS 2420, 353–364.
 * [KM65] B. M. Kloss, V. A. Malyshev. Complexity bounds for some classes of functions. *Vestnik Moskov. Univ. Ser. 1 Mat. Mekh.* (4):44–51, 1965 (in Russian).
+* [KKY09] A. Kojevnikov, A. S. Kulikov, G. Yaroslavtsev. Finding efficient circuits using SAT-solvers. *SAT 2009*, LNCS 5584, 32–44. [doi:10.1007/978-3-642-02777-2_5](https://doi.org/10.1007/978-3-642-02777-2_5)
 * [Kn15] D. E. Knuth. *The Art of Computer Programming, Vol. 4, Fascicle 6: Satisfiability.* Addison-Wesley, 2015.
 * [KPS22] A. S. Kulikov, D. Pechenev, N. Slezkin. SAT-based circuit local improvement. *MFCS 2022*, LIPIcs 241, 67:1–67:15. [arXiv:2102.12579](https://arxiv.org/abs/2102.12579)
 * [LR01] O. Lachish, R. Raz. Explicit lower bound of 4.5n − o(n) for Boolean circuits. *STOC 2001*, 399–408.
