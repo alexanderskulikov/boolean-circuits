@@ -170,6 +170,22 @@ known).
 
 {{COEFFICIENTS}}
 
+A predicted coefficient above the upper one does not mean that the circuits
+here are larger than the known constructions: the fit extrapolates from
+$n \le 63$, where lower-order terms still matter.  Compared with the explicit
+bounds themselves, the sizes here are smaller for every $n \le 63$:
+$\mathrm{MAJ}$ over b2 is at most $4.5n - 2m - 4$ (the [GKL25] bound for
+$\mathrm{SUM}$ alone, before comparing the sum with $n/2$), $\mathrm{MAJ}$
+over u2 is at most $7n - 13$, and $\mathrm{SORT}$ over b2 is at most
+$6.5n - 11$.  The bounds for $\mathrm{THR}_4$ ($3.5n + o(n)$ over b2 and
+$4n + o(n)$ over u2) have no explicit $o(n)$ term.  The pairing construction
+behind the u2 bound ($u_i = x_{2i-1} \lor x_{2i}$, $a_i = x_{2i-1} \land x_{2i}$,
+$\mathrm{THR}_4(x) = T_4(u) \lor (T_3(u) \land T_1(a)) \lor T_2(a)$, applied
+recursively) and the b2 one (a chain of full adders, then $\mathrm{THR}_2$ of
+the carries) are implemented in `util/thr_pairs.py` and `util/thr4_carries.py`;
+for $n \le 63$ neither beats the circuits here, because the $\mathrm{THR}_2$
+parts cost $2n + \Theta(\sqrt n)$.
+
 {{PLOTS}}
 
 ## Files

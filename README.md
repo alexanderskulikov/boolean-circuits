@@ -181,7 +181,7 @@ known).
 | sum | b2 | 2.5 | 4.54 | 4.5 |
 | sum | u2 | 4 | 7.00 | 7 |
 | threshold2 | b2 | 2 | 2.11 ? (1.91–2.11) | 2 |
-| threshold2 | u2 | 2 | 2.13 ? (1.93–2.13) | 2 |
+| threshold2 | u2 | 2 | 2.13 ? (1.91–2.13) | 2 |
 | threshold3 | b2 | 2 | 2.70 ? (2.70–2.91) | 3 |
 | threshold3 | u2 | 2 | 2.74 ? (2.74–2.94) | 3 |
 | threshold4 | b2 | 2 | 3.18 ? (3.18–3.50) | 3.5 |
@@ -190,6 +190,22 @@ known).
 | exact2 | u2 | 2 | 2.76 ? (2.76–2.95) | 7 |
 | exact3 | b2 | 2 | 3.77 | 4.5 |
 | exact3 | u2 | 2 | 4.13 ? (4.13–4.52) | 7 |
+
+A predicted coefficient above the upper one does not mean that the circuits
+here are larger than the known constructions: the fit extrapolates from
+$n \le 63$, where lower-order terms still matter.  Compared with the explicit
+bounds themselves, the sizes here are smaller for every $n \le 63$:
+$\mathrm{MAJ}$ over b2 is at most $4.5n - 2m - 4$ (the [GKL25] bound for
+$\mathrm{SUM}$ alone, before comparing the sum with $n/2$), $\mathrm{MAJ}$
+over u2 is at most $7n - 13$, and $\mathrm{SORT}$ over b2 is at most
+$6.5n - 11$.  The bounds for $\mathrm{THR}_4$ ($3.5n + o(n)$ over b2 and
+$4n + o(n)$ over u2) have no explicit $o(n)$ term.  The pairing construction
+behind the u2 bound ($u_i = x_{2i-1} \lor x_{2i}$, $a_i = x_{2i-1} \land x_{2i}$,
+$\mathrm{THR}_4(x) = T_4(u) \lor (T_3(u) \land T_1(a)) \lor T_2(a)$, applied
+recursively) and the b2 one (a chain of full adders, then $\mathrm{THR}_2$ of
+the carries) are implemented in `util/thr_pairs.py` and `util/thr4_carries.py`;
+for $n \le 63$ neither beats the circuits here, because the $\mathrm{THR}_2$
+parts cost $2n + \Theta(\sqrt n)$.
 
 | b2 | u2 |
 |---|---|
@@ -228,14 +244,14 @@ synthesis (all smaller sizes are UNSAT).
 | 7 | 16 / 20 | 16 / 26 | 14 / 26 | 27 / 32 | 19 / 28 | 16 / 16 | 17 / 18 | 16 / 20 | 17 / 20 | 16 / 24 |
 | 8 | 21 / 25 | 19 / 31 | 16 / 32 | 33 / 38 | 25 / 37 | 19 / 19 | 21 / 21 | 21 / 25 | 20 / 23 | 22 / 29 |
 | 9 | 23 / 30 | 21 / 37 | 19 / 36 | 37 / 46 | 27 / 41 | 21 / 21 | 24 / 24 | 24 / 30 | 23 / 28 | 24 / 34 |
-| 10 | 28 / 35 | 25 / 42 | 22 / 42 | 43 / 58 | 31 / 48 | 24 / 25 | 28 / 29 | 29 / 35 | 28 / 31 | 29 / 39 |
+| 10 | 28 / 35 | 25 / 42 | 22 / 42 | 43 / 58 | 31 / 48 | 24 / 24 | 28 / 29 | 29 / 35 | 28 / 31 | 29 / 39 |
 | 11 | 31 / 42 | 28 / 48 | 24 / 46 | 49 / 63 | 34 / 52 | 27 / 27 | 31 / 32 | 32 / 40 | 30 / 34 | 32 / 44 |
 | 12 | 38 / 49 | 30 / 53 | 26 / 52 | 56 / 73 | 41 / 62 | 29 / 29 | 34 / 35 | 37 / 45 | 34 / 37 | 35 / 49 |
 | 13 | 39 / 54 | 34 / 59 | 29 / 56 | 62 / 80 | 43 / 66 | 32 / 32 | 38 / 38 | 39 / 50 | 38 / 40 | 40 / 54 |
 | 14 | 44 / 62 | 37 / 64 | 32 / 62 | 65 / 90 | 48 / 73 | 34 / 35 | 41 / 41 | 44 / 55 | 41 / 43 | 44 / 59 |
 | 15 | 47 / 66 | 39 / 70 | 34 / 66 | 73 / 96 | 51 / 77 | 37 / 37 | 44 / 44 | 47 / 60 | 44 / 46 | 48 / 64 |
 | 16 | 55 / 74 | 43 / 75 | 36 / 72 | 79 / 108 | 59 / 89 | 39 / 39 | 47 / 47 | 52 / 67 | 47 / 49 | 51 / 69 |
-| 17 | 57 / 85 | 46 / 81 | 39 / 76 | 88 / 113 | 61 / 93 | 42 / 43 | 50 / 50 | 54 / 72 | 51 / 54 | 55 / 74 |
+| 17 | 57 / 85 | 46 / 81 | 39 / 76 | 88 / 113 | 61 / 93 | 42 / 42 | 50 / 50 | 54 / 72 | 51 / 54 | 55 / 74 |
 | 18 | 61 / 86 | 48 / 86 | 42 / 82 | 93 / 122 | 65 / 100 | 44 / 45 | 54 / 55 | 62 / 77 | 54 / 57 | 59 / 79 |
 | 19 | 64 / 93 | 52 / 92 | 44 / 86 | 98 / 127 | 68 / 104 | 46 / 47 | 57 / 58 | 65 / 81 | 57 / 60 | 64 / 84 |
 | 20 | 71 / 100 | 55 / 97 | 46 / 92 | 107 / 143 | 74 / 114 | 49 / 49 | 61 / 61 | 70 / 87 | 61 / 63 | 66 / 89 |
