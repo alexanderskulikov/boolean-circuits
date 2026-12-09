@@ -338,19 +338,30 @@ def import_found():
     return k
 
 
-def commit(branch):
+def commit(branch, to_main=True):
+    """Commit the improvements; merge the latest main first (so the push is a
+    fast-forward), regenerate README and plots, push to the branch and main."""
     py = sys.executable
+    subprocess.run(['git', 'add', '-A', '.'], cwd=REPO)
+    subprocess.run(['git', 'commit', '-qm', 'ABC recipe search: smaller/shallower circuits\n\n'
+                    'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'], cwd=REPO)
+    if to_main and subprocess.run(['git', 'fetch', '-q', 'origin', 'main'], cwd=REPO).returncode == 0:
+        if subprocess.run(['git', 'merge', '-q', '--no-edit', 'FETCH_HEAD'], cwd=REPO).returncode != 0:
+            subprocess.run(['git', 'merge', '--abort'], cwd=REPO)
+            print('merge with main failed; pushing to the branch only', flush=True)
+            to_main = False
     for s in ('plot.py', 'make_readme.py'):
         subprocess.run([py, os.path.join(UTIL, s)], cwd=REPO, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     subprocess.run(['git', 'add', '-A', '.'], cwd=REPO)
-    r = subprocess.run(['git', 'commit', '-qm', 'ABC recipe search: smaller/shallower circuits\n\n'
-                        'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'], cwd=REPO)
-    if r.returncode == 0:
-        for i in range(4):
-            if subprocess.run(['git', 'push', '-q', 'origin', 'HEAD:' + branch], cwd=REPO).returncode == 0:
-                break
-            time.sleep(15 * 2 ** i)
-    print(time.strftime('%Y-%m-%d %H:%M:%S'), 'commit', r.returncode, flush=True)
+    subprocess.run(['git', 'commit', '-qm', 'ABC recipe search: regenerate README and plots\n\n'
+                    'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'], cwd=REPO)
+    refs = ['HEAD:' + branch] + (['HEAD:main'] if to_main else [])
+    for i in range(4):
+        r = subprocess.run(['git', 'push', '-q', 'origin'] + refs, cwd=REPO)
+        if r.returncode == 0:
+            break
+        time.sleep(15 * 2 ** i)
+    print(time.strftime('%Y-%m-%d %H:%M:%S'), 'pushed', refs, r.returncode, flush=True)
 
 
 def main():
