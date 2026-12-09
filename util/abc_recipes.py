@@ -338,18 +338,70 @@ def import_found():
     return k
 
 
+def _git(*a):
+    return subprocess.run(['git'] + list(a), cwd=REPO, stdout=subprocess.PIPE, text=True)
+
+
+def resolve_merge():
+    """Resolve conflicts of a merge with main: generated files (README, plots,
+    data) are taken from main and regenerated later, history.log gets the
+    union of lines, and for every (function, basis, n) only the smallest
+    circuit is kept."""
+    try:
+        paths = _git('diff', '--name-only', '--diff-filter=U').stdout.split()
+        for p in paths:
+            if p == 'util/history.log':
+                ours = _git('show', ':2:' + p).stdout.splitlines()
+                theirs = _git('show', ':3:' + p).stdout.splitlines()
+                lines = sorted(set(ours) | set(theirs))
+                open(os.path.join(REPO, p), 'w').write('\n'.join(lines) + '\n')
+                _git('add', p)
+            elif _git('cat-file', '-e', ':3:' + p).returncode == 0:
+                _git('checkout', '--theirs', '--', p)
+                _git('add', p)
+            else:
+                _git('rm', '-q', '--', p)
+        # one circuit per task: the smallest
+        groups = {}
+        for p in glob.glob(os.path.join(REPO, '*', '*_n[0-9][0-9]_size*.bench')):
+            k = re.sub(r'_size\d+\.bench$', '', p)
+            groups.setdefault(k, []).append((int(re.search(r'size(\d+)', os.path.basename(p)).group(1)), p))
+        for k, v in groups.items():
+            v.sort()
+            for _, p in v[1:]:
+                _git('rm', '-q', '-f', '--', os.path.relpath(p, REPO))
+        if _git('diff', '--name-only', '--diff-filter=U').stdout.strip():
+            return False
+        return _git('commit', '-qm', 'Merge main into the ABC recipe search branch\n\n'
+                    'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>').returncode == 0
+    except Exception:  # noqa: BLE001
+        traceback.print_exc()
+        return False
+
+
 def commit(branch, to_main=True):
     """Commit the improvements; merge the latest main first (so the push is a
     fast-forward), regenerate README and plots, push to the branch and main."""
+    lock = open(os.path.join(UTIL, '.store.lock'), 'w')
+    fcntl.flock(lock, fcntl.LOCK_EX)  # no circuits are saved meanwhile
+    try:
+        _commit(branch, to_main)
+    finally:
+        fcntl.flock(lock, fcntl.LOCK_UN)
+        lock.close()
+
+
+def _commit(branch, to_main):
     py = sys.executable
     subprocess.run(['git', 'add', '-A', '.'], cwd=REPO)
     subprocess.run(['git', 'commit', '-qm', 'ABC recipe search: smaller/shallower circuits\n\n'
                     'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'], cwd=REPO)
     if to_main and subprocess.run(['git', 'fetch', '-q', 'origin', 'main'], cwd=REPO).returncode == 0:
         if subprocess.run(['git', 'merge', '-q', '--no-edit', 'FETCH_HEAD'], cwd=REPO).returncode != 0:
-            subprocess.run(['git', 'merge', '--abort'], cwd=REPO)
-            print('merge with main failed; pushing to the branch only', flush=True)
-            to_main = False
+            if not resolve_merge():
+                subprocess.run(['git', 'merge', '--abort'], cwd=REPO)
+                print('merge with main failed; pushing to the branch only', flush=True)
+                to_main = False
     for s in ('plot.py', 'make_readme.py'):
         subprocess.run([py, os.path.join(UTIL, s)], cwd=REPO, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     subprocess.run(['git', 'add', '-A', '.'], cwd=REPO)
