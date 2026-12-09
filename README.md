@@ -37,6 +37,100 @@ $\mathrm{MOD}_3$ is $\mathrm{MOD}_n^{3,0}$ of [arXiv:2102.12579](https://arxiv.o
 For $n = 2$, $\mathrm{THR}_3$ and $\mathrm{EXACT}_3$ are the constant 0, and
 for $n \le 3$ so is $\mathrm{THR}_4$, so those files are missing.
 
+## Known bounds
+
+Lower and upper bounds on the circuit size of the ten functions that are
+known from the literature (b2 / u2 as above; NOT gates are free).  A u2
+circuit is also a b2 circuit, so every b2 lower bound is a u2 lower bound and
+every u2 upper bound is a b2 upper bound; the table repeats such a bound only
+when nothing better is known.  The sizes in this repository for $n \le 63$
+are in [Sizes](#sizes), and the linear coefficients they suggest are in
+[Plots](#plots).
+
+| function | basis | lower bound | upper bound |
+|---|---|---|---|
+| $\mathrm{SUM}$ | b2 | $2.5n - O(1)$ [St77]; $2.5n + \Omega(\log n)$ [Se26] | $4.5n + o(n)$ [DKKY10]; $4.5n - 2m$ [GKL25] |
+| | u2 | $4n - O(1)$ (from [Zw91], output $s_1$) | $7n$ (full adders, 7 gates each, and half adders) |
+| $\mathrm{MAJ}$ | b2 | $2.5n - O(1)$ [St77] | $4.5n + o(n)$ [DKKY10] (via $\mathrm{SUM}$) |
+| | u2 | $2.5n - O(1)$ [St77] | $7n + o(n)$ [Zw91] |
+| $\mathrm{MOD}_3$ | b2 | $2.5n - O(1)$ [St77] | $3n - 5 - [n \equiv 0 \pmod 3]$ [KPS22] (conjectured exact [Kn15]) |
+| | u2 | $4n - O(1)$ [Zw91] | $7n + o(n)$ [Zw91] |
+| $\mathrm{MOD}_4$ | b2 | $2.5n - O(1)$ [St77] | $2.5n + O(1)$ [St77] |
+| | u2 | $4n - O(1)$ [Zw91] | $5n - 7$ for odd $n$ [Zw91] |
+| $\mathrm{SORT}$ | b2 | $3n - 6$ [KM65, LS73, Se26] | $6.5n + O(\sqrt n)$ [Se26] (via $\mathrm{SUM}$) |
+| | u2 | $3n - 6$ | $O(n)$ (via $\mathrm{SUM}$) |
+| $\mathrm{THR}_2$ | b2 | $2n - 3$ [KM65, Sc74] | $2n + O(\sqrt n)$ [Se20] |
+| | u2 | $2n - 3$ | $2n + O(\sqrt n)$ [Se20] (monotone size is $2n + \Theta(\sqrt n)$) |
+| $\mathrm{THR}_3$ | b2 | $2n - O(1)$ [St77] | $3n + O(\log n)$ [Se20] |
+| | u2 | $2n - O(1)$ | $3n + O(\log n)$ [Se20] |
+| $\mathrm{THR}_4$ | b2 | $2n - O(1)$ [St77] | $3.5n + o(n)$ [KPS22] |
+| | u2 | $2n - O(1)$ | $4n + o(n)$ [Se20] |
+| $\mathrm{EXACT}_2$ | b2 | $2n - 3$ [Sc74] | $4.5n + o(n)$ [DKKY10] |
+| | u2 | $2n - 3$ | $7n + o(n)$ [Zw91] |
+| $\mathrm{EXACT}_3$ | b2 | $2n - 3$ [Sc74] | $4.5n + o(n)$ [DKKY10] |
+| | u2 | $2n - 3$ | $7n + o(n)$ [Zw91] |
+
+Notes.
+
+* $m = \lceil \log_2(n+1) \rceil$ is the number of outputs of $\mathrm{SUM}$.
+  [GKL25] proves $4.5n - 2m$ more generally, for adding $n$ bits of arbitrary
+  weights into $m$ output bits.  [DKKY10] proves $4.5n + o(n)$ for every
+  symmetric function (and $3n + O(1)$ for $\mathrm{MOD}_3$).
+* [St77] proves $2.5n - O(1)$ for $\mathrm{MOD}_k$ for every $k \ge 3$, and for
+  $\mathrm{MOD}_4$ this is tight.  For $\mathrm{THR}_k = [s \ge k]$ it gives
+  $2n + \min\{k, n - k\} - O(1)$ (as quoted in [Se26]), hence $2.5n - O(1)$
+  for $\mathrm{MAJ}$ and $2n - O(1)$ for constant $k$.  For the components of
+  $\mathrm{SUM}$ except the lowest and a few of the highest it gives
+  $2.5n - O(1)$ [Se26].
+* [Sc74] proves $2n - 3$ for every symmetric function of $n \ge 2$ variables
+  except eight simple ones (as quoted by Paterson, *Astérisque* 38–39, 1976).
+* [Zw91] proves $4n - O(1)$ over u2 for every symmetric function whose value
+  vector $(f(0), \dots, f(n))$ has neither long constant nor long alternating
+  runs; this includes $\mathrm{MOD}_k$ for $k \ge 3$ and the function
+  $[s \bmod 4 \in \{2, 3\}]$, which is the output $s_1$ of $\mathrm{SUM}$.
+  It also gives $7n + o(n)$ over u2 for every symmetric function.
+* The lower bound for $\mathrm{SORT}$ combines $2n - 3$ for each output
+  except the minimum and the maximum [KM65] with
+  $C(f_1, \dots, f_k) \ge \min_i C(f_i) + k - 1$ [LS73], as done in [Se26].
+* [Du84] gives $\mathrm{THR}_k \le kn + o(n)$ for $2 \le k \le 4$ (as quoted in
+  [KPS22]).  [Se20] works with AND and OR gates only (monotone circuits, a
+  special case of u2): $2n + \Theta(\sqrt n)$ for $\mathrm{THR}_2$ (upper and
+  lower bound), $3n + O(\log n)$ for $\mathrm{THR}_3$, and
+  $2 \log_2 k \cdot n + o(n)$ for every constant $k$.  Monotone lower bounds
+  do not apply to u2.  [KPS22] gives
+  $(4.5 - 2^{2 - \lceil \log_2 k \rceil}) n + o(n)$ over b2 for constant
+  $k \ge 4$.
+* Knuth [Kn15] conjectured that $C(\mathrm{MOD}_n^{3,r}) = 3n - 5 - [(n + r) \equiv 0 \pmod 3]$
+  for $n \ge 3$ and every $r$; the circuits here match it for $r = 0$ and
+  $3 \le n \le 63$.
+* For comparison, the strongest lower bounds known for any explicit function
+  are $3.1n - o(n)$ over b2 [LY22] (before that, $(3 + 1/86)n - o(n)$
+  [FGHK16]) and $5n - o(n)$ over u2 [IM02] (before that, $4.5n - o(n)$
+  [LR01]).  These functions are not symmetric; we are not aware of lower
+  bounds above $2.5n - O(1)$ over b2 or $4n - O(1)$ over u2 for any symmetric
+  function.
+* Exact values for small $n$ are the **bold** entries of [Sizes](#sizes)
+  (SAT-based exact synthesis).
+
+References.
+
+* [DKKY10] E. Demenkov, A. Kojevnikov, A. S. Kulikov, G. Yaroslavtsev. New upper bounds on the Boolean circuit complexity of symmetric functions. *Inf. Process. Lett.* 110(7):264–267, 2010. [doi:10.1016/j.ipl.2010.01.007](https://doi.org/10.1016/j.ipl.2010.01.007)
+* [Du84] P. E. Dunne. *Techniques for the analysis of monotone Boolean networks.* PhD thesis, University of Warwick, 1984.
+* [FGHK16] M. G. Find, A. Golovnev, E. A. Hirsch, A. S. Kulikov. A better-than-3n lower bound for the circuit complexity of an explicit function. *FOCS 2016*, 89–98. [doi:10.1109/FOCS.2016.19](https://doi.org/10.1109/FOCS.2016.19)
+* [GKL25] M. Goncharov, A. S. Kulikov, G. Levtsov. Smaller circuits for bit addition. 2025. [arXiv:2509.13966](https://arxiv.org/abs/2509.13966)
+* [IM02] K. Iwama, H. Morizumi. An explicit lower bound of 5n − o(n) for Boolean circuits. *MFCS 2002*, LNCS 2420, 353–364.
+* [KM65] B. M. Kloss, V. A. Malyshev. Complexity bounds for some classes of functions. *Vestnik Moskov. Univ. Ser. 1 Mat. Mekh.* (4):44–51, 1965 (in Russian).
+* [Kn15] D. E. Knuth. *The Art of Computer Programming, Vol. 4, Fascicle 6: Satisfiability.* Addison-Wesley, 2015.
+* [KPS22] A. S. Kulikov, D. Pechenev, N. Slezkin. SAT-based circuit local improvement. *MFCS 2022*, LIPIcs 241, 67:1–67:15. [arXiv:2102.12579](https://arxiv.org/abs/2102.12579)
+* [LR01] O. Lachish, R. Raz. Explicit lower bound of 4.5n − o(n) for Boolean circuits. *STOC 2001*, 399–408.
+* [LS73] E. A. Lamagna, J. E. Savage. On the logical complexity of symmetric switching functions in monotone and complete bases. Tech. report, Brown University, 1973.
+* [LY22] J. Li, T. Yang. 3.1n − o(n) circuit lower bounds for explicit functions. *STOC 2022*. [ECCC TR21-023](https://eccc.weizmann.ac.il/report/2021/023/)
+* [Sc74] C. P. Schnorr. Zwei lineare untere Schranken für die Komplexität Boolescher Funktionen. *Computing* 13:155–171, 1974.
+* [Se20] I. S. Sergeev. On the complexity of monotone circuits for threshold symmetric Boolean functions. *Diskret. Mat.* 32(1):81–109, 2020; *Discrete Math. Appl.* 31(5):345–366, 2021. [doi:10.4213/dm1547](https://doi.org/10.4213/dm1547)
+* [Se26] I. S. Sergeev. Complexity of basic Boolean operators for digital circuit design. 2026. [arXiv:2603.24319](https://arxiv.org/abs/2603.24319)
+* [St77] L. J. Stockmeyer. On the combinational complexity of certain symmetric Boolean functions. *Math. Systems Theory* 10:323–336, 1977. [doi:10.1007/BF01683282](https://doi.org/10.1007/BF01683282)
+* [Zw91] U. Zwick. A 4n lower bound on the combinational complexity of certain symmetric Boolean functions over the basis of unate dyadic Boolean functions. *SIAM J. Comput.* 20(3):499–505, 1991. [doi:10.1137/0220032](https://doi.org/10.1137/0220032)
+
 ## Contributing
 
 Any improvement is welcome!  If you have a smaller circuit for any function,
