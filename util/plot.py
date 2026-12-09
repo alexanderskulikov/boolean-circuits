@@ -1,8 +1,8 @@
 """Plot the best circuit sizes: one PNG per function and basis,
 <function>/<function>_<basis>.png.  x = n, y = size; red points, gray
-curve: the model chosen by asymptotics.estimate (AICc over a*n + lower-order
-terms), labelled with the estimated coefficient a ("?" when the estimate is
-uncertain).  Also writes util/data/coefficients.json for make_readme.py.
+curve: finite-size model chosen by rolling validation, labelled with a
+forecast and held-out error. Also writes util/data/coefficients.json,
+including the whole outer backtest, for make_readme.py.
 Rerun after the sizes improve.
 
 Usage: python plot.py
@@ -20,18 +20,18 @@ import numpy as np  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from spec import FUNCTIONS, BASES, NS  # noqa: E402
 from store import best_path, REPO  # noqa: E402
-from asymptotics import estimate  # noqa: E402
+from forecast import estimate  # noqa: E402
 
 
 def label(est):
-    return 'a ≈ %.2f%s' % (est['a'], ' ?' if est['uncertain'] else '')
+    return 'n=64: %.0f; held-out MAE %.2f' % (est['forecasts']['64']['size'], est['backtest_mae'])
 
 
 def plot(f, basis):
     pts = [(n, best_path(f, basis, n)[0]) for n in NS if best_path(f, basis, n)]
     if len(pts) < 2:
         return None
-    est = estimate(pts)
+    est = estimate(pts, f, basis)
     x = np.array([p[0] for p in pts], dtype=float)
     y = np.array([p[1] for p in pts], dtype=float)
     fig, ax = plt.subplots(figsize=(8, 5))

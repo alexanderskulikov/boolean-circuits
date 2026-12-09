@@ -39,44 +39,31 @@ for $n \le 3$ so is $\mathrm{THR}_4$, so those files are missing.
 
 ## Known bounds
 
-Lower and upper bounds on the circuit size of the ten functions that are
-known from the literature (b2 / u2 as above; NOT gates are free).  A u2
+Selected verified bounds on the **optimal** circuit size (NOT gates are
+free), including deductions from the stored constructions [Repo].
+This is not an exhaustive literature survey. A u2
 circuit is also a b2 circuit, so every b2 lower bound is a u2 lower bound and
-every u2 upper bound is a b2 upper bound; the table repeats such a bound only
-when nothing better is known.  The sizes in this repository for $n \le 63$
-are in [Sizes](#sizes), and the linear coefficients they suggest are in
-[Plots](#plots).
+every u2 upper bound is a b2 upper bound. Transferred bounds are labelled
+as such.  The sizes in this repository for $n \le 63$
+are in [Sizes](#sizes). These stored sizes are upper bounds; their forecasts
+in [Plots](#plots) do not predict exact optimal complexities.
 
-| function | basis | lower bound | upper bound |
-|---|---|---|---|
-| $\mathrm{SUM}$ | b2 | $2.5n - O(1)$ [St77]; $2.5n + \Omega(\log n)$ [Se26] | $4.5n + o(n)$ [DKKY10]; $4.5n - 2m$ [GKL25] |
-| | u2 | $4n - O(1)$ (from [Zw91], output $s_1$) | $7n$ (full adders, 7 gates each, and half adders) |
-| $\mathrm{MAJ}$ | b2 | $2.5n - O(1)$ [St77] | $4.5n + o(n)$ [DKKY10] (via $\mathrm{SUM}$) |
-| | u2 | $2.5n - O(1)$ [St77] | $7n + o(n)$ [Zw91] |
-| $\mathrm{MOD}_3$ | b2 | $2.5n - O(1)$ [St77] | $3n - 5 - [n \equiv 0 \pmod 3]$ [KPS22] (conjectured exact [Kn15]) |
-| | u2 | $4n - O(1)$ [Zw91] | $7n + o(n)$ [Zw91] |
-| $\mathrm{MOD}_4$ | b2 | $2.5n - O(1)$ [St77] | $2.5n + O(1)$ [St77] |
-| | u2 | $4n - O(1)$ [Zw91] | $5n - 7$ for odd $n$ [Zw91] |
-| $\mathrm{SORT}$ | b2 | $3n - 6$ [KM65, LS73, Se26] | $6.5n + O(\sqrt n)$ [Se26] (via $\mathrm{SUM}$) |
-| | u2 | $3n - 6$ | $O(n)$ (via $\mathrm{SUM}$) |
-| $\mathrm{THR}_2$ | b2 | $2n - 3$ [KM65, Sc74] | $2n + O(\sqrt n)$ [Se20] |
-| | u2 | $2n - 3$ | $2n + O(\sqrt n)$ [Se20] (monotone size is $2n + \Theta(\sqrt n)$) |
-| $\mathrm{THR}_3$ | b2 | $2n - O(1)$ [St77] | $3n + O(\log n)$ [Se20] |
-| | u2 | $2n - O(1)$ | $3n + O(\log n)$ [Se20] |
-| $\mathrm{THR}_4$ | b2 | $2n - O(1)$ [St77] | $3.5n + o(n)$ [KPS22] |
-| | u2 | $2n - O(1)$ | $4n + o(n)$ [Se20] |
-| $\mathrm{EXACT}_2$ | b2 | $2n - 3$ [Sc74] | $4.5n + o(n)$ [DKKY10] |
-| | u2 | $2n - 3$ | $7n + o(n)$ [Zw91] |
-| $\mathrm{EXACT}_3$ | b2 | $2n - 3$ [Sc74] | $4.5n + o(n)$ [DKKY10] |
-| | u2 | $2n - 3$ | $7n + o(n)$ [Zw91] |
+{{BOUNDS}}
+
+These bounds determine the leading coefficient of optimal complexity for
+THR2 in both bases (2) and MOD4 in B2 (2.5). In the other rows a gap remains.
+An empirical fit to stored circuits cannot close such a gap or supply a
+lower bound, even if it matches every observed size exactly.
 
 Notes.
 
-* $m = \lceil \log_2(n+1) \rceil$ is the number of outputs of $\mathrm{SUM}$.
+* $m = \lceil \log_2(n+1) \rceil$ is the number of outputs of $\mathrm{SUM}$
+  and $p=\mathrm{popcount}(n)$.
   [GKL25] proves $4.5n - 2m$ more generally, for adding $n$ bits of arbitrary
-  weights into $m$ output bits.  [DKKY10] proves $4.5n + o(n)$ for every
+  weights into $m$ **nonconstant** output bits; identically zero positions
+  are excluded.  [DKKY10] proves $4.5n + o(n)$ for every
   symmetric function (and $3n + O(1)$ for $\mathrm{MOD}_3$).
-* [St77] proves $2.5n - O(1)$ for $\mathrm{MOD}_k$ for every $k \ge 3$, and for
+* [St77] proves $2.5n - O(1)$ for $\mathrm{MOD}_k$ for every fixed $k \ge 3$, and for
   $\mathrm{MOD}_4$ this is tight.  For $\mathrm{THR}_k = [s \ge k]$ it gives
   $2n + \min\{k, n - k\} - O(1)$ (as quoted in [Se26]), hence $2.5n - O(1)$
   for $\mathrm{MAJ}$ and $2n - O(1)$ for constant $k$.  For the components of
@@ -86,9 +73,20 @@ Notes.
   except eight simple ones (as quoted by Paterson, *Astérisque* 38–39, 1976).
 * [Zw91] proves $4n - O(1)$ over u2 for every symmetric function whose value
   vector $(f(0), \dots, f(n))$ has neither long constant nor long alternating
-  runs; this includes $\mathrm{MOD}_k$ for $k \ge 3$ and the function
+  runs; this includes $\mathrm{MOD}_k$ for fixed $k \ge 3$ and the function
   $[s \bmod 4 \in \{2, 3\}]$, which is the output $s_1$ of $\mathrm{SUM}$.
-  It also gives $7n + o(n)$ over u2 for every symmetric function.
+  Section 4 gives $5n-7$ for MOD4 when $n\ge3$ is odd; padding one input
+  with 0 gives $5n-2$ for even $n\ge2$.
+  The general U2 bound $7n+o(n)$ instead follows from SUM followed by an
+  $O(2^m/m)=o(n)$ circuit for the final function of the sum bits.
+* The full-/half-adder construction uses $n-m$ full adders and $m-p$ half
+  adders. Their U2 costs are 7 and 3, giving $7n-4m-3p$. A fixed comparison
+  of $m$ bits costs at most $m-1$ AND/OR gates, giving the displayed MAJ
+  bounds. A binary-to-unary decoder costs $2n+O(\sqrt n)$ AND/OR gates
+  [Se26], giving the U2 SORT bound.
+* The EXACT lower bounds exclude the AND-function cases: EXACT2 uses
+  $n\ge3$ and EXACT3 uses $n\ge4$. In particular, EXACT3 on three inputs
+  costs 2, contradicting an unqualified $2n-3$ lower bound.
 * The lower bound for $\mathrm{SORT}$ combines $2n - 3$ for each output
   except the minimum and the maximum [KM65] with
   $C(f_1, \dots, f_k) \ge \min_i C(f_i) + k - 1$ [LS73], as done in [Se26].
@@ -100,17 +98,26 @@ Notes.
   do not apply to u2.  [KPS22] gives
   $(4.5 - 2^{2 - \lceil \log_2 k \rceil}) n + o(n)$ over b2 for constant
   $k \ge 4$.
+* [Repo] gives joint THR1--THR4 and EXACT0--EXACT3 circuits of size
+  $3.5n+O(\sqrt n)$ in B2 and $4.5n+O(\sqrt n)$ in U2. A full-adder
+  column yields $s=p_0+2G$. Compute $q=[G\ge1]$ and $r=[G\ge2]$
+  jointly by the grid construction; then EXACT2 is
+  $\neg p_0\land q\land\neg r$ and EXACT3 is $p_0\land q\land\neg r$.
+  For MOD3/U2 the stored transitions MID1_-012_0121 and MID1_0121_-012
+  process two inputs with 11 gates. The 3-gate IN2_-012 and free
+  OUT0_-012 close the cycle, proving coefficient $11/2$ with bounded padding.
 * Knuth [Kn15] conjectured that $C(\mathrm{MOD}_n^{3,r}) = 3n - 5 - [(n + r) \equiv 0 \pmod 3]$
   for $n \ge 3$ and every $r$; the circuits here match it for $r = 0$ and
   $3 \le n \le 63$.
-* For comparison, the strongest lower bounds known for any explicit function
-  are $3.1n - o(n)$ over b2 [LY22] (before that, $(3 + 1/86)n - o(n)$
+* For comparison, known lower bounds for general explicit functions include $3.1n - o(n)$ over b2 [LY22] (before that, $(3 + 1/86)n - o(n)$
   [FGHK16]) and $5n - o(n)$ over u2 [IM02] (before that, $4.5n - o(n)$
-  [LR01]).  These functions are not symmetric; we are not aware of lower
-  bounds above $2.5n - O(1)$ over b2 or $4n - O(1)$ over u2 for any symmetric
-  function.
+  [LR01]). These functions are not symmetric. The listed bounds give no
+  leading lower coefficient above 2.5 in B2 or 4 in U2 for a **single-output**
+  symmetric function; multi-output operators SUM and SORT are separate.
 * Exact values for small $n$ are the **bold** entries of [Sizes](#sizes)
-  (SAT-based exact synthesis).
+  (SAT-based exact synthesis). The repeatable numeric and SAT audit is
+  [util/audit_readme.py](util/audit_readme.py); its latest results are in
+  [util/data/readme_audit.json](util/data/readme_audit.json).
 
 References.
 
@@ -122,6 +129,7 @@ References.
 * [KM65] B. M. Kloss, V. A. Malyshev. Complexity bounds for some classes of functions. *Vestnik Moskov. Univ. Ser. 1 Mat. Mekh.* (4):44–51, 1965 (in Russian).
 * [Kn15] D. E. Knuth. *The Art of Computer Programming, Vol. 4, Fascicle 6: Satisfiability.* Addison-Wesley, 2015.
 * [KPS22] A. S. Kulikov, D. Pechenev, N. Slezkin. SAT-based circuit local improvement. *MFCS 2022*, LIPIcs 241, 67:1–67:15. [arXiv:2102.12579](https://arxiv.org/abs/2102.12579)
+* [KPS26] A. Krapivin, B. Przybocki, B. Subercaseaux. Near-Optimal Encodings of Cardinality Constraints. 2026. [arXiv:2603.28954](https://arxiv.org/abs/2603.28954), Theorem 6.
 * [LR01] O. Lachish, R. Raz. Explicit lower bound of 4.5n − o(n) for Boolean circuits. *STOC 2001*, 399–408.
 * [LS73] E. A. Lamagna, J. E. Savage. On the logical complexity of symmetric switching functions in monotone and complete bases. Tech. report, Brown University, 1973.
 * [LY22] J. Li, T. Yang. 3.1n − o(n) circuit lower bounds for explicit functions. *STOC 2022*. [ECCC TR21-023](https://eccc.weizmann.ac.il/report/2021/023/)
@@ -130,6 +138,11 @@ References.
 * [Se26] I. S. Sergeev. Complexity of basic Boolean operators for digital circuit design. 2026. [arXiv:2603.24319](https://arxiv.org/abs/2603.24319)
 * [St77] L. J. Stockmeyer. On the combinational complexity of certain symmetric Boolean functions. *Math. Systems Theory* 10:323–336, 1977. [doi:10.1007/BF01683282](https://doi.org/10.1007/BF01683282)
 * [Zw91] U. Zwick. A 4n lower bound on the combinational complexity of certain symmetric Boolean functions over the basis of unate dyadic Boolean functions. *SIAM J. Comput.* 20(3):499–505, 1991. [doi:10.1137/0220032](https://doi.org/10.1137/0220032)
+
+* [Repo] Constructive deductions and exact verification: [util/consequences.py](util/consequences.py), [results](util/data/consequences_20261209.json). Literature novelty is not claimed.
+
+The source-by-source audit, including secondary-source checks, is recorded
+in [util/data/bounds.json](util/data/bounds.json).
 
 ## Contributing
 
@@ -140,23 +153,50 @@ the circuit on all $2^n$ inputs and checks the size in the file name.
 
 ## Plots
 
-Red points are the sizes below.  A straight least-squares line is a poor
-predictor of the linear coefficient: lower-order terms bias it (for example,
-SUM and MAJ over B2 have a $-\Theta(\log n)$ term, and a line gives $4.3n$
-although the data fit $4.5n - O(\log n)$).  So `util/asymptotics.py` fits
-every model
+Red points are the **stored upper bounds**. Neither an exact fit nor an
+estimated coefficient establishes an exact complexity or its asymptotic
+coefficient. The old AICc fit suggested 3.77 for EXACT3/B2, although a
+construction proves upper coefficient 3.5; its 2.70 for THR3/B2 is likewise
+not evidence of a construction beating 3.
 
-$$a n + d + [\text{one of } \lceil\log_2(n+1)\rceil,\ \log_2 n,\ \sqrt n] + [c \cdot \mathrm{popcount}(n)] + [\text{terms for } n \bmod 2, 3, 4]$$
+[util/forecast.py](util/forecast.py) forecasts the continuation of stored
+sizes. It fits $an+d$ with logarithmic, square-root, cube-root, popcount and
+small residue corrections. Candidate slopes include values suggested by
+constructions and simple patterns. Models are selected by predicting the
+next eight sizes after training through 23, 31, 39, 47, and 55.
+The gray curves are these finite-size fits. The table gives predictions at
+64 and mean absolute errors in gates of the **whole selection procedure**
+on outer held-out blocks 24--31, 32--47 and 48--63. Model selection never
+uses the corresponding outer test values. The first fold falls back to
+AICc because there is insufficient inner validation data.
 
-to the sizes for $n \ge 8$ and keeps the one with the smallest AICc.  The gray
-curve is that model, and the table gives its coefficient $a$.  A "?" means that
-the data cannot tell which lower-order term is right: a model with another
-log term ($\lceil\log_2(n+1)\rceil$, $\log_2 n$, $\sqrt n$ or none) is almost
-as good (AICc within 10) but gives $a$ that differs by more than 0.1; the
-range of these values is given in parentheses.  `util/plot.py` redraws all plots
-and writes the coefficients to `util/data/coefficients.json`.
+These are retrospective backtests, not guarantees of future accuracy.
+They describe similar constructions and search effort; new constructions
+may change the sequence. A prediction at a new $n$ is not itself a verified
+upper bound.
+The new method improves average error across the 20 sequences but does not
+win on every sequence; both errors are shown. Predictions at 64, 80 and 96,
+all held-out predictions, and sensitivity ranges across competitive models
+are in [util/data/coefficients.json](util/data/coefficients.json).
+Sensitivity ranges are not confidence intervals. Running util/plot.py
+redraws plots and recomputes these data.
 
-{{COEFFICIENTS}}
+{{FORECASTS}}
+
+Several sequences have exact descriptions **on the observed range**:
+
+| stored sizes | formula | matching range |
+|---|---|---|
+| SUM / U2 | $7n-4m-3p$ | $2\le n\le63$ |
+| MOD3 / B2 | $3n-5-[3\mid n]$ | $2\le n\le63$ |
+| MOD3 / U2 | $(11n-26+[n\text{ odd}])/2$ | $7\le n\le63$ |
+| MOD4 / B2 | $\lfloor5n/2\rfloor-3-[4\mid n]$ | $5\le n\le63$ |
+| MOD4 / U2 | $5n-8-[n\text{ odd}]$ | $7\le n\le63$ |
+
+The SUM formula is a constructive upper bound for every $n$; it does not
+prove that coefficient 7 is optimal. The MOD3/B2 formula has a proof as an
+upper bound and Knuth's conjecture as an equality. The other formulas here
+are observed patterns; extrapolating them is not a proof for larger $n$.
 
 {{PLOTS}}
 

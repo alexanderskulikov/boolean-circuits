@@ -1,0 +1,158 @@
+{
+  "scope": "Selected verified bounds on optimal size, not a claim of exhaustive literature coverage. NOT gates and constants are free. Fixed-threshold statements are asymptotic as n tends to infinity.",
+  "functions": {
+    "sum": {
+      "b2": {
+        "lower": "$2.5n+\\Omega(\\log n)$ [St77, Se26]",
+        "upper": "$4.5n-2m$ [GKL25]",
+        "lower_coefficient": 2.5,
+        "upper_coefficient": 4.5
+      },
+      "u2": {
+        "lower": "$4n-O(1)$ [Zw91], from output $s_1$",
+        "upper": "$7n-4m-3p$ (FA/HA construction)",
+        "lower_coefficient": 4,
+        "upper_coefficient": 7
+      }
+    },
+    "majority": {
+      "b2": {
+        "lower": "$2.5n-O(1)$ [St77]",
+        "upper": "$4.5n-m-1$ (SUM [GKL25] + comparator)",
+        "lower_coefficient": 2.5,
+        "upper_coefficient": 4.5
+      },
+      "u2": {
+        "lower": "$2.5n-O(1)$ [St77], by basis inclusion",
+        "upper": "$7n-3m-3p-1$ (SUM + comparator)",
+        "lower_coefficient": 2.5,
+        "upper_coefficient": 7
+      }
+    },
+    "mod3": {
+      "b2": {
+        "lower": "$2.5n-O(1)$ [St77]",
+        "upper": "$3n-5-[3\\mid n]$ for $n\\ge3$ [KPS22]; conjectured exact [Kn15]",
+        "lower_coefficient": 2.5,
+        "upper_coefficient": 3
+      },
+      "u2": {
+        "lower": "$4n-O(1)$ [Zw91]",
+        "upper": "$\\frac{11}{2}n+O(1)$ [Repo], repeated two-input block cycle",
+        "lower_coefficient": 4,
+        "upper_coefficient": 5.5
+      }
+    },
+    "mod4": {
+      "b2": {
+        "lower": "$2.5n-O(1)$ [St77]",
+        "upper": "$2.5n+O(1)$ [St77]",
+        "lower_coefficient": 2.5,
+        "upper_coefficient": 2.5
+      },
+      "u2": {
+        "lower": "$4n-O(1)$ [Zw91]",
+        "upper": "$5n+O(1)$ [Zw91]",
+        "lower_coefficient": 4,
+        "upper_coefficient": 5
+      }
+    },
+    "sort": {
+      "b2": {
+        "lower": "$3n-6$ [KM65, LS73, Se26]",
+        "upper": "$6.5n+O(\\sqrt n)$ [Se26]",
+        "lower_coefficient": 3,
+        "upper_coefficient": 6.5
+      },
+      "u2": {
+        "lower": "$3n-6$, by basis inclusion",
+        "upper": "$9n+O(\\sqrt n)$ (SUM + AND/OR unary decoder [Se26])",
+        "lower_coefficient": 3,
+        "upper_coefficient": 9
+      }
+    },
+    "threshold2": {
+      "b2": {
+        "lower": "$2n-3$ [KM65, Sc74]",
+        "upper": "$2n+\\sqrt{2n}+O(n^{1/3})$ [KPS26]",
+        "lower_coefficient": 2,
+        "upper_coefficient": 2
+      },
+      "u2": {
+        "lower": "$2n-3$, by basis inclusion",
+        "upper": "$2n+\\sqrt{2n}+O(n^{1/3})$ [KPS26], monotone construction",
+        "lower_coefficient": 2,
+        "upper_coefficient": 2
+      }
+    },
+    "threshold3": {
+      "b2": {
+        "lower": "$2n-O(1)$ [St77]",
+        "upper": "$3n+O(\\log n)$ [Se20], monotone construction",
+        "lower_coefficient": 2,
+        "upper_coefficient": 3
+      },
+      "u2": {
+        "lower": "$2n-O(1)$, by basis inclusion",
+        "upper": "$3n+O(\\log n)$ [Se20], monotone construction",
+        "lower_coefficient": 2,
+        "upper_coefficient": 3
+      }
+    },
+    "threshold4": {
+      "b2": {
+        "lower": "$2n-O(1)$ [St77]",
+        "upper": "$3.5n+o(n)$ [KPS22]",
+        "lower_coefficient": 2,
+        "upper_coefficient": 3.5
+      },
+      "u2": {
+        "lower": "$2n-O(1)$, by basis inclusion",
+        "upper": "$4n+o(n)$ [Se20], monotone construction",
+        "lower_coefficient": 2,
+        "upper_coefficient": 4
+      }
+    },
+    "exact2": {
+      "b2": {
+        "lower": "$2n-3$ for $n\\ge3$ [Sc74]",
+        "upper": "$3.5n+O(\\sqrt n)$ [Repo], joint carry predicates",
+        "lower_coefficient": 2,
+        "upper_coefficient": 3.5
+      },
+      "u2": {
+        "lower": "$2n-3$ for $n\\ge3$, by basis inclusion",
+        "upper": "$4.5n+O(\\sqrt n)$ [Repo], joint carry predicates",
+        "lower_coefficient": 2,
+        "upper_coefficient": 4.5
+      }
+    },
+    "exact3": {
+      "b2": {
+        "lower": "$2n-3$ for $n\\ge4$ [Sc74]",
+        "upper": "$3.5n+O(\\sqrt n)$ [Repo], joint carry predicates",
+        "lower_coefficient": 2,
+        "upper_coefficient": 3.5
+      },
+      "u2": {
+        "lower": "$2n-3$ for $n\\ge4$, by basis inclusion",
+        "upper": "$4.5n+O(\\sqrt n)$ [Repo], joint carry predicates",
+        "lower_coefficient": 2,
+        "upper_coefficient": 4.5
+      }
+    }
+  },
+  "source_audit": {
+    "GKL25": "Primary text, Theorem 1 and Section 2.1: m excludes identically zero output bits.",
+    "Zw91": "Author's primary draft, Theorem 3.3 and Section 4. The paper does not establish a general 7n+o(n) upper bound.",
+    "KPS22": "Local primary TeX source, MOD3 theorem and fixed-threshold theorem.",
+    "Se26": "Primary arXiv HTML: SUM lower bound and multi-output inequality (8); unary decoding and SORT. The monotone THR2 lower bound must not be transferred to B2/U2.",
+    "Se20": "Publisher abstract via Crossref DOI 10.4213/dm1547. Full article unavailable in this audit; threshold statements also quoted in Se26 and KPS22.",
+    "KPS26": "Primary arXiv HTML, Theorem 6: monotone THR2 upper bound.",
+    "St77": "Checked through primary papers KPS22 and Zw91 and survey Se26, not independently re-proved.",
+    "Sc74": "Secondary attribution in README and Se26. Restricted EXACT domains avoid the AND-function exception at n=k.",
+    "KM65_LS73": "Checked through Se26 and the earliest-output argument for a set of n-2 distinct non-extreme thresholds.",
+    "DKKY10": "Checked through KPS22, GKL25 and Se26.",
+    "Repo": "Constructive proofs in util/consequences.py and exactly verified block/circuit witnesses; not a claim of literature novelty."
+  }
+}

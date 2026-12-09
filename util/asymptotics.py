@@ -1,8 +1,11 @@
-"""Estimate the linear coefficient a of size(n) ~ a*n from the best sizes.
+"""Legacy descriptive AICc fits to stored upper bounds.
 
-A straight least-squares line is biased by the lower-order terms (for
-example, SUM and MAJ have a -Theta(log n) term, so a line gives 4.3n instead
-of 4.5n).  Instead, we fit every model
+These coefficients do not estimate the unknown optimal complexity reliably.
+The current finite-size forecaster is in forecast.py, with nested backtests.
+
+A straight least-squares line can be biased by logarithmic corrections in
+constructions. A richer fit still describes stored upper bounds rather
+than proving anything about optimal complexities. Here we fit every model
 
     size(n) = a*n + d + [log term] + [c*popcount(n)] + [residue terms]
 
