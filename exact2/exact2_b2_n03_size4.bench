@@ -1,11 +1,12 @@
 # exact2, n = 3, basis B2, size 4 (NOT gates are free)
-# source: circuit_improvement/circuits/mod3/mod3_3_2_size4.ckt
+# source: abc recipes (seed 189718121): if -K 4 -a; strash; dc2 | &get; &deepsyn -I 1 -J 20 -T 20; &put | r2rs; b | r2rs; b | resyn; resyn | resyn3; resyn3 | &get; &deepsyn -I 1 -J 20 -T 20; &put | c2rs; b | rewire -I 20; b | dc2; b | orchestrate; b; orchestrate | resyn2; resyn2 | resyn; resyn | orchestrate; b; orchestrate | resyn2a; resyn2a | resyn2a; resyn2a | resyn3; resyn3 | c2rs; b | &get; &deepsyn -I 1 -J 20 -T 20; &put | &get; &dc2; &put
+# depth: 3
 INPUT(x1)
 INPUT(x2)
 INPUT(x3)
 OUTPUT(y)
 g1 = XOR(x2, x3)
-g2 = NOR(x3, g1)
+g2 = NOR(x2, x3)
 g3 = NOR(x1, g2)
 g4 = XOR(g1, g3)
 y = BUFF(g4)
