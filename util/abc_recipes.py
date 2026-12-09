@@ -220,12 +220,45 @@ def trial(args):
         inp = os.path.join(d, 'in.bench')
         write_bench(c0, inp)
         shutil.copy(ABC_RC, os.path.join(d, 'abc.rc'))
-        seq = [rnd.choice(COMMANDS) if rnd.random() < 0.8 else rnd.choice(EXTRA) for _ in range(length)]
-        parts = ['read_bench in.bench', 'strash', 'write_aiger -s s000.aig']
-        for i, cmd in enumerate(seq, 1):
-            parts += [cmd, 'strash', 'write_aiger -s s%03d.aig' % i]
-        # a step that hangs only loses the steps after it
-        run_abc('; '.join(parts), d, timeout=60 * length + 120)
+        # rewire builds truth tables of n-variable functions: only for small n
+        cmds = COMMANDS if n <= 20 else [c for c in COMMANDS if not c.startswith('rewire')]
+        seq = [rnd.choice(cmds) if rnd.random() < 0.8 else rnd.choice(EXTRA) for _ in range(length)]
+        run_abc('read_bench in.bench; strash; write_aiger -s s000.aig', d, timeout=120)
+        if not os.path.exists(os.path.join(d, 's000.aig')):
+            return None
+        # ABC's rewire sometimes returns a non-equivalent network, so the
+        # sequence is run in segments ending at a rewire, and a rewire step
+        # that fails cec is dropped (the next segment starts before it).
+        cur_aig, i = 's000.aig', 0
+        while i < len(seq):
+            j = i
+            while j < len(seq) and not seq[j].startswith('rewire'):
+                j += 1
+            seg = seq[i:j + 1]
+            parts = ['read %s' % cur_aig]
+            for k, cmd in enumerate(seg, i + 1):
+                parts += [cmd, 'strash', 'write_aiger -s s%03d.aig' % k]
+            # a step that hangs only loses the steps after it
+            run_abc('; '.join(parts), d, timeout=60 * len(seg) + 60)
+            last = i + len(seg)
+            done = max([k for k in range(i, last + 1) if os.path.exists(os.path.join(d, 's%03d.aig' % k))],
+                       default=None)
+            if done is None:
+                break
+            if done < last:  # command done+1 failed or timed out: skip it
+                cur_aig = 's%03d.aig' % done
+                i = done + 1
+                continue
+            if seg[-1].startswith('rewire'):
+                prev = 's%03d.aig' % (last - 1)
+                out = run_abc('cec %s s%03d.aig' % (prev, last), d, timeout=300) or ''
+                if 'Networks are equivalent' not in out:
+                    os.remove(os.path.join(d, 's%03d.aig' % last))
+                    cur_aig = prev
+                    i = last
+                    continue
+            cur_aig = 's%03d.aig' % last
+            i = last
         steps = sorted(glob.glob(os.path.join(d, 's*.aig')))
         cands = []
         for p in steps:

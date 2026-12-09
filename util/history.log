@@ -3599,3 +3599,5 @@
 2026-12-09 14:18:23 exact3 u2 n=62 301 -> 291  [consequences: full-adder carry column plus joint OR/THR2 and parity]
 2026-12-09 14:18:24 exact3 u2 n=63 310 -> 295  [consequences: full-adder carry column plus joint OR/THR2 and parity]
 2026-12-09 16:25:01 mod3 u2 n=63 334 -> 334 (depth 153 -> 152)  [abc recipes (seed 4): orchestrate; b; orchestrate | resyn2; resyn2 | if -g -K 6 -C 8; b | c2rs; b | resyn2a; resyn2a]
+2026-12-09 16:25:36 threshold4 u2 n=62 286 -> 286 (depth 70 -> 68)  [abc recipes (seed 783937416): resyn3; resyn3 | dch -f; strash; dc2 | resyn; resyn | dc2; b | if -g -K 6 -C 8; b | orchestrate; b; orchestrate | dch -f; strash; dc2 | rewire -I 20; b | resyn3; resyn3 | r2rs; b]
+2026-12-09 16:25:58 exact3 u2 n=33 154 -> 153 (depth 40 -> 37)  [abc recipes (seed 772644379): dch -f; strash; dc2 | r2rs; b | &get; &deepsyn -I 1 -J 20 -T 20; &put | rewire -I 20; b | &get; &deepsyn -I 1 -J 20 -T 20; &put | resyn2; resyn2 | r2rs; b | rewire -I 20; b | resyn3; resyn3 | resyn2; resyn2]
