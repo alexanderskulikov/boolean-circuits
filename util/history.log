@@ -3598,3 +3598,4 @@
 2026-12-09 14:18:23 exact3 u2 n=61 296 -> 286  [consequences: full-adder carry column plus joint OR/THR2 and parity]
 2026-12-09 14:18:23 exact3 u2 n=62 301 -> 291  [consequences: full-adder carry column plus joint OR/THR2 and parity]
 2026-12-09 14:18:24 exact3 u2 n=63 310 -> 295  [consequences: full-adder carry column plus joint OR/THR2 and parity]
+2026-12-09 16:25:01 mod3 u2 n=63 334 -> 334 (depth 153 -> 152)  [abc recipes (seed 4): orchestrate; b; orchestrate | resyn2; resyn2 | if -g -K 6 -C 8; b | c2rs; b | resyn2a; resyn2a]
