@@ -1,0 +1,661 @@
+{
+  "stored_sizes_checked": 1232,
+  "bold_functional_checks": 46,
+  "finite_bound_checks": 490,
+  "patterns": [
+    {
+      "function": "sum",
+      "basis": "u2",
+      "range": [
+        2,
+        63
+      ],
+      "formula": "7n-4m-3popcount(n)",
+      "matches": true
+    },
+    {
+      "function": "mod3",
+      "basis": "b2",
+      "range": [
+        2,
+        63
+      ],
+      "formula": "3n-5-[3|n]",
+      "matches": true
+    },
+    {
+      "function": "mod3",
+      "basis": "u2",
+      "range": [
+        7,
+        63
+      ],
+      "formula": "(11n-26+[n odd])/2",
+      "matches": true
+    },
+    {
+      "function": "mod4",
+      "basis": "b2",
+      "range": [
+        5,
+        63
+      ],
+      "formula": "floor(5n/2)-3-[4|n]",
+      "matches": true
+    },
+    {
+      "function": "mod4",
+      "basis": "u2",
+      "range": [
+        7,
+        63
+      ],
+      "formula": "5n-8-[n odd]",
+      "matches": true
+    }
+  ],
+  "small_sat_replays": [
+    {
+      "function": "majority",
+      "basis": "b2",
+      "n": 2,
+      "size": 1,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "majority",
+      "basis": "b2",
+      "n": 3,
+      "size": 4,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "majority",
+      "basis": "b2",
+      "n": 4,
+      "size": 7,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "majority",
+      "basis": "u2",
+      "n": 2,
+      "size": 1,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "majority",
+      "basis": "u2",
+      "n": 3,
+      "size": 4,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "majority",
+      "basis": "u2",
+      "n": 4,
+      "size": 7,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "mod3",
+      "basis": "b2",
+      "n": 2,
+      "size": 1,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "mod3",
+      "basis": "b2",
+      "n": 3,
+      "size": 3,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "mod3",
+      "basis": "b2",
+      "n": 4,
+      "size": 7,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "mod3",
+      "basis": "u2",
+      "n": 2,
+      "size": 1,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "mod3",
+      "basis": "u2",
+      "n": 3,
+      "size": 5,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "mod4",
+      "basis": "b2",
+      "n": 2,
+      "size": 1,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "mod4",
+      "basis": "b2",
+      "n": 3,
+      "size": 2,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "mod4",
+      "basis": "b2",
+      "n": 4,
+      "size": 5,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "mod4",
+      "basis": "u2",
+      "n": 2,
+      "size": 1,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "mod4",
+      "basis": "u2",
+      "n": 3,
+      "size": 2,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "mod4",
+      "basis": "u2",
+      "n": 4,
+      "size": 7,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "sort",
+      "basis": "b2",
+      "n": 2,
+      "size": 2,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "sort",
+      "basis": "b2",
+      "n": 3,
+      "size": 6,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "sort",
+      "basis": "u2",
+      "n": 2,
+      "size": 2,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "sort",
+      "basis": "u2",
+      "n": 3,
+      "size": 6,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "sort",
+      "basis": "u2",
+      "n": 4,
+      "size": 10,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "sum",
+      "basis": "b2",
+      "n": 2,
+      "size": 2,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "sum",
+      "basis": "b2",
+      "n": 3,
+      "size": 5,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "sum",
+      "basis": "u2",
+      "n": 2,
+      "size": 3,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "sum",
+      "basis": "u2",
+      "n": 3,
+      "size": 7,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "threshold2",
+      "basis": "b2",
+      "n": 2,
+      "size": 1,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "threshold2",
+      "basis": "b2",
+      "n": 3,
+      "size": 4,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "threshold2",
+      "basis": "b2",
+      "n": 4,
+      "size": 7,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "threshold2",
+      "basis": "u2",
+      "n": 2,
+      "size": 1,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "threshold2",
+      "basis": "u2",
+      "n": 3,
+      "size": 4,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "threshold2",
+      "basis": "u2",
+      "n": 4,
+      "size": 7,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "threshold3",
+      "basis": "b2",
+      "n": 3,
+      "size": 2,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "threshold3",
+      "basis": "b2",
+      "n": 4,
+      "size": 7,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "threshold3",
+      "basis": "u2",
+      "n": 3,
+      "size": 2,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "threshold3",
+      "basis": "u2",
+      "n": 4,
+      "size": 7,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "threshold4",
+      "basis": "b2",
+      "n": 4,
+      "size": 3,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "threshold4",
+      "basis": "u2",
+      "n": 4,
+      "size": 3,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "exact2",
+      "basis": "b2",
+      "n": 2,
+      "size": 1,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "exact2",
+      "basis": "b2",
+      "n": 3,
+      "size": 4,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "exact2",
+      "basis": "b2",
+      "n": 4,
+      "size": 6,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "exact2",
+      "basis": "u2",
+      "n": 2,
+      "size": 1,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "exact2",
+      "basis": "u2",
+      "n": 3,
+      "size": 6,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "exact3",
+      "basis": "b2",
+      "n": 3,
+      "size": 2,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "exact3",
+      "basis": "b2",
+      "n": 4,
+      "size": 7,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    },
+    {
+      "function": "exact3",
+      "basis": "u2",
+      "n": 3,
+      "size": 2,
+      "statuses_for_sizes_0_through_size_minus_1": [
+        "unsat",
+        "unsat"
+      ],
+      "all_unsat": true
+    }
+  ],
+  "forecast_evaluation": {
+    "target": "continuation of stored upper bounds, not optimal complexity",
+    "heldout_predictions": 800,
+    "new_mae": 1.0098670022996452,
+    "aicc_mae": 1.1302199007116398,
+    "sequences_improved": 9,
+    "sequences_worse": 6
+  },
+  "small_sat_scope": "Solver outcome replay, not independently checked proof certificates."
+}

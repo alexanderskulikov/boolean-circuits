@@ -39,45 +39,53 @@ for $n \le 3$ so is $\mathrm{THR}_4$, so those files are missing.
 
 ## Known bounds
 
-Lower and upper bounds on the circuit size of the ten functions that are
-known from the literature (b2 / u2 as above; NOT gates are free).  A u2
+Selected verified bounds on the **optimal** circuit size (NOT gates are
+free), including deductions from the stored constructions [Repo].
+This is not an exhaustive literature survey. A u2
 circuit is also a b2 circuit, so every b2 lower bound is a u2 lower bound and
-every u2 upper bound is a b2 upper bound; the table repeats such a bound only
-when nothing better is known.  The sizes in this repository for $n \le 63$
-are in [Sizes](#sizes), and the linear coefficients they suggest are in
-[Plots](#plots).
+every u2 upper bound is a b2 upper bound. Transferred bounds are labelled
+as such.  The sizes in this repository for $n \le 63$
+are in [Sizes](#sizes). These stored sizes are upper bounds; their forecasts
+in [Plots](#plots) do not predict exact optimal complexities.
 
 | function | basis | lower bound | upper bound |
 |---|---|---|---|
-| $\mathrm{SUM}$ | b2 | $2.5n - O(1)$ [St77]; $2.5n + \Omega(\log n)$ [Se26] | $4.5n + o(n)$ [DKKY10]; $4.5n - 2m$ [GKL25] |
-| | u2 | $4n - O(1)$ (from [Zw91], output $s_1$) | $7n$ (full adders, 7 gates each, and half adders) |
-| $\mathrm{MAJ}$ | b2 | $2.5n - O(1)$ [St77] | $4.5n + o(n)$ [DKKY10] (via $\mathrm{SUM}$) |
-| | u2 | $2.5n - O(1)$ [St77] | $7n + o(n)$ [Zw91] |
-| $\mathrm{MOD}_3$ | b2 | $2.5n - O(1)$ [St77] | $3n - 5 - [n \equiv 0 \pmod 3]$ [KPS22] (conjectured exact [Kn15]) |
-| | u2 | $4n - O(1)$ [Zw91] | $5.5n + O(1)$ [KKY09] |
-| $\mathrm{MOD}_4$ | b2 | $2.5n - O(1)$ [St77] | $2.5n + O(1)$ [St77] |
-| | u2 | $4n - O(1)$ [Zw91] | $5n - 7$ for odd $n$ [Zw91] |
-| $\mathrm{SORT}$ | b2 | $3n - 6$ [KM65, LS73, Se26] | $6.5n + O(\sqrt n)$ [Se26] (via $\mathrm{SUM}$) |
-| | u2 | $3n - 6$ | $O(n)$ (via $\mathrm{SUM}$) |
-| $\mathrm{THR}_2$ | b2 | $2n - 3$ [KM65, Sc74] | $2n + O(\sqrt n)$ [Se20] |
-| | u2 | $2n - 3$ | $2n + O(\sqrt n)$ [Se20] (monotone size is $2n + \Theta(\sqrt n)$) |
-| $\mathrm{THR}_3$ | b2 | $2n - O(1)$ [St77] | $3n + O(\log n)$ [Se20] |
-| | u2 | $2n - O(1)$ | $3n + O(\log n)$ [Se20] |
-| $\mathrm{THR}_4$ | b2 | $2n - O(1)$ [St77] | $3.5n + o(n)$ [KPS22] |
-| | u2 | $2n - O(1)$ | $4n + o(n)$ [Se20] |
-| $\mathrm{EXACT}_2$ | b2 | $2n - 3$ [Sc74] | $4.5n + o(n)$ [DKKY10] |
-| | u2 | $2n - 3$ | $7n + o(n)$ [Zw91] |
-| $\mathrm{EXACT}_3$ | b2 | $2n - 3$ [Sc74] | $4.5n + o(n)$ [DKKY10] |
-| | u2 | $2n - 3$ | $7n + o(n)$ [Zw91] |
+| $\mathrm{SUM}$ | b2 | $2.5n+\Omega(\log n)$ [St77, Se26] | $4.5n-2m$ [GKL25] |
+|  | u2 | $4n-O(1)$ [Zw91], from output $s_1$ | $7n-4m-3p$ (FA/HA construction) |
+| $\mathrm{MAJ}$ | b2 | $2.5n-O(1)$ [St77] | $4.5n-m-1$ (SUM [GKL25] + comparator) |
+|  | u2 | $2.5n-O(1)$ [St77], by basis inclusion | $7n-3m-3p-1$ (SUM + comparator) |
+| $\mathrm{MOD_3}$ | b2 | $2.5n-O(1)$ [St77] | $3n-5-[3\mid n]$ for $n\ge3$ [KPS22]; conjectured exact [Kn15] |
+|  | u2 | $4n-O(1)$ [Zw91] | $\frac{11}{2}n+O(1)$ [KKY09]; repeated block cycle verified in [Repo] |
+| $\mathrm{MOD_4}$ | b2 | $2.5n-O(1)$ [St77] | $2.5n+O(1)$ [St77] |
+|  | u2 | $4n-O(1)$ [Zw91] | $5n+O(1)$ [Zw91] |
+| $\mathrm{SORT}$ | b2 | $3n-6$ [KM65, LS73, Se26] | $6.5n+O(\sqrt n)$ [Se26] |
+|  | u2 | $3n-6$, by basis inclusion | $9n+O(\sqrt n)$ (SUM + AND/OR unary decoder [Se26]) |
+| $\mathrm{THR_2}$ | b2 | $2n-3$ [KM65, Sc74] | $2n+\sqrt{2n}+O(n^{1/3})$ [KPS26] |
+|  | u2 | $2n-3$, by basis inclusion | $2n+\sqrt{2n}+O(n^{1/3})$ [KPS26], monotone construction |
+| $\mathrm{THR_3}$ | b2 | $2n-O(1)$ [St77] | $3n+O(\log n)$ [Se20], monotone construction |
+|  | u2 | $2n-O(1)$, by basis inclusion | $3n+O(\log n)$ [Se20], monotone construction |
+| $\mathrm{THR_4}$ | b2 | $2n-O(1)$ [St77] | $3.5n+o(n)$ [KPS22] |
+|  | u2 | $2n-O(1)$, by basis inclusion | $4n+o(n)$ [Se20], monotone construction |
+| $\mathrm{EXACT_2}$ | b2 | $2n-3$ for $n\ge3$ [Sc74] | $3.5n+O(\sqrt n)$ [Repo], joint carry predicates |
+|  | u2 | $2n-3$ for $n\ge3$, by basis inclusion | $4.5n+O(\sqrt n)$ [Repo], joint carry predicates |
+| $\mathrm{EXACT_3}$ | b2 | $2n-3$ for $n\ge4$ [Sc74] | $3.5n+O(\sqrt n)$ [Repo], joint carry predicates |
+|  | u2 | $2n-3$ for $n\ge4$, by basis inclusion | $4.5n+O(\sqrt n)$ [Repo], joint carry predicates |
+
+These bounds determine the leading coefficient of optimal complexity for
+THR2 in both bases (2) and MOD4 in B2 (2.5). In the other rows a gap remains.
+An empirical fit to stored circuits cannot close such a gap or supply a
+lower bound, even if it matches every observed size exactly.
 
 Notes.
 
-* $m = \lceil \log_2(n+1) \rceil$ is the number of outputs of $\mathrm{SUM}$.
+* $m = \lceil \log_2(n+1) \rceil$ is the number of outputs of $\mathrm{SUM}$
+  and $p=\mathrm{popcount}(n)$.
   [GKL25] proves $4.5n - 2m$ more generally, for adding $n$ bits of arbitrary
-  weights into $m$ output bits.  [DKKY10] proves $4.5n + o(n)$ for every
+  weights into $m$ **nonconstant** output bits; identically zero positions
+  are excluded.  [DKKY10] proves $4.5n + o(n)$ for every
   symmetric function (and $3n + O(1)$ for $\mathrm{MOD}_3$, first shown in
   [KKY09]).
-* [St77] proves $2.5n - O(1)$ for $\mathrm{MOD}_k$ for every $k \ge 3$, and for
+* [St77] proves $2.5n - O(1)$ for $\mathrm{MOD}_k$ for every fixed $k \ge 3$, and for
   $\mathrm{MOD}_4$ this is tight.  For $\mathrm{THR}_k = [s \ge k]$ it gives
   $2n + \min\{k, n - k\} - O(1)$ (as quoted in [Se26]), hence $2.5n - O(1)$
   for $\mathrm{MAJ}$ and $2n - O(1)$ for constant $k$.  For the components of
@@ -87,9 +95,20 @@ Notes.
   except eight simple ones (as quoted by Paterson, *Astérisque* 38–39, 1976).
 * [Zw91] proves $4n - O(1)$ over u2 for every symmetric function whose value
   vector $(f(0), \dots, f(n))$ has neither long constant nor long alternating
-  runs; this includes $\mathrm{MOD}_k$ for $k \ge 3$ and the function
+  runs; this includes $\mathrm{MOD}_k$ for fixed $k \ge 3$ and the function
   $[s \bmod 4 \in \{2, 3\}]$, which is the output $s_1$ of $\mathrm{SUM}$.
-  It also gives $7n + o(n)$ over u2 for every symmetric function.
+  Section 4 gives $5n-7$ for MOD4 when $n\ge3$ is odd; padding one input
+  with 0 gives $5n-2$ for even $n\ge2$.
+  The general U2 bound $7n+o(n)$ instead follows from SUM followed by an
+  $O(2^m/m)=o(n)$ circuit for the final function of the sum bits.
+* The full-/half-adder construction uses $n-m$ full adders and $m-p$ half
+  adders. Their U2 costs are 7 and 3, giving $7n-4m-3p$. A fixed comparison
+  of $m$ bits costs at most $m-1$ AND/OR gates, giving the displayed MAJ
+  bounds. A binary-to-unary decoder costs $2n+O(\sqrt n)$ AND/OR gates
+  [Se26], giving the U2 SORT bound.
+* The EXACT lower bounds exclude the AND-function cases: EXACT2 uses
+  $n\ge3$ and EXACT3 uses $n\ge4$. In particular, EXACT3 on three inputs
+  costs 2, contradicting an unqualified $2n-3$ lower bound.
 * The lower bound for $\mathrm{SORT}$ combines $2n - 3$ for each output
   except the minimum and the maximum [KM65] with
   $C(f_1, \dots, f_k) \ge \min_i C(f_i) + k - 1$ [LS73], as done in [Se26].
@@ -101,23 +120,30 @@ Notes.
   do not apply to u2.  [KPS22] gives
   $(4.5 - 2^{2 - \lceil \log_2 k \rceil}) n + o(n)$ over b2 for constant
   $k \ge 4$.
+* [Repo] gives joint THR1--THR4 and EXACT0--EXACT3 circuits of size
+  $3.5n+O(\sqrt n)$ in B2 and $4.5n+O(\sqrt n)$ in U2. A full-adder
+  column yields $s=p_0+2G$. Compute $q=[G\ge1]$ and $r=[G\ge2]$
+  jointly by the grid construction; then EXACT2 is
+  $\neg p_0\land q\land\neg r$ and EXACT3 is $p_0\land q\land\neg r$.
 * [KKY09] builds $\mathrm{MOD}_3$ from a chain of blocks, each adding 2 inputs
   to a 2-wire encoding of $s \bmod 3$ with 11 u2 gates (and 3 inputs with
-  9 b2 gates).  `util/chain.py` searches all such chains (all encodings,
-  exactly synthesized first, middle and last blocks), so the u2 circuits here
-  contain this construction with optimized ends; their sizes are exactly
-  $5.5n - 13 + [n \text{ odd}]/2$ for $7 \le n \le 63$.
+  9 b2 gates). The stored transitions MID1_-012_0121 and MID1_0121_-012
+  process two inputs with 11 gates. The 3-gate IN2_-012 and free
+  OUT0_-012 close the cycle, proving coefficient $11/2$ with bounded padding.
+  `util/chain.py` searches such chains with optimized ends; their observed
+  sizes for $7 \le n \le 63$ are listed below.
 * Knuth [Kn15] conjectured that $C(\mathrm{MOD}_n^{3,r}) = 3n - 5 - [(n + r) \equiv 0 \pmod 3]$
   for $n \ge 3$ and every $r$; the circuits here match it for $r = 0$ and
   $3 \le n \le 63$.
-* For comparison, the strongest lower bounds known for any explicit function
-  are $3.1n - o(n)$ over b2 [LY22] (before that, $(3 + 1/86)n - o(n)$
+* For comparison, known lower bounds for general explicit functions include $3.1n - o(n)$ over b2 [LY22] (before that, $(3 + 1/86)n - o(n)$
   [FGHK16]) and $5n - o(n)$ over u2 [IM02] (before that, $4.5n - o(n)$
-  [LR01]).  These functions are not symmetric; we are not aware of lower
-  bounds above $2.5n - O(1)$ over b2 or $4n - O(1)$ over u2 for any symmetric
-  function.
+  [LR01]). These functions are not symmetric. The listed bounds give no
+  leading lower coefficient above 2.5 in B2 or 4 in U2 for a **single-output**
+  symmetric function; multi-output operators SUM and SORT are separate.
 * Exact values for small $n$ are the **bold** entries of [Sizes](#sizes)
-  (SAT-based exact synthesis).
+  (SAT-based exact synthesis). The repeatable numeric and SAT audit is
+  [util/audit_readme.py](util/audit_readme.py); its latest results are in
+  [util/data/readme_audit.json](util/data/readme_audit.json).
 
 References.
 
@@ -130,6 +156,7 @@ References.
 * [KKY09] A. Kojevnikov, A. S. Kulikov, G. Yaroslavtsev. Finding efficient circuits using SAT-solvers. *SAT 2009*, LNCS 5584, 32–44. [doi:10.1007/978-3-642-02777-2_5](https://doi.org/10.1007/978-3-642-02777-2_5)
 * [Kn15] D. E. Knuth. *The Art of Computer Programming, Vol. 4, Fascicle 6: Satisfiability.* Addison-Wesley, 2015.
 * [KPS22] A. S. Kulikov, D. Pechenev, N. Slezkin. SAT-based circuit local improvement. *MFCS 2022*, LIPIcs 241, 67:1–67:15. [arXiv:2102.12579](https://arxiv.org/abs/2102.12579)
+* [KPS26] A. Krapivin, B. Przybocki, B. Subercaseaux. Near-Optimal Encodings of Cardinality Constraints. 2026. [arXiv:2603.28954](https://arxiv.org/abs/2603.28954), Theorem 6.
 * [LR01] O. Lachish, R. Raz. Explicit lower bound of 4.5n − o(n) for Boolean circuits. *STOC 2001*, 399–408.
 * [LS73] E. A. Lamagna, J. E. Savage. On the logical complexity of symmetric switching functions in monotone and complete bases. Tech. report, Brown University, 1973.
 * [LY22] J. Li, T. Yang. 3.1n − o(n) circuit lower bounds for explicit functions. *STOC 2022*. [ECCC TR21-023](https://eccc.weizmann.ac.il/report/2021/023/)
@@ -138,6 +165,11 @@ References.
 * [Se26] I. S. Sergeev. Complexity of basic Boolean operators for digital circuit design. 2026. [arXiv:2603.24319](https://arxiv.org/abs/2603.24319)
 * [St77] L. J. Stockmeyer. On the combinational complexity of certain symmetric Boolean functions. *Math. Systems Theory* 10:323–336, 1977. [doi:10.1007/BF01683282](https://doi.org/10.1007/BF01683282)
 * [Zw91] U. Zwick. A 4n lower bound on the combinational complexity of certain symmetric Boolean functions over the basis of unate dyadic Boolean functions. *SIAM J. Comput.* 20(3):499–505, 1991. [doi:10.1137/0220032](https://doi.org/10.1137/0220032)
+
+* [Repo] Constructive deductions and exact verification: [util/consequences.py](util/consequences.py), [results](util/data/consequences_20261209.json). Literature novelty is not claimed.
+
+The source-by-source audit, including secondary-source checks, is recorded
+in [util/data/bounds.json](util/data/bounds.json).
 
 ## Contributing
 
@@ -148,48 +180,73 @@ the circuit on all $2^n$ inputs and checks the size in the file name.
 
 ## Plots
 
-Red points are the sizes below.  A straight least-squares line is a poor
-predictor of the linear coefficient: lower-order terms bias it (for example,
-SUM and MAJ over B2 have a $-\Theta(\log n)$ term, and a line gives $4.3n$
-although the data fit $4.5n - O(\log n)$).  So `util/asymptotics.py` fits
-every model
+Red points are the **stored upper bounds**. Neither an exact fit nor an
+estimated coefficient establishes an exact complexity or its asymptotic
+coefficient. The old AICc fit suggested 3.77 for EXACT3/B2, although a
+construction proves upper coefficient 3.5; its 2.70 for THR3/B2 is likewise
+not evidence of a construction beating 3.
 
-$$a n + d + [\text{one of } \lceil\log_2(n+1)\rceil,\ \log_2 n,\ \sqrt n] + [c \cdot \mathrm{popcount}(n)] + [\text{terms for } n \bmod 2, 3, 4]$$
+[util/forecast.py](util/forecast.py) forecasts the continuation of stored
+sizes. It fits $an+d$ with logarithmic, square-root, cube-root, popcount and
+small residue corrections. Candidate slopes include values suggested by
+constructions and simple patterns. Models are selected by predicting the
+next eight sizes after training through 23, 31, 39, 47, and 55.
+The gray curves are these finite-size fits. The table gives predictions at
+64 and mean absolute errors in gates of the **whole selection procedure**
+on outer held-out blocks 24--31, 32--47 and 48--63. Model selection never
+uses the corresponding outer test values. The first fold falls back to
+AICc because there is insufficient inner validation data.
 
-to the sizes for $n \ge 8$ and keeps the one with the smallest AICc.  The gray
-curve is that model, and the table gives its coefficient $a$.  A "?" means that
-the data cannot tell which lower-order term is right: a model with another
-log term ($\lceil\log_2(n+1)\rceil$, $\log_2 n$, $\sqrt n$ or none) is almost
-as good (AICc within 10) but gives $a$ that differs by more than 0.1; the
-range of these values is given in parentheses.  `util/plot.py` redraws all plots
-and writes the coefficients to `util/data/coefficients.json`.
-In the table, "predicted" is this coefficient, and "lower" and "upper" are
-the linear coefficients of the best known lower and upper bounds from
-[Known bounds](#known-bounds) ("–": no bound with an explicit coefficient is
-known).
+These are retrospective backtests, not guarantees of future accuracy.
+They describe similar constructions and search effort; new constructions
+may change the sequence. A prediction at a new $n$ is not itself a verified
+upper bound.
+The new method improves average error across the 20 sequences but does not
+win on every sequence; both errors are shown. Predictions at 64, 80 and 96,
+all held-out predictions, and sensitivity ranges across competitive models
+are in [util/data/coefficients.json](util/data/coefficients.json).
+Sensitivity ranges are not confidence intervals. Running util/plot.py
+redraws plots and recomputes these data.
 
-| function | basis | lower | predicted | upper |
-|---|---|:---:|:---:|:---:|
-| majority | b2 | 2.5 | 4.60 | 4.5 |
-| majority | u2 | 2.5 | 7.07 | 7 |
-| mod3 | b2 | 2.5 | 3.00 | 3 |
-| mod3 | u2 | 4 | 5.50 | 5.5 |
-| mod4 | b2 | 2.5 | 2.50 | 2.5 |
-| mod4 | u2 | 4 | 5.00 | 5 |
-| sort | b2 | 3 | 6.59 ? (6.40–6.63) | 6.5 |
-| sort | u2 | 3 | 9.06 | – |
-| sum | b2 | 2.5 | 4.54 | 4.5 |
-| sum | u2 | 4 | 7.00 | 7 |
-| threshold2 | b2 | 2 | 2.11 ? (1.91–2.11) | 2 |
-| threshold2 | u2 | 2 | 2.13 ? (1.93–2.13) | 2 |
-| threshold3 | b2 | 2 | 2.70 ? (2.70–2.91) | 3 |
-| threshold3 | u2 | 2 | 2.74 ? (2.74–2.94) | 3 |
-| threshold4 | b2 | 2 | 3.18 ? (3.18–3.50) | 3.5 |
-| threshold4 | u2 | 2 | 4.50 ? (4.18–4.50) | 4 |
-| exact2 | b2 | 2 | 2.90 ? (2.66–2.90) | 4.5 |
-| exact2 | u2 | 2 | 2.76 ? (2.76–2.95) | 7 |
-| exact3 | b2 | 2 | 3.77 | 4.5 |
-| exact3 | u2 | 2 | 4.13 ? (4.13–4.50) | 7 |
+| function | B2: n=64 | U2: n=64 | B2 MAE: AICc / new | U2 MAE: AICc / new |
+|---|---:|---:|---:|---:|
+| majority | 266 | 404 | 1.95 / 2.69 | 2.17 / 2.06 |
+| mod3 | 187 | 339 | 0.00 / 0.00 | 0.00 / 0.00 |
+| mod4 | 156 | 312 | 0.00 / 0.00 | 0.00 / 0.00 |
+| sort | 398 | 532 | 3.27 / 2.68 | 2.53 / 1.81 |
+| sum | 271 | 417 | 0.58 / 0.67 | 0.00 / 0.00 |
+| threshold2 | 147 | 150 | 0.53 / 0.60 | 0.73 / 0.95 |
+| threshold3 | 197 | 197 | 0.69 / 0.66 | 0.90 / 0.51 |
+| threshold4 | 233 | 294 | 1.61 / 0.94 | 1.98 / 0.65 |
+| exact2 | 198 | 199 | 1.19 / 0.64 | 0.74 / 0.48 |
+| exact3 | 231 | 300 | 1.77 / 2.05 | 1.96 / 2.82 |
+
+Several sequences have exact descriptions **on the observed range**:
+
+| stored sizes | formula | matching range |
+|---|---|---|
+| SUM / U2 | $7n-4m-3p$ | $2\le n\le63$ |
+| MOD3 / B2 | $3n-5-[3\mid n]$ | $2\le n\le63$ |
+| MOD3 / U2 | $(11n-26+[n\text{ odd}])/2$ | $7\le n\le63$ |
+| MOD4 / B2 | $\lfloor5n/2\rfloor-3-[4\mid n]$ | $5\le n\le63$ |
+| MOD4 / U2 | $5n-8-[n\text{ odd}]$ | $7\le n\le63$ |
+
+The SUM formula is a constructive upper bound for every $n$; it does not
+prove that coefficient 7 is optimal. The MOD3/B2 formula has a proof as an
+upper bound and Knuth's conjecture as an equality. The other formulas here
+are observed patterns; extrapolating them is not a proof for larger $n$.
+
+On the stored range $2 \le n \le 63$, MAJ over b2 is at most
+$4.5n - 2m - 4$, MAJ over u2 is at most $7n - 13$, and SORT over b2
+is at most $6.5n - 11$. These are checks on the stored circuits, not
+consequences of dropping the lower-order terms of asymptotic bounds.
+The pairing construction behind the THR4/u2 bound uses
+$u_i=x_{2i-1}\lor x_{2i}$, $a_i=x_{2i-1}\land x_{2i}$ and
+$\mathrm{THR}_4(x)=T_4(u)\lor(T_3(u)\land T_1(a))\lor T_2(a)$,
+applied recursively (pad an unpaired input with 0). It and the b2
+construction using full-adder carries are implemented in
+`util/thr_pairs.py` and `util/thr4_carries.py`; their finite costs include
+the cost of the THR2 subcircuits.
 
 | b2 | u2 |
 |---|---|
@@ -228,19 +285,19 @@ synthesis (all smaller sizes are UNSAT).
 | 7 | 16 / 20 | 16 / 26 | 14 / 26 | 27 / 32 | 19 / 28 | 16 / 16 | 17 / 18 | 16 / 20 | 17 / 20 | 16 / 24 |
 | 8 | 21 / 25 | 19 / 31 | 16 / 32 | 33 / 38 | 25 / 37 | 19 / 19 | 21 / 21 | 21 / 25 | 20 / 23 | 22 / 29 |
 | 9 | 23 / 30 | 21 / 37 | 19 / 36 | 37 / 46 | 27 / 41 | 21 / 21 | 24 / 24 | 24 / 30 | 23 / 28 | 24 / 34 |
-| 10 | 28 / 35 | 25 / 42 | 22 / 42 | 43 / 58 | 31 / 48 | 24 / 25 | 28 / 29 | 29 / 35 | 28 / 31 | 29 / 39 |
+| 10 | 28 / 35 | 25 / 42 | 22 / 42 | 43 / 58 | 31 / 48 | 24 / 24 | 28 / 29 | 29 / 35 | 28 / 31 | 29 / 39 |
 | 11 | 31 / 42 | 28 / 48 | 24 / 46 | 49 / 63 | 34 / 52 | 27 / 27 | 31 / 32 | 32 / 40 | 30 / 34 | 32 / 44 |
 | 12 | 38 / 49 | 30 / 53 | 26 / 52 | 56 / 73 | 41 / 62 | 29 / 29 | 34 / 35 | 37 / 45 | 34 / 37 | 35 / 49 |
 | 13 | 39 / 54 | 34 / 59 | 29 / 56 | 62 / 80 | 43 / 66 | 32 / 32 | 38 / 38 | 39 / 50 | 38 / 40 | 40 / 54 |
-| 14 | 44 / 61 | 37 / 64 | 32 / 62 | 65 / 90 | 48 / 73 | 34 / 35 | 41 / 41 | 44 / 55 | 41 / 43 | 44 / 59 |
+| 14 | 44 / 62 | 37 / 64 | 32 / 62 | 65 / 90 | 48 / 73 | 34 / 35 | 41 / 41 | 44 / 55 | 41 / 43 | 44 / 59 |
 | 15 | 47 / 66 | 39 / 70 | 34 / 66 | 73 / 96 | 51 / 77 | 37 / 37 | 44 / 44 | 47 / 60 | 44 / 46 | 48 / 64 |
 | 16 | 55 / 74 | 43 / 75 | 36 / 72 | 79 / 108 | 59 / 89 | 39 / 39 | 47 / 47 | 52 / 67 | 47 / 49 | 51 / 69 |
-| 17 | 57 / 85 | 46 / 81 | 39 / 76 | 88 / 113 | 61 / 93 | 42 / 43 | 50 / 50 | 54 / 72 | 51 / 54 | 55 / 74 |
+| 17 | 57 / 85 | 46 / 81 | 39 / 76 | 88 / 113 | 61 / 93 | 42 / 42 | 50 / 50 | 54 / 72 | 51 / 54 | 55 / 74 |
 | 18 | 61 / 86 | 48 / 86 | 42 / 82 | 93 / 122 | 65 / 100 | 44 / 45 | 54 / 55 | 62 / 77 | 54 / 57 | 59 / 79 |
 | 19 | 64 / 93 | 52 / 92 | 44 / 86 | 98 / 127 | 68 / 104 | 46 / 47 | 57 / 58 | 65 / 81 | 57 / 60 | 64 / 84 |
 | 20 | 71 / 100 | 55 / 97 | 46 / 92 | 107 / 143 | 74 / 114 | 49 / 49 | 61 / 61 | 70 / 87 | 61 / 63 | 66 / 89 |
 | 21 | 73 / 108 | 57 / 103 | 49 / 96 | 112 / 148 | 77 / 118 | 51 / 51 | 64 / 64 | 73 / 92 | 64 / 66 | 70 / 94 |
-| 22 | 77 / 112 | 61 / 108 | 52 / 102 | 117 / 157 | 81 / 125 | 54 / 55 | 67 / 67 | 75 / 96 | 67 / 69 | 73 / 99 |
+| 22 | 77 / 112 | 61 / 108 | 52 / 102 | 117 / 158 | 81 / 125 | 54 / 55 | 67 / 67 | 75 / 96 | 67 / 69 | 73 / 99 |
 | 23 | 80 / 116 | 64 / 114 | 54 / 106 | 122 / 163 | 84 / 129 | 56 / 57 | 70 / 70 | 81 / 101 | 70 / 72 | 78 / 106 |
 | 24 | 89 / 126 | 66 / 119 | 56 / 112 | 134 / 180 | 93 / 142 | 58 / 59 | 73 / 73 | 85 / 106 | 73 / 75 | 81 / 109 |
 | 25 | 92 / 137 | 70 / 125 | 59 / 116 | 138 / 184 | 95 / 146 | 60 / 61 | 76 / 76 | 88 / 110 | 76 / 78 | 86 / 114 |
@@ -249,39 +306,39 @@ synthesis (all smaller sizes are UNSAT).
 | 28 | 106 / 152 | 79 / 141 | 66 / 132 | 158 / 212 | 110 / 167 | 68 / 69 | 85 / 85 | 100 / 125 | 85 / 87 | 98 / 131 |
 | 29 | 108 / 160 | 82 / 147 | 69 / 136 | 162 / 217 | 112 / 171 | 70 / 71 | 88 / 88 | 103 / 130 | 88 / 90 | 101 / 134 |
 | 30 | 112 / 164 | 84 / 152 | 72 / 142 | 167 / 226 | 116 / 178 | 72 / 73 | 91 / 91 | 108 / 135 | 91 / 95 | 106 / 141 |
-| 31 | 115 / 168 | 88 / 158 | 74 / 146 | 171 / 231 | 119 / 182 | 74 / 75 | 96 / 96 | 111 / 139 | 95 / 98 | 108 / 144 |
-| 32 | 124 / 181 | 91 / 163 | 76 / 152 | 189 / 247 | 129 / 197 | 76 / 77 | 98 / 99 | 115 / 144 | 98 / 101 | 110 / 149 |
+| 31 | 115 / 168 | 88 / 158 | 74 / 146 | 171 / 231 | 119 / 182 | 74 / 75 | 96 / 96 | 111 / 139 | 95 / 98 | 108 / 145 |
+| 32 | 124 / 181 | 91 / 163 | 76 / 152 | 189 / 247 | 129 / 197 | 76 / 77 | 98 / 99 | 115 / 144 | 98 / 101 | 110 / 150 |
 | 33 | 127 / 192 | 93 / 169 | 79 / 156 | 193 / 252 | 131 / 201 | 79 / 79 | 101 / 102 | 118 / 148 | 101 / 104 | 115 / 153 |
-| 34 | 133 / 197 | 97 / 174 | 82 / 162 | 203 / 261 | 135 / 208 | 82 / 83 | 105 / 105 | 123 / 154 | 105 / 107 | 117 / 159 |
+| 34 | 133 / 197 | 97 / 174 | 82 / 162 | 203 / 261 | 135 / 208 | 82 / 83 | 105 / 105 | 123 / 154 | 105 / 107 | 117 / 160 |
 | 35 | 134 / 200 | 100 / 180 | 84 / 166 | 206 / 270 | 138 / 212 | 84 / 85 | 108 / 108 | 126 / 159 | 108 / 110 | 122 / 165 |
-| 36 | 141 / 209 | 102 / 185 | 86 / 172 | 212 / 279 | 145 / 222 | 86 / 87 | 111 / 111 | 130 / 164 | 111 / 113 | 125 / 168 |
+| 36 | 141 / 209 | 102 / 185 | 86 / 172 | 212 / 279 | 145 / 222 | 86 / 87 | 111 / 111 | 130 / 164 | 111 / 113 | 125 / 170 |
 | 37 | 142 / 216 | 106 / 191 | 89 / 176 | 218 / 285 | 147 / 226 | 88 / 89 | 114 / 114 | 133 / 168 | 113 / 116 | 130 / 173 |
-| 38 | 146 / 220 | 109 / 196 | 92 / 182 | 221 / 295 | 151 / 233 | 90 / 91 | 117 / 117 | 137 / 173 | 117 / 119 | 132 / 178 |
-| 39 | 149 / 223 | 111 / 202 | 94 / 186 | 228 / 298 | 154 / 237 | 92 / 93 | 120 / 120 | 140 / 177 | 120 / 122 | 137 / 182 |
-| 40 | 157 / 240 | 115 / 207 | 96 / 192 | 241 / 320 | 163 / 250 | 94 / 95 | 123 / 123 | 145 / 182 | 123 / 125 | 143 / 186 |
+| 38 | 146 / 220 | 109 / 196 | 92 / 182 | 221 / 296 | 151 / 233 | 90 / 91 | 117 / 117 | 137 / 173 | 117 / 119 | 132 / 179 |
+| 39 | 149 / 223 | 111 / 202 | 94 / 186 | 228 / 302 | 154 / 237 | 92 / 93 | 120 / 120 | 140 / 177 | 120 / 122 | 137 / 182 |
+| 40 | 157 / 240 | 115 / 207 | 96 / 192 | 241 / 320 | 163 / 250 | 94 / 95 | 123 / 123 | 145 / 182 | 123 / 125 | 143 / 188 |
 | 41 | 161 / 244 | 118 / 213 | 99 / 196 | 244 / 326 | 165 / 254 | 96 / 99 | 126 / 126 | 148 / 186 | 126 / 128 | 145 / 191 |
-| 42 | 165 / 248 | 120 / 218 | 102 / 202 | 250 / 334 | 169 / 261 | 100 / 101 | 129 / 129 | 152 / 191 | 129 / 131 | 147 / 195 |
+| 42 | 165 / 248 | 120 / 218 | 102 / 202 | 250 / 334 | 169 / 261 | 100 / 101 | 129 / 129 | 152 / 191 | 129 / 131 | 147 / 196 |
 | 43 | 168 / 252 | 124 / 224 | 104 / 206 | 255 / 339 | 172 / 265 | 102 / 103 | 131 / 132 | 155 / 195 | 132 / 134 | 152 / 200 |
-| 44 | 174 / 259 | 127 / 229 | 106 / 212 | 262 / 352 | 179 / 275 | 104 / 105 | 135 / 135 | 160 / 201 | 135 / 137 | 156 / 206 |
-| 45 | 176 / 266 | 129 / 235 | 109 / 216 | 267 / 358 | 181 / 279 | 106 / 107 | 138 / 138 | 163 / 206 | 138 / 140 | 160 / 211 |
-| 46 | 180 / 270 | 133 / 240 | 112 / 222 | 271 / 366 | 185 / 286 | 108 / 109 | 141 / 141 | 167 / 211 | 141 / 143 | 162 / 215 |
+| 44 | 174 / 259 | 127 / 229 | 106 / 212 | 262 / 352 | 179 / 275 | 104 / 105 | 135 / 135 | 160 / 201 | 135 / 137 | 156 / 207 |
+| 45 | 176 / 266 | 129 / 235 | 109 / 216 | 267 / 358 | 181 / 279 | 106 / 107 | 138 / 138 | 163 / 206 | 138 / 140 | 160 / 212 |
+| 46 | 180 / 270 | 133 / 240 | 112 / 222 | 271 / 366 | 185 / 286 | 108 / 109 | 141 / 141 | 167 / 211 | 141 / 143 | 162 / 217 |
 | 47 | 183 / 274 | 136 / 246 | 114 / 226 | 275 / 371 | 188 / 290 | 110 / 111 | 144 / 144 | 170 / 215 | 144 / 146 | 167 / 221 |
-| 48 | 195 / 288 | 138 / 251 | 116 / 232 | 298 / 391 | 199 / 306 | 112 / 113 | 147 / 147 | 174 / 220 | 147 / 149 | 172 / 224 |
-| 49 | 200 / 302 | 142 / 257 | 119 / 236 | 301 / 396 | 201 / 310 | 114 / 117 | 150 / 150 | 177 / 224 | 150 / 152 | 176 / 229 |
+| 48 | 195 / 288 | 138 / 251 | 116 / 232 | 298 / 391 | 199 / 306 | 112 / 113 | 147 / 147 | 174 / 220 | 147 / 149 | 172 / 226 |
+| 49 | 200 / 302 | 142 / 257 | 119 / 236 | 301 / 396 | 201 / 310 | 114 / 117 | 150 / 150 | 177 / 224 | 150 / 152 | 176 / 230 |
 | 50 | 203 / 307 | 145 / 262 | 122 / 242 | 307 / 406 | 206 / 317 | 116 / 119 | 153 / 153 | 181 / 229 | 154 / 157 | 178 / 234 |
-| 51 | 205 / 311 | 147 / 268 | 124 / 246 | 311 / 411 | 209 / 321 | 120 / 121 | 156 / 156 | 184 / 233 | 156 / 158 | 183 / 238 |
+| 51 | 205 / 311 | 147 / 268 | 124 / 246 | 311 / 413 | 209 / 321 | 120 / 121 | 156 / 156 | 184 / 233 | 156 / 158 | 183 / 238 |
 | 52 | 212 / 318 | 151 / 273 | 126 / 252 | 319 / 424 | 216 / 331 | 122 / 123 | 159 / 159 | 189 / 238 | 159 / 161 | 186 / 244 |
 | 53 | 217 / 323 | 154 / 279 | 129 / 256 | 321 / 429 | 217 / 335 | 124 / 125 | 162 / 162 | 192 / 242 | 162 / 164 | 190 / 248 |
-| 54 | 219 / 329 | 156 / 284 | 132 / 262 | 326 / 437 | 221 / 342 | 126 / 127 | 165 / 165 | 196 / 247 | 165 / 167 | 193 / 252 |
-| 55 | 222 / 331 | 160 / 290 | 134 / 266 | 330 / 442 | 224 / 346 | 128 / 129 | 168 / 168 | 199 / 251 | 168 / 170 | 197 / 256 |
-| 56 | 228 / 343 | 163 / 295 | 136 / 272 | 341 / 460 | 234 / 359 | 130 / 131 | 171 / 171 | 204 / 258 | 171 / 173 | 203 / 262 |
-| 57 | 232 / 353 | 165 / 301 | 139 / 276 | 344 / 465 | 236 / 363 | 132 / 133 | 174 / 174 | 207 / 262 | 174 / 176 | 206 / 267 |
-| 58 | 237 / 358 | 169 / 306 | 142 / 282 | 349 / 473 | 240 / 370 | 134 / 137 | 177 / 177 | 211 / 267 | 177 / 179 | 210 / 271 |
-| 59 | 239 / 361 | 172 / 312 | 144 / 286 | 353 / 478 | 243 / 374 | 136 / 139 | 180 / 180 | 214 / 271 | 180 / 182 | 212 / 276 |
+| 54 | 219 / 329 | 156 / 284 | 132 / 262 | 326 / 437 | 221 / 342 | 126 / 127 | 165 / 165 | 196 / 247 | 165 / 167 | 193 / 253 |
+| 55 | 222 / 331 | 160 / 290 | 134 / 266 | 330 / 442 | 224 / 346 | 128 / 129 | 168 / 168 | 199 / 251 | 168 / 170 | 197 / 257 |
+| 56 | 228 / 343 | 163 / 295 | 136 / 272 | 341 / 460 | 234 / 359 | 130 / 131 | 171 / 171 | 204 / 258 | 171 / 173 | 203 / 264 |
+| 57 | 232 / 353 | 165 / 301 | 139 / 276 | 344 / 465 | 236 / 363 | 132 / 133 | 174 / 174 | 207 / 262 | 174 / 176 | 206 / 268 |
+| 58 | 237 / 358 | 169 / 306 | 142 / 282 | 349 / 473 | 240 / 370 | 134 / 137 | 177 / 177 | 211 / 267 | 177 / 179 | 210 / 273 |
+| 59 | 239 / 361 | 172 / 312 | 144 / 286 | 353 / 478 | 243 / 374 | 136 / 139 | 180 / 180 | 214 / 271 | 180 / 182 | 212 / 277 |
 | 60 | 245 / 368 | 174 / 317 | 146 / 292 | 361 / 491 | 250 / 384 | 138 / 141 | 183 / 183 | 218 / 276 | 183 / 185 | 215 / 281 |
-| 61 | 249 / 375 | 178 / 323 | 149 / 296 | 364 / 496 | 252 / 388 | 142 / 143 | 186 / 186 | 221 / 280 | 186 / 188 | 221 / 285 |
+| 61 | 249 / 375 | 178 / 323 | 149 / 296 | 364 / 496 | 252 / 388 | 142 / 143 | 186 / 186 | 221 / 280 | 186 / 188 | 221 / 286 |
 | 62 | 251 / 379 | 181 / 328 | 152 / 302 | 369 / 505 | 256 / 395 | 144 / 145 | 189 / 189 | 225 / 286 | 189 / 191 | 222 / 290 |
-| 63 | 254 / 382 | 183 / 334 | 154 / 306 | 373 / 510 | 259 / 399 | 146 / 147 | 192 / 192 | 228 / 289 | 192 / 194 | 227 / 294 |
+| 63 | 254 / 382 | 183 / 334 | 154 / 306 | 373 / 510 | 259 / 399 | 146 / 147 | 192 / 192 | 228 / 289 | 192 / 194 | 227 / 295 |
 
 ## How the circuits were found
 

@@ -34,40 +34,48 @@ def table():
     return '\n'.join(out)
 
 
-# Leading coefficients of the known bounds (section "Known bounds" of
-# README_head.md): (lower, upper) for each function and basis; None when no
-# bound with an explicit linear coefficient is known.
-BOUNDS = {
-    'majority b2': (2.5, 4.5), 'majority u2': (2.5, 7),
-    'mod3 b2': (2.5, 3), 'mod3 u2': (4, 5.5),
-    'mod4 b2': (2.5, 2.5), 'mod4 u2': (4, 5),
-    'sort b2': (3, 6.5), 'sort u2': (3, None),
-    'sum b2': (2.5, 4.5), 'sum u2': (4, 7),
-    'threshold2 b2': (2, 2), 'threshold2 u2': (2, 2),
-    'threshold3 b2': (2, 3), 'threshold3 u2': (2, 3),
-    'threshold4 b2': (2, 3.5), 'threshold4 u2': (2, 4),
-    'exact2 b2': (2, 4.5), 'exact2 u2': (2, 7),
-    'exact3 b2': (2, 4.5), 'exact3 u2': (2, 7),
-}
-
-
-def coefficients():
+def forecasts():
     p = os.path.join(REPO, 'util', 'data', 'coefficients.json')
-    coef = json.load(open(p)) if os.path.exists(p) else {}
-    fmt = lambda x: '–' if x is None else ('%g' % x)  # noqa: E731
-    rows = ['| function | basis | lower | predicted | upper |', '|---|---|:---:|:---:|:---:|']
+    if not os.path.exists(p):
+        return ''
+    coef = json.load(open(p))
+    rows = ['| function | B2: n=64 | U2: n=64 | B2 MAE: AICc / new | U2 MAE: AICc / new |',
+            '|---|---:|---:|---:|---:|']
     for f in FUNCTIONS:
+        cells, errors = [], []
         for b in BASES:
             e = coef.get('%s %s' % (f, b))
             if not e:
-                pred = '–'
-            elif e['uncertain']:
-                pred = '%.2f ? (%.2f–%.2f)' % (e['a'], e['low'], e['high'])
+                cells.append('–')
+                errors.append('–')
             else:
-                pred = '%.2f' % e['a']
-            lo, up = BOUNDS['%s %s' % (f, b)]
-            rows.append('| %s | %s | %s | %s | %s |' % (f, b, fmt(lo), pred, fmt(up)))
+                cells.append(str(round(e['forecasts']['64']['size'])))
+                errors.append('%.2f / %.2f' % (e['aicc_backtest_mae'], e['backtest_mae']))
+        rows.append('| %s | %s |' % (f, ' | '.join(cells + errors)))
     return '\n'.join(rows)
+
+
+def bounds():
+    data = json.load(open(os.path.join(REPO, 'util', 'data', 'bounds.json')))['functions']
+    labels = {'majority': 'MAJ', 'sum': 'SUM', 'sort': 'SORT', 'mod3': 'MOD_3',
+              'mod4': 'MOD_4', 'threshold2': 'THR_2', 'threshold3': 'THR_3',
+              'threshold4': 'THR_4', 'exact2': 'EXACT_2', 'exact3': 'EXACT_3'}
+    rows = ['| function | basis | lower bound | upper bound |', '|---|---|---|---|']
+    for f in ('sum', 'majority', 'mod3', 'mod4', 'sort',
+              'threshold2', 'threshold3', 'threshold4', 'exact2', 'exact3'):
+        for b in BASES:
+            label = '$\\mathrm{%s}$' % labels[f] if b == 'b2' else ''
+            d = data[f][b]
+            # Markdown uses | as a cell separator even inside math.
+            rows.append('| %s | %s | %s | %s |' %
+                        (label, b, d['lower'].replace('|', '\\mid '),
+                         d['upper'].replace('|', '\\mid ')))
+    return '\n'.join(rows)
+
+
+def render():
+    return (HEAD.replace('{{TABLE}}', table()).replace('{{PLOTS}}', plots())
+            .replace('{{FORECASTS}}', forecasts()).replace('{{BOUNDS}}', bounds()))
 
 
 def plots():
@@ -79,6 +87,5 @@ def plots():
 
 if __name__ == '__main__':
     with open(os.path.join(REPO, 'README.md'), 'w') as f:
-        f.write(HEAD.replace('{{TABLE}}', table()).replace('{{PLOTS}}', plots())
-                .replace('{{COEFFICIENTS}}', coefficients()))
+        f.write(render())
     print('README.md written')
