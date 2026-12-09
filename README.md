@@ -46,8 +46,34 @@ the circuit on all $2^n$ inputs and checks the size in the file name.
 
 ## Plots
 
-Red points are the sizes below; the gray line is the least-squares fit
-(`util/plot.py` redraws all plots).
+Red points are the sizes below.  A straight least-squares line is a poor
+predictor of the linear coefficient: lower-order terms bias it (for example,
+SUM and MAJ over B2 have a $-\Theta(\log n)$ term, and a line gives $4.3n$
+although the data fit $4.5n - O(\log n)$).  So `util/asymptotics.py` fits
+every model
+
+$$a n + d + [\text{one of } \lceil\log_2(n+1)\rceil,\ \log_2 n,\ \sqrt n] + [c \cdot \mathrm{popcount}(n)] + [\text{terms for } n \bmod 2, 3, 4]$$
+
+to the sizes for $n \ge 8$ and keeps the one with the smallest AICc.  The gray
+curve is that model, and the table gives its coefficient $a$.  A "?" means that
+the data cannot tell which lower-order term is right: a model with another
+log term ($\lceil\log_2(n+1)\rceil$, $\log_2 n$, $\sqrt n$ or none) is almost
+as good (AICc within 10) but gives $a$ that differs by more than 0.1; the
+range of these values is given in parentheses.  `util/plot.py` redraws all plots
+and writes the coefficients to `util/data/coefficients.json`.
+
+| function | b2 | u2 |
+|---|:---:|:---:|
+| majority | 4.60 | 7.08 |
+| mod3 | 3.00 | 5.50 |
+| mod4 | 2.50 | 5.00 |
+| sort | 6.59 ? (6.40–6.63) | 9.04 |
+| sum | 4.54 | 7.00 |
+| threshold2 | 2.11 ? (1.91–2.11) | 2.13 ? (1.93–2.13) |
+| threshold3 | 2.70 ? (2.70–2.91) | 2.74 ? (2.74–2.94) |
+| threshold4 | 3.18 ? (3.18–3.50) | 4.50 ? (4.18–4.50) |
+| exact2 | 2.90 ? (2.66–2.90) | 2.76 ? (2.76–2.95) |
+| exact3 | 3.77 | 4.10 ? (4.10–4.51) |
 
 | b2 | u2 |
 |---|---|

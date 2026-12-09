@@ -34,6 +34,26 @@ def table():
     return '\n'.join(out)
 
 
+def coefficients():
+    p = os.path.join(REPO, 'util', 'data', 'coefficients.json')
+    if not os.path.exists(p):
+        return ''
+    coef = json.load(open(p))
+    rows = ['| function | b2 | u2 |', '|---|:---:|:---:|']
+    for f in FUNCTIONS:
+        cells = []
+        for b in BASES:
+            e = coef.get('%s %s' % (f, b))
+            if not e:
+                cells.append('–')
+            elif e['uncertain']:
+                cells.append('%.2f ? (%.2f–%.2f)' % (e['a'], e['low'], e['high']))
+            else:
+                cells.append('%.2f' % e['a'])
+        rows.append('| %s | %s |' % (f, ' | '.join(cells)))
+    return '\n'.join(rows)
+
+
 def plots():
     rows = ['| b2 | u2 |', '|---|---|']
     for f in FUNCTIONS:
@@ -43,5 +63,6 @@ def plots():
 
 if __name__ == '__main__':
     with open(os.path.join(REPO, 'README.md'), 'w') as f:
-        f.write(HEAD.replace('{{TABLE}}', table()).replace('{{PLOTS}}', plots()))
+        f.write(HEAD.replace('{{TABLE}}', table()).replace('{{PLOTS}}', plots())
+                .replace('{{COEFFICIENTS}}', coefficients()))
     print('README.md written')

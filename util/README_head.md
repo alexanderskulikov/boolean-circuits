@@ -46,8 +46,23 @@ the circuit on all $2^n$ inputs and checks the size in the file name.
 
 ## Plots
 
-Red points are the sizes below; the gray line is the least-squares fit
-(`util/plot.py` redraws all plots).
+Red points are the sizes below.  A straight least-squares line is a poor
+predictor of the linear coefficient: lower-order terms bias it (for example,
+SUM and MAJ over B2 have a $-\Theta(\log n)$ term, and a line gives $4.3n$
+although the data fit $4.5n - O(\log n)$).  So `util/asymptotics.py` fits
+every model
+
+$$a n + d + [\text{one of } \lceil\log_2(n+1)\rceil,\ \log_2 n,\ \sqrt n] + [c \cdot \mathrm{popcount}(n)] + [\text{terms for } n \bmod 2, 3, 4]$$
+
+to the sizes for $n \ge 8$ and keeps the one with the smallest AICc.  The gray
+curve is that model, and the table gives its coefficient $a$.  A "?" means that
+the data cannot tell which lower-order term is right: a model with another
+log term ($\lceil\log_2(n+1)\rceil$, $\log_2 n$, $\sqrt n$ or none) is almost
+as good (AICc within 10) but gives $a$ that differs by more than 0.1; the
+range of these values is given in parentheses.  `util/plot.py` redraws all plots
+and writes the coefficients to `util/data/coefficients.json`.
+
+{{COEFFICIENTS}}
 
 {{PLOTS}}
 
