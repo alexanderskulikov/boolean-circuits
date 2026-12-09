@@ -55,7 +55,7 @@ in [Plots](#plots) do not predict exact optimal complexities.
 | $\mathrm{MAJ}$ | b2 | $2.5n-O(1)$ [St77] | $4.5n-m-1$ (SUM [GKL25] + comparator) |
 |  | u2 | $2.5n-O(1)$ [St77], by basis inclusion | $7n-3m-3p-1$ (SUM + comparator) |
 | $\mathrm{MOD_3}$ | b2 | $2.5n-O(1)$ [St77] | $3n-5-[3\mid n]$ for $n\ge3$ [KPS22]; conjectured exact [Kn15] |
-|  | u2 | $4n-O(1)$ [Zw91] | $\frac{11}{2}n+O(1)$ [Repo], repeated two-input block cycle |
+|  | u2 | $4n-O(1)$ [Zw91] | $\frac{11}{2}n+O(1)$ [KKY09]; repeated block cycle verified in [Repo] |
 | $\mathrm{MOD_4}$ | b2 | $2.5n-O(1)$ [St77] | $2.5n+O(1)$ [St77] |
 |  | u2 | $4n-O(1)$ [Zw91] | $5n+O(1)$ [Zw91] |
 | $\mathrm{SORT}$ | b2 | $3n-6$ [KM65, LS73, Se26] | $6.5n+O(\sqrt n)$ [Se26] |
@@ -83,7 +83,8 @@ Notes.
   [GKL25] proves $4.5n - 2m$ more generally, for adding $n$ bits of arbitrary
   weights into $m$ **nonconstant** output bits; identically zero positions
   are excluded.  [DKKY10] proves $4.5n + o(n)$ for every
-  symmetric function (and $3n + O(1)$ for $\mathrm{MOD}_3$).
+  symmetric function (and $3n + O(1)$ for $\mathrm{MOD}_3$, first shown in
+  [KKY09]).
 * [St77] proves $2.5n - O(1)$ for $\mathrm{MOD}_k$ for every fixed $k \ge 3$, and for
   $\mathrm{MOD}_4$ this is tight.  For $\mathrm{THR}_k = [s \ge k]$ it gives
   $2n + \min\{k, n - k\} - O(1)$ (as quoted in [Se26]), hence $2.5n - O(1)$
@@ -124,9 +125,13 @@ Notes.
   column yields $s=p_0+2G$. Compute $q=[G\ge1]$ and $r=[G\ge2]$
   jointly by the grid construction; then EXACT2 is
   $\neg p_0\land q\land\neg r$ and EXACT3 is $p_0\land q\land\neg r$.
-  For MOD3/U2 the stored transitions MID1_-012_0121 and MID1_0121_-012
+* [KKY09] builds $\mathrm{MOD}_3$ from a chain of blocks, each adding 2 inputs
+  to a 2-wire encoding of $s \bmod 3$ with 11 u2 gates (and 3 inputs with
+  9 b2 gates). The stored transitions MID1_-012_0121 and MID1_0121_-012
   process two inputs with 11 gates. The 3-gate IN2_-012 and free
   OUT0_-012 close the cycle, proving coefficient $11/2$ with bounded padding.
+  `util/chain.py` searches such chains with optimized ends; their observed
+  sizes for $7 \le n \le 63$ are listed below.
 * Knuth [Kn15] conjectured that $C(\mathrm{MOD}_n^{3,r}) = 3n - 5 - [(n + r) \equiv 0 \pmod 3]$
   for $n \ge 3$ and every $r$; the circuits here match it for $r = 0$ and
   $3 \le n \le 63$.
@@ -148,6 +153,7 @@ References.
 * [GKL25] M. Goncharov, A. S. Kulikov, G. Levtsov. Smaller circuits for bit addition. 2025. [arXiv:2509.13966](https://arxiv.org/abs/2509.13966)
 * [IM02] K. Iwama, H. Morizumi. An explicit lower bound of 5n − o(n) for Boolean circuits. *MFCS 2002*, LNCS 2420, 353–364.
 * [KM65] B. M. Kloss, V. A. Malyshev. Complexity bounds for some classes of functions. *Vestnik Moskov. Univ. Ser. 1 Mat. Mekh.* (4):44–51, 1965 (in Russian).
+* [KKY09] A. Kojevnikov, A. S. Kulikov, G. Yaroslavtsev. Finding efficient circuits using SAT-solvers. *SAT 2009*, LNCS 5584, 32–44. [doi:10.1007/978-3-642-02777-2_5](https://doi.org/10.1007/978-3-642-02777-2_5)
 * [Kn15] D. E. Knuth. *The Art of Computer Programming, Vol. 4, Fascicle 6: Satisfiability.* Addison-Wesley, 2015.
 * [KPS22] A. S. Kulikov, D. Pechenev, N. Slezkin. SAT-based circuit local improvement. *MFCS 2022*, LIPIcs 241, 67:1–67:15. [arXiv:2102.12579](https://arxiv.org/abs/2102.12579)
 * [KPS26] A. Krapivin, B. Przybocki, B. Subercaseaux. Near-Optimal Encodings of Cardinality Constraints. 2026. [arXiv:2603.28954](https://arxiv.org/abs/2603.28954), Theorem 6.
@@ -207,13 +213,13 @@ redraws plots and recomputes these data.
 | majority | 266 | 404 | 1.95 / 2.69 | 2.17 / 2.06 |
 | mod3 | 187 | 339 | 0.00 / 0.00 | 0.00 / 0.00 |
 | mod4 | 156 | 312 | 0.00 / 0.00 | 0.00 / 0.00 |
-| sort | 398 | 532 | 3.27 / 2.68 | 2.49 / 1.78 |
+| sort | 398 | 532 | 3.27 / 2.68 | 2.53 / 1.81 |
 | sum | 271 | 417 | 0.58 / 0.67 | 0.00 / 0.00 |
-| threshold2 | 147 | 150 | 0.53 / 0.60 | 0.68 / 0.92 |
+| threshold2 | 147 | 150 | 0.53 / 0.60 | 0.73 / 0.95 |
 | threshold3 | 197 | 197 | 0.69 / 0.66 | 0.90 / 0.51 |
 | threshold4 | 233 | 294 | 1.61 / 0.94 | 1.98 / 0.65 |
 | exact2 | 198 | 199 | 1.19 / 0.64 | 0.74 / 0.48 |
-| exact3 | 231 | 300 | 1.77 / 2.05 | 2.05 / 2.78 |
+| exact3 | 231 | 300 | 1.77 / 2.05 | 1.96 / 2.82 |
 
 Several sequences have exact descriptions **on the observed range**:
 
@@ -229,6 +235,18 @@ The SUM formula is a constructive upper bound for every $n$; it does not
 prove that coefficient 7 is optimal. The MOD3/B2 formula has a proof as an
 upper bound and Knuth's conjecture as an equality. The other formulas here
 are observed patterns; extrapolating them is not a proof for larger $n$.
+
+On the stored range $2 \le n \le 63$, MAJ over b2 is at most
+$4.5n - 2m - 4$, MAJ over u2 is at most $7n - 13$, and SORT over b2
+is at most $6.5n - 11$. These are checks on the stored circuits, not
+consequences of dropping the lower-order terms of asymptotic bounds.
+The pairing construction behind the THR4/u2 bound uses
+$u_i=x_{2i-1}\lor x_{2i}$, $a_i=x_{2i-1}\land x_{2i}$ and
+$\mathrm{THR}_4(x)=T_4(u)\lor(T_3(u)\land T_1(a))\lor T_2(a)$,
+applied recursively (pad an unpaired input with 0). It and the b2
+construction using full-adder carries are implemented in
+`util/thr_pairs.py` and `util/thr4_carries.py`; their finite costs include
+the cost of the THR2 subcircuits.
 
 | b2 | u2 |
 |---|---|
@@ -267,14 +285,14 @@ synthesis (all smaller sizes are UNSAT).
 | 7 | 16 / 20 | 16 / 26 | 14 / 26 | 27 / 32 | 19 / 28 | 16 / 16 | 17 / 18 | 16 / 20 | 17 / 20 | 16 / 24 |
 | 8 | 21 / 25 | 19 / 31 | 16 / 32 | 33 / 38 | 25 / 37 | 19 / 19 | 21 / 21 | 21 / 25 | 20 / 23 | 22 / 29 |
 | 9 | 23 / 30 | 21 / 37 | 19 / 36 | 37 / 46 | 27 / 41 | 21 / 21 | 24 / 24 | 24 / 30 | 23 / 28 | 24 / 34 |
-| 10 | 28 / 35 | 25 / 42 | 22 / 42 | 43 / 58 | 31 / 48 | 24 / 25 | 28 / 29 | 29 / 35 | 28 / 31 | 29 / 39 |
+| 10 | 28 / 35 | 25 / 42 | 22 / 42 | 43 / 58 | 31 / 48 | 24 / 24 | 28 / 29 | 29 / 35 | 28 / 31 | 29 / 39 |
 | 11 | 31 / 42 | 28 / 48 | 24 / 46 | 49 / 63 | 34 / 52 | 27 / 27 | 31 / 32 | 32 / 40 | 30 / 34 | 32 / 44 |
 | 12 | 38 / 49 | 30 / 53 | 26 / 52 | 56 / 73 | 41 / 62 | 29 / 29 | 34 / 35 | 37 / 45 | 34 / 37 | 35 / 49 |
 | 13 | 39 / 54 | 34 / 59 | 29 / 56 | 62 / 80 | 43 / 66 | 32 / 32 | 38 / 38 | 39 / 50 | 38 / 40 | 40 / 54 |
 | 14 | 44 / 62 | 37 / 64 | 32 / 62 | 65 / 90 | 48 / 73 | 34 / 35 | 41 / 41 | 44 / 55 | 41 / 43 | 44 / 59 |
 | 15 | 47 / 66 | 39 / 70 | 34 / 66 | 73 / 96 | 51 / 77 | 37 / 37 | 44 / 44 | 47 / 60 | 44 / 46 | 48 / 64 |
 | 16 | 55 / 74 | 43 / 75 | 36 / 72 | 79 / 108 | 59 / 89 | 39 / 39 | 47 / 47 | 52 / 67 | 47 / 49 | 51 / 69 |
-| 17 | 57 / 85 | 46 / 81 | 39 / 76 | 88 / 113 | 61 / 93 | 42 / 43 | 50 / 50 | 54 / 72 | 51 / 54 | 55 / 74 |
+| 17 | 57 / 85 | 46 / 81 | 39 / 76 | 88 / 113 | 61 / 93 | 42 / 42 | 50 / 50 | 54 / 72 | 51 / 54 | 55 / 74 |
 | 18 | 61 / 86 | 48 / 86 | 42 / 82 | 93 / 122 | 65 / 100 | 44 / 45 | 54 / 55 | 62 / 77 | 54 / 57 | 59 / 79 |
 | 19 | 64 / 93 | 52 / 92 | 44 / 86 | 98 / 127 | 68 / 104 | 46 / 47 | 57 / 58 | 65 / 81 | 57 / 60 | 64 / 84 |
 | 20 | 71 / 100 | 55 / 97 | 46 / 92 | 107 / 143 | 74 / 114 | 49 / 49 | 61 / 61 | 70 / 87 | 61 / 63 | 66 / 89 |
@@ -290,24 +308,24 @@ synthesis (all smaller sizes are UNSAT).
 | 30 | 112 / 164 | 84 / 152 | 72 / 142 | 167 / 226 | 116 / 178 | 72 / 73 | 91 / 91 | 108 / 135 | 91 / 95 | 106 / 141 |
 | 31 | 115 / 168 | 88 / 158 | 74 / 146 | 171 / 231 | 119 / 182 | 74 / 75 | 96 / 96 | 111 / 139 | 95 / 98 | 108 / 145 |
 | 32 | 124 / 181 | 91 / 163 | 76 / 152 | 189 / 247 | 129 / 197 | 76 / 77 | 98 / 99 | 115 / 144 | 98 / 101 | 110 / 150 |
-| 33 | 127 / 192 | 93 / 169 | 79 / 156 | 193 / 252 | 131 / 201 | 79 / 79 | 101 / 102 | 118 / 148 | 101 / 104 | 115 / 154 |
-| 34 | 133 / 197 | 97 / 174 | 82 / 162 | 203 / 262 | 135 / 208 | 82 / 83 | 105 / 105 | 123 / 154 | 105 / 107 | 117 / 161 |
+| 33 | 127 / 192 | 93 / 169 | 79 / 156 | 193 / 252 | 131 / 201 | 79 / 79 | 101 / 102 | 118 / 148 | 101 / 104 | 115 / 153 |
+| 34 | 133 / 197 | 97 / 174 | 82 / 162 | 203 / 261 | 135 / 208 | 82 / 83 | 105 / 105 | 123 / 154 | 105 / 107 | 117 / 160 |
 | 35 | 134 / 200 | 100 / 180 | 84 / 166 | 206 / 270 | 138 / 212 | 84 / 85 | 108 / 108 | 126 / 159 | 108 / 110 | 122 / 165 |
 | 36 | 141 / 209 | 102 / 185 | 86 / 172 | 212 / 279 | 145 / 222 | 86 / 87 | 111 / 111 | 130 / 164 | 111 / 113 | 125 / 170 |
-| 37 | 142 / 216 | 106 / 191 | 89 / 176 | 218 / 285 | 147 / 226 | 88 / 89 | 114 / 114 | 133 / 168 | 113 / 116 | 130 / 174 |
+| 37 | 142 / 216 | 106 / 191 | 89 / 176 | 218 / 285 | 147 / 226 | 88 / 89 | 114 / 114 | 133 / 168 | 113 / 116 | 130 / 173 |
 | 38 | 146 / 220 | 109 / 196 | 92 / 182 | 221 / 296 | 151 / 233 | 90 / 91 | 117 / 117 | 137 / 173 | 117 / 119 | 132 / 179 |
-| 39 | 149 / 223 | 111 / 202 | 94 / 186 | 228 / 302 | 154 / 237 | 92 / 93 | 120 / 120 | 140 / 177 | 120 / 122 | 137 / 183 |
+| 39 | 149 / 223 | 111 / 202 | 94 / 186 | 228 / 302 | 154 / 237 | 92 / 93 | 120 / 120 | 140 / 177 | 120 / 122 | 137 / 182 |
 | 40 | 157 / 240 | 115 / 207 | 96 / 192 | 241 / 320 | 163 / 250 | 94 / 95 | 123 / 123 | 145 / 182 | 123 / 125 | 143 / 188 |
-| 41 | 161 / 244 | 118 / 213 | 99 / 196 | 244 / 326 | 165 / 254 | 96 / 99 | 126 / 126 | 148 / 186 | 126 / 128 | 145 / 192 |
-| 42 | 165 / 248 | 120 / 218 | 102 / 202 | 250 / 334 | 169 / 261 | 100 / 101 | 129 / 129 | 152 / 191 | 129 / 131 | 147 / 197 |
-| 43 | 168 / 252 | 124 / 224 | 104 / 206 | 255 / 339 | 172 / 265 | 102 / 103 | 131 / 132 | 155 / 195 | 132 / 134 | 152 / 201 |
-| 44 | 174 / 259 | 127 / 229 | 106 / 212 | 262 / 352 | 179 / 275 | 104 / 105 | 135 / 135 | 160 / 201 | 135 / 137 | 156 / 208 |
+| 41 | 161 / 244 | 118 / 213 | 99 / 196 | 244 / 326 | 165 / 254 | 96 / 99 | 126 / 126 | 148 / 186 | 126 / 128 | 145 / 191 |
+| 42 | 165 / 248 | 120 / 218 | 102 / 202 | 250 / 334 | 169 / 261 | 100 / 101 | 129 / 129 | 152 / 191 | 129 / 131 | 147 / 196 |
+| 43 | 168 / 252 | 124 / 224 | 104 / 206 | 255 / 339 | 172 / 265 | 102 / 103 | 131 / 132 | 155 / 195 | 132 / 134 | 152 / 200 |
+| 44 | 174 / 259 | 127 / 229 | 106 / 212 | 262 / 352 | 179 / 275 | 104 / 105 | 135 / 135 | 160 / 201 | 135 / 137 | 156 / 207 |
 | 45 | 176 / 266 | 129 / 235 | 109 / 216 | 267 / 358 | 181 / 279 | 106 / 107 | 138 / 138 | 163 / 206 | 138 / 140 | 160 / 212 |
 | 46 | 180 / 270 | 133 / 240 | 112 / 222 | 271 / 366 | 185 / 286 | 108 / 109 | 141 / 141 | 167 / 211 | 141 / 143 | 162 / 217 |
 | 47 | 183 / 274 | 136 / 246 | 114 / 226 | 275 / 371 | 188 / 290 | 110 / 111 | 144 / 144 | 170 / 215 | 144 / 146 | 167 / 221 |
 | 48 | 195 / 288 | 138 / 251 | 116 / 232 | 298 / 391 | 199 / 306 | 112 / 113 | 147 / 147 | 174 / 220 | 147 / 149 | 172 / 226 |
 | 49 | 200 / 302 | 142 / 257 | 119 / 236 | 301 / 396 | 201 / 310 | 114 / 117 | 150 / 150 | 177 / 224 | 150 / 152 | 176 / 230 |
-| 50 | 203 / 307 | 145 / 262 | 122 / 242 | 307 / 406 | 206 / 317 | 116 / 119 | 153 / 153 | 181 / 229 | 154 / 157 | 178 / 235 |
+| 50 | 203 / 307 | 145 / 262 | 122 / 242 | 307 / 406 | 206 / 317 | 116 / 119 | 153 / 153 | 181 / 229 | 154 / 157 | 178 / 234 |
 | 51 | 205 / 311 | 147 / 268 | 124 / 246 | 311 / 413 | 209 / 321 | 120 / 121 | 156 / 156 | 184 / 233 | 156 / 158 | 183 / 238 |
 | 52 | 212 / 318 | 151 / 273 | 126 / 252 | 319 / 424 | 216 / 331 | 122 / 123 | 159 / 159 | 189 / 238 | 159 / 161 | 186 / 244 |
 | 53 | 217 / 323 | 154 / 279 | 129 / 256 | 321 / 429 | 217 / 335 | 124 / 125 | 162 / 162 | 192 / 242 | 162 / 164 | 190 / 248 |
@@ -317,9 +335,9 @@ synthesis (all smaller sizes are UNSAT).
 | 57 | 232 / 353 | 165 / 301 | 139 / 276 | 344 / 465 | 236 / 363 | 132 / 133 | 174 / 174 | 207 / 262 | 174 / 176 | 206 / 268 |
 | 58 | 237 / 358 | 169 / 306 | 142 / 282 | 349 / 473 | 240 / 370 | 134 / 137 | 177 / 177 | 211 / 267 | 177 / 179 | 210 / 273 |
 | 59 | 239 / 361 | 172 / 312 | 144 / 286 | 353 / 478 | 243 / 374 | 136 / 139 | 180 / 180 | 214 / 271 | 180 / 182 | 212 / 277 |
-| 60 | 245 / 368 | 174 / 317 | 146 / 292 | 361 / 491 | 250 / 384 | 138 / 141 | 183 / 183 | 218 / 276 | 183 / 185 | 215 / 282 |
+| 60 | 245 / 368 | 174 / 317 | 146 / 292 | 361 / 491 | 250 / 384 | 138 / 141 | 183 / 183 | 218 / 276 | 183 / 185 | 215 / 281 |
 | 61 | 249 / 375 | 178 / 323 | 149 / 296 | 364 / 496 | 252 / 388 | 142 / 143 | 186 / 186 | 221 / 280 | 186 / 188 | 221 / 286 |
-| 62 | 251 / 379 | 181 / 328 | 152 / 302 | 369 / 505 | 256 / 395 | 144 / 145 | 189 / 189 | 225 / 286 | 189 / 191 | 222 / 291 |
+| 62 | 251 / 379 | 181 / 328 | 152 / 302 | 369 / 505 | 256 / 395 | 144 / 145 | 189 / 189 | 225 / 286 | 189 / 191 | 222 / 290 |
 | 63 | 254 / 382 | 183 / 334 | 154 / 306 | 373 / 510 | 259 / 399 | 146 / 147 | 192 / 192 | 228 / 289 | 192 / 194 | 227 / 295 |
 
 ## How the circuits were found

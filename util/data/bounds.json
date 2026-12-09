@@ -38,7 +38,7 @@
       },
       "u2": {
         "lower": "$4n-O(1)$ [Zw91]",
-        "upper": "$\\frac{11}{2}n+O(1)$ [Repo], repeated two-input block cycle",
+        "upper": "$\\frac{11}{2}n+O(1)$ [KKY09]; repeated block cycle verified in [Repo]",
         "lower_coefficient": 4,
         "upper_coefficient": 5.5
       }
@@ -153,6 +153,7 @@
     "Sc74": "Secondary attribution in README and Se26. Restricted EXACT domains avoid the AND-function exception at n=k.",
     "KM65_LS73": "Checked through Se26 and the earliest-output argument for a set of n-2 distinct non-extreme thresholds.",
     "DKKY10": "Checked through KPS22, GKL25 and Se26.",
-    "Repo": "Constructive proofs in util/consequences.py and exactly verified block/circuit witnesses; not a claim of literature novelty."
+    "Repo": "Constructive proofs in util/consequences.py and exactly verified block/circuit witnesses; not a claim of literature novelty.",
+    "KKY09": "Attribution retained from the merged README; the 11-gate/two-input U2 cycle is independently checked using the stored blocks in util/audit_readme.py."
   }
 }

@@ -62,7 +62,8 @@ Notes.
   [GKL25] proves $4.5n - 2m$ more generally, for adding $n$ bits of arbitrary
   weights into $m$ **nonconstant** output bits; identically zero positions
   are excluded.  [DKKY10] proves $4.5n + o(n)$ for every
-  symmetric function (and $3n + O(1)$ for $\mathrm{MOD}_3$).
+  symmetric function (and $3n + O(1)$ for $\mathrm{MOD}_3$, first shown in
+  [KKY09]).
 * [St77] proves $2.5n - O(1)$ for $\mathrm{MOD}_k$ for every fixed $k \ge 3$, and for
   $\mathrm{MOD}_4$ this is tight.  For $\mathrm{THR}_k = [s \ge k]$ it gives
   $2n + \min\{k, n - k\} - O(1)$ (as quoted in [Se26]), hence $2.5n - O(1)$
@@ -103,9 +104,13 @@ Notes.
   column yields $s=p_0+2G$. Compute $q=[G\ge1]$ and $r=[G\ge2]$
   jointly by the grid construction; then EXACT2 is
   $\neg p_0\land q\land\neg r$ and EXACT3 is $p_0\land q\land\neg r$.
-  For MOD3/U2 the stored transitions MID1_-012_0121 and MID1_0121_-012
+* [KKY09] builds $\mathrm{MOD}_3$ from a chain of blocks, each adding 2 inputs
+  to a 2-wire encoding of $s \bmod 3$ with 11 u2 gates (and 3 inputs with
+  9 b2 gates). The stored transitions MID1_-012_0121 and MID1_0121_-012
   process two inputs with 11 gates. The 3-gate IN2_-012 and free
   OUT0_-012 close the cycle, proving coefficient $11/2$ with bounded padding.
+  `util/chain.py` searches such chains with optimized ends; their observed
+  sizes for $7 \le n \le 63$ are listed below.
 * Knuth [Kn15] conjectured that $C(\mathrm{MOD}_n^{3,r}) = 3n - 5 - [(n + r) \equiv 0 \pmod 3]$
   for $n \ge 3$ and every $r$; the circuits here match it for $r = 0$ and
   $3 \le n \le 63$.
@@ -127,6 +132,7 @@ References.
 * [GKL25] M. Goncharov, A. S. Kulikov, G. Levtsov. Smaller circuits for bit addition. 2025. [arXiv:2509.13966](https://arxiv.org/abs/2509.13966)
 * [IM02] K. Iwama, H. Morizumi. An explicit lower bound of 5n − o(n) for Boolean circuits. *MFCS 2002*, LNCS 2420, 353–364.
 * [KM65] B. M. Kloss, V. A. Malyshev. Complexity bounds for some classes of functions. *Vestnik Moskov. Univ. Ser. 1 Mat. Mekh.* (4):44–51, 1965 (in Russian).
+* [KKY09] A. Kojevnikov, A. S. Kulikov, G. Yaroslavtsev. Finding efficient circuits using SAT-solvers. *SAT 2009*, LNCS 5584, 32–44. [doi:10.1007/978-3-642-02777-2_5](https://doi.org/10.1007/978-3-642-02777-2_5)
 * [Kn15] D. E. Knuth. *The Art of Computer Programming, Vol. 4, Fascicle 6: Satisfiability.* Addison-Wesley, 2015.
 * [KPS22] A. S. Kulikov, D. Pechenev, N. Slezkin. SAT-based circuit local improvement. *MFCS 2022*, LIPIcs 241, 67:1–67:15. [arXiv:2102.12579](https://arxiv.org/abs/2102.12579)
 * [KPS26] A. Krapivin, B. Przybocki, B. Subercaseaux. Near-Optimal Encodings of Cardinality Constraints. 2026. [arXiv:2603.28954](https://arxiv.org/abs/2603.28954), Theorem 6.
@@ -197,6 +203,18 @@ The SUM formula is a constructive upper bound for every $n$; it does not
 prove that coefficient 7 is optimal. The MOD3/B2 formula has a proof as an
 upper bound and Knuth's conjecture as an equality. The other formulas here
 are observed patterns; extrapolating them is not a proof for larger $n$.
+
+On the stored range $2 \le n \le 63$, MAJ over b2 is at most
+$4.5n - 2m - 4$, MAJ over u2 is at most $7n - 13$, and SORT over b2
+is at most $6.5n - 11$. These are checks on the stored circuits, not
+consequences of dropping the lower-order terms of asymptotic bounds.
+The pairing construction behind the THR4/u2 bound uses
+$u_i=x_{2i-1}\lor x_{2i}$, $a_i=x_{2i-1}\land x_{2i}$ and
+$\mathrm{THR}_4(x)=T_4(u)\lor(T_3(u)\land T_1(a))\lor T_2(a)$,
+applied recursively (pad an unpaired input with 0). It and the b2
+construction using full-adder carries are implemented in
+`util/thr_pairs.py` and `util/thr4_carries.py`; their finite costs include
+the cost of the THR2 subcircuits.
 
 {{PLOTS}}
 

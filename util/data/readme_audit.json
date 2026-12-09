@@ -652,8 +652,8 @@
   "forecast_evaluation": {
     "target": "continuation of stored upper bounds, not optimal complexity",
     "heldout_predictions": 800,
-    "new_mae": 1.00482238793235,
-    "aicc_mae": 1.1300807299253375,
+    "new_mae": 1.0098670022996452,
+    "aicc_mae": 1.1302199007116398,
     "sequences_improved": 9,
     "sequences_worse": 6
   },
