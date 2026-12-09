@@ -163,6 +163,10 @@ log term ($\lceil\log_2(n+1)\rceil$, $\log_2 n$, $\sqrt n$ or none) is almost
 as good (AICc within 10) but gives $a$ that differs by more than 0.1; the
 range of these values is given in parentheses.  `util/plot.py` redraws all plots
 and writes the coefficients to `util/data/coefficients.json`.
+In the table, "predicted" is this coefficient, and "lower" and "upper" are
+the linear coefficients of the best known lower and upper bounds from
+[Known bounds](#known-bounds) ("–": no bound with an explicit coefficient is
+known).
 
 {{COEFFICIENTS}}
 

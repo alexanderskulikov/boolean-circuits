@@ -163,19 +163,33 @@ log term ($\lceil\log_2(n+1)\rceil$, $\log_2 n$, $\sqrt n$ or none) is almost
 as good (AICc within 10) but gives $a$ that differs by more than 0.1; the
 range of these values is given in parentheses.  `util/plot.py` redraws all plots
 and writes the coefficients to `util/data/coefficients.json`.
+In the table, "predicted" is this coefficient, and "lower" and "upper" are
+the linear coefficients of the best known lower and upper bounds from
+[Known bounds](#known-bounds) ("–": no bound with an explicit coefficient is
+known).
 
-| function | b2 | u2 |
-|---|:---:|:---:|
-| majority | 4.60 | 7.08 |
-| mod3 | 3.00 | 5.50 |
-| mod4 | 2.50 | 5.00 |
-| sort | 6.59 ? (6.40–6.63) | 9.04 |
-| sum | 4.54 | 7.00 |
-| threshold2 | 2.11 ? (1.91–2.11) | 2.13 ? (1.93–2.13) |
-| threshold3 | 2.70 ? (2.70–2.91) | 2.74 ? (2.74–2.94) |
-| threshold4 | 3.18 ? (3.18–3.50) | 4.50 ? (4.18–4.50) |
-| exact2 | 2.90 ? (2.66–2.90) | 2.76 ? (2.76–2.95) |
-| exact3 | 3.77 | 4.10 ? (4.10–4.51) |
+| function | basis | lower | predicted | upper |
+|---|---|:---:|:---:|:---:|
+| majority | b2 | 2.5 | 4.60 | 4.5 |
+| majority | u2 | 2.5 | 7.08 | 7 |
+| mod3 | b2 | 2.5 | 3.00 | 3 |
+| mod3 | u2 | 4 | 5.50 | 5.5 |
+| mod4 | b2 | 2.5 | 2.50 | 2.5 |
+| mod4 | u2 | 4 | 5.00 | 5 |
+| sort | b2 | 3 | 6.59 ? (6.40–6.63) | 6.5 |
+| sort | u2 | 3 | 9.04 | – |
+| sum | b2 | 2.5 | 4.54 | 4.5 |
+| sum | u2 | 4 | 7.00 | 7 |
+| threshold2 | b2 | 2 | 2.11 ? (1.91–2.11) | 2 |
+| threshold2 | u2 | 2 | 2.13 ? (1.93–2.13) | 2 |
+| threshold3 | b2 | 2 | 2.70 ? (2.70–2.91) | 3 |
+| threshold3 | u2 | 2 | 2.74 ? (2.74–2.94) | 3 |
+| threshold4 | b2 | 2 | 3.18 ? (3.18–3.50) | 3.5 |
+| threshold4 | u2 | 2 | 4.50 ? (4.18–4.50) | 4 |
+| exact2 | b2 | 2 | 2.90 ? (2.66–2.90) | 4.5 |
+| exact2 | u2 | 2 | 2.76 ? (2.76–2.95) | 7 |
+| exact3 | b2 | 2 | 3.77 | 4.5 |
+| exact3 | u2 | 2 | 4.10 ? (4.10–4.51) | 7 |
 
 | b2 | u2 |
 |---|---|

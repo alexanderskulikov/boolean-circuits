@@ -34,23 +34,39 @@ def table():
     return '\n'.join(out)
 
 
+# Leading coefficients of the known bounds (section "Known bounds" of
+# README_head.md): (lower, upper) for each function and basis; None when no
+# bound with an explicit linear coefficient is known.
+BOUNDS = {
+    'majority b2': (2.5, 4.5), 'majority u2': (2.5, 7),
+    'mod3 b2': (2.5, 3), 'mod3 u2': (4, 5.5),
+    'mod4 b2': (2.5, 2.5), 'mod4 u2': (4, 5),
+    'sort b2': (3, 6.5), 'sort u2': (3, None),
+    'sum b2': (2.5, 4.5), 'sum u2': (4, 7),
+    'threshold2 b2': (2, 2), 'threshold2 u2': (2, 2),
+    'threshold3 b2': (2, 3), 'threshold3 u2': (2, 3),
+    'threshold4 b2': (2, 3.5), 'threshold4 u2': (2, 4),
+    'exact2 b2': (2, 4.5), 'exact2 u2': (2, 7),
+    'exact3 b2': (2, 4.5), 'exact3 u2': (2, 7),
+}
+
+
 def coefficients():
     p = os.path.join(REPO, 'util', 'data', 'coefficients.json')
-    if not os.path.exists(p):
-        return ''
-    coef = json.load(open(p))
-    rows = ['| function | b2 | u2 |', '|---|:---:|:---:|']
+    coef = json.load(open(p)) if os.path.exists(p) else {}
+    fmt = lambda x: '–' if x is None else ('%g' % x)  # noqa: E731
+    rows = ['| function | basis | lower | predicted | upper |', '|---|---|:---:|:---:|:---:|']
     for f in FUNCTIONS:
-        cells = []
         for b in BASES:
             e = coef.get('%s %s' % (f, b))
             if not e:
-                cells.append('–')
+                pred = '–'
             elif e['uncertain']:
-                cells.append('%.2f ? (%.2f–%.2f)' % (e['a'], e['low'], e['high']))
+                pred = '%.2f ? (%.2f–%.2f)' % (e['a'], e['low'], e['high'])
             else:
-                cells.append('%.2f' % e['a'])
-        rows.append('| %s | %s |' % (f, ' | '.join(cells)))
+                pred = '%.2f' % e['a']
+            lo, up = BOUNDS['%s %s' % (f, b)]
+            rows.append('| %s | %s | %s | %s | %s |' % (f, b, fmt(lo), pred, fmt(up)))
     return '\n'.join(rows)
 
 
