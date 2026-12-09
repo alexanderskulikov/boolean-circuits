@@ -1,0 +1,142 @@
+{
+ "exact2 b2": {
+  "a": 2.900964798358238,
+  "high": 2.900964798358238,
+  "low": 2.6567847901765678,
+  "model": "n, 1, log2(n), popcount(n)",
+  "uncertain": true
+ },
+ "exact2 u2": {
+  "a": 2.764548997123287,
+  "high": 2.947419620807782,
+  "low": 2.764548997123287,
+  "model": "n, 1, sqrt(n), popcount(n), n mod 4",
+  "uncertain": true
+ },
+ "exact3 b2": {
+  "a": 3.7691282916648072,
+  "high": 3.7691282916648072,
+  "low": 3.7092737662404907,
+  "model": "n, 1, m",
+  "uncertain": false
+ },
+ "exact3 u2": {
+  "a": 4.103242096889937,
+  "high": 4.507874514106652,
+  "low": 4.103242096889937,
+  "model": "n, 1, sqrt(n), n mod 2",
+  "uncertain": true
+ },
+ "majority b2": {
+  "a": 4.597741385608143,
+  "high": 4.597741385608143,
+  "low": 4.597741385608143,
+  "model": "n, 1, m, popcount(n), n mod 2",
+  "uncertain": false
+ },
+ "majority u2": {
+  "a": 7.075984304336181,
+  "high": 7.075984304336181,
+  "low": 7.075984304336181,
+  "model": "n, 1, m, popcount(n), n mod 4",
+  "uncertain": false
+ },
+ "mod3 b2": {
+  "a": 2.999999999999999,
+  "high": 2.999999999999999,
+  "low": 2.9999999999999947,
+  "model": "n, 1, n mod 3",
+  "uncertain": false
+ },
+ "mod3 u2": {
+  "a": 5.500000000000004,
+  "high": 5.500000000000004,
+  "low": 5.49999999999999,
+  "model": "n, 1, n mod 2",
+  "uncertain": false
+ },
+ "mod4 b2": {
+  "a": 2.5,
+  "high": 2.5,
+  "low": 2.499999999999996,
+  "model": "n, 1, n mod 4",
+  "uncertain": false
+ },
+ "mod4 u2": {
+  "a": 5.000000000000002,
+  "high": 5.000000000000002,
+  "low": 4.99999999999999,
+  "model": "n, 1, n mod 2",
+  "uncertain": false
+ },
+ "sort b2": {
+  "a": 6.585734131868904,
+  "high": 6.630374754309322,
+  "low": 6.4000418250583255,
+  "model": "n, 1, popcount(n), n mod 2",
+  "uncertain": true
+ },
+ "sort u2": {
+  "a": 9.035359136676234,
+  "high": 9.035359136676234,
+  "low": 9.035359136676234,
+  "model": "n, 1, m, popcount(n)",
+  "uncertain": false
+ },
+ "sum b2": {
+  "a": 4.536304535780758,
+  "high": 4.536304535780758,
+  "low": 4.536304535780758,
+  "model": "n, 1, m, popcount(n), n mod 4",
+  "uncertain": false
+ },
+ "sum u2": {
+  "a": 6.999999999999954,
+  "high": 6.999999999999954,
+  "low": 6.999999999999954,
+  "model": "n, 1, m, popcount(n)",
+  "uncertain": false
+ },
+ "threshold2 b2": {
+  "a": 2.107458951331225,
+  "high": 2.107458951331225,
+  "low": 1.9102215934723388,
+  "model": "n, 1, log2(n)",
+  "uncertain": true
+ },
+ "threshold2 u2": {
+  "a": 2.1321283541848017,
+  "high": 2.1321283541848017,
+  "low": 1.9296906849912625,
+  "model": "n, 1, log2(n), n mod 3",
+  "uncertain": true
+ },
+ "threshold3 b2": {
+  "a": 2.6999765053525353,
+  "high": 2.9140311316494616,
+  "low": 2.6999765053525353,
+  "model": "n, 1, sqrt(n)",
+  "uncertain": true
+ },
+ "threshold3 u2": {
+  "a": 2.7379948396382012,
+  "high": 2.93561268199275,
+  "low": 2.7379948396382012,
+  "model": "n, 1, sqrt(n), popcount(n), n mod 4",
+  "uncertain": true
+ },
+ "threshold4 b2": {
+  "a": 3.1806137458692048,
+  "high": 3.4989900891909658,
+  "low": 3.1806137458692048,
+  "model": "n, 1, sqrt(n), n mod 2",
+  "uncertain": true
+ },
+ "threshold4 u2": {
+  "a": 4.500248783667128,
+  "high": 4.500248783667128,
+  "low": 4.182347441605096,
+  "model": "n, 1, log2(n), n mod 2",
+  "uncertain": true
+ }
+}
