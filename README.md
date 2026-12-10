@@ -414,7 +414,7 @@ redraws plots and recomputes these data.
 | threshold3 | B2 | 2 | 3 | 3 |
 |  | U2 | 2 | 3 | 3 |
 | threshold4 | B2 | 2 | 3.5 | 3.5 |
-|  | U2 | 2 | 4.5 | 4 |
+|  | U2 | 2 | 3.384 | 4 |
 | exact2 | B2 | 2 | 3 | 3 |
 |  | U2 | 2 | 3 | 3 |
 | exact3 | B2 | 2 | 3.5 | 3.5 |
@@ -504,12 +504,12 @@ synthesis or by a matching proved lower bound [B2Lower].
 | 13 | 39 / 54 | 34 / 59 | 29 / 56 | 62 / 78 | 43 / 66 | 32 / 32 | 38 / 38 | 39 / 50 | 38 / 40 | 40 / 54 | 31 / 48 |
 | 14 | 44 / 61 | 37 / 64 | 32 / 62 | 65 / 90 | 48 / 73 | 34 / 35 | 41 / 41 | 44 / 55 | 41 / 43 | 44 / 59 | 33 / 51 |
 | 15 | 47 / 66 | 39 / 70 | 34 / 66 | 73 / 95 | 51 / 77 | 37 / 37 | 44 / 44 | 47 / 60 | 44 / 46 | 48 / 64 | 36 / 56 |
-| 16 | 55 / 74 | 43 / 75 | 36 / 72 | 79 / 108 | 59 / 89 | 39 / 39 | 47 / 47 | 52 / 67 | 47 / 49 | 51 / 69 | 38 / 59 |
+| 16 | 55 / 74 | 43 / 75 | 36 / 72 | 79 / 108 | 59 / 89 | 39 / 39 | 47 / 47 | 52 / 65 | 47 / 49 | 51 / 69 | 38 / 59 |
 | 17 | 57 / 84 | 46 / 81 | 39 / 76 | 88 / 113 | 61 / 93 | 42 / 42 | 50 / 50 | 54 / 70 | 51 / 54 | 55 / 74 | 41 / 64 |
 | 18 | 61 / 86 | 48 / 86 | 42 / 82 | 93 / 122 | 65 / 100 | 44 / 45 | 54 / 55 | 62 / 75 | 54 / 57 | 59 / 79 | 43 / 67 |
-| 19 | 64 / 93 | 52 / 92 | 44 / 86 | 98 / 127 | 68 / 104 | 46 / 47 | 57 / 58 | 65 / 81 | 57 / 60 | 64 / 84 | 46 / 72 |
-| 20 | 71 / 100 | 55 / 97 | 46 / 92 | 107 / 143 | 74 / 114 | 49 / 49 | 61 / 61 | 70 / 87 | 61 / 63 | 66 / 89 | 48 / 75 |
-| 21 | 73 / 108 | 57 / 103 | 49 / 96 | 111 / 148 | 77 / 118 | 51 / 51 | 64 / 64 | 73 / 92 | 64 / 66 | 70 / 94 | 51 / 80 |
+| 19 | 64 / 93 | 52 / 92 | 44 / 86 | 98 / 127 | 68 / 104 | 46 / 47 | 57 / 58 | 65 / 80 | 57 / 60 | 64 / 84 | 46 / 72 |
+| 20 | 71 / 100 | 55 / 97 | 46 / 92 | 107 / 143 | 74 / 114 | 49 / 49 | 61 / 61 | 70 / 85 | 61 / 63 | 66 / 89 | 48 / 75 |
+| 21 | 73 / 108 | 57 / 103 | 49 / 96 | 111 / 148 | 77 / 118 | 51 / 51 | 64 / 64 | 73 / 90 | 64 / 66 | 70 / 94 | 51 / 80 |
 | 22 | 77 / 112 | 61 / 108 | 52 / 102 | 117 / 157 | 81 / 125 | 54 / 54 | 67 / 67 | 75 / 95 | 67 / 69 | 73 / 99 | 53 / 83 |
 | 23 | 80 / 116 | 64 / 114 | 54 / 106 | 121 / 163 | 84 / 129 | 56 / 57 | 70 / 70 | 81 / 100 | 70 / 72 | 78 / 106 | 56 / 88 |
 | 24 | 89 / 126 | 66 / 119 | 56 / 112 | 134 / 179 | 93 / 142 | 58 / 59 | 73 / 73 | 85 / 106 | 73 / 75 | 81 / 109 | 58 / 91 |
@@ -593,6 +593,12 @@ CaDiCaL are external).
   `util/data/sorting_networks.json`); a comparator is one AND and one OR.  For
   threshold, majority and exact functions only the needed output wires are
   kept, and dead gates are removed (selection networks).
+* `piecewise_residual.py --cut`: piecewise-residual synthesis.  The first
+  n - b inputs feed a stored circuit (of any function, possibly on one more
+  input fixed to a constant); 1-3 of its internal wires are the pivot, the
+  b <= 2 remaining inputs are the residual, and a common reconstructor
+  R(pivot wires, residual) is found by exact synthesis with don't cares.
+  Gave gains for `majority`, `threshold2/3/4` and `exact3`.
 * `special.py`: the grid construction for `threshold2`: put the inputs in an
   r × c grid; there are two ones iff two rows or two columns are nonempty, so
   TH2(x) = TH2(row ORs) ∨ TH2(column ORs), applied recursively

@@ -473,6 +473,12 @@ CaDiCaL are external).
   `util/data/sorting_networks.json`); a comparator is one AND and one OR.  For
   threshold, majority and exact functions only the needed output wires are
   kept, and dead gates are removed (selection networks).
+* `piecewise_residual.py --cut`: piecewise-residual synthesis.  The first
+  n - b inputs feed a stored circuit (of any function, possibly on one more
+  input fixed to a constant); 1-3 of its internal wires are the pivot, the
+  b <= 2 remaining inputs are the residual, and a common reconstructor
+  R(pivot wires, residual) is found by exact synthesis with don't cares.
+  Gave gains for `majority`, `threshold2/3/4` and `exact3`.
 * `special.py`: the grid construction for `threshold2`: put the inputs in an
   r × c grid; there are two ones iff two rows or two columns are nonempty, so
   TH2(x) = TH2(row ORs) ∨ TH2(column ORs), applied recursively
