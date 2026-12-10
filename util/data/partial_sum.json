@@ -1,0 +1,76 @@
+{
+  "proof": "util/partial_sum.md",
+  "samples": [
+    {
+      "n": 7,
+      "size": 22,
+      "bound": 22,
+      "file": "majority_u2_n7_size22.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 15,
+      "size": 68,
+      "bound": 68,
+      "file": "majority_u2_n15_size68.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 31,
+      "size": 170,
+      "bound": 170,
+      "file": "majority_u2_n31_size170.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 63,
+      "size": 384,
+      "bound": 384,
+      "file": "majority_u2_n63_size384.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 127,
+      "size": 822,
+      "bound": 822,
+      "file": "majority_u2_n127_size822.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 255,
+      "size": 1708,
+      "bound": 1708,
+      "file": "majority_u2_n255_size1708.bench",
+      "check": "sampled"
+    },
+    {
+      "n": 511,
+      "size": 3490,
+      "bound": 3490,
+      "file": "majority_u2_n511_size3490.bench",
+      "check": "sampled"
+    },
+    {
+      "n": 1023,
+      "size": 7064,
+      "bound": 7064,
+      "file": "majority_u2_n1023_size7064.bench",
+      "check": "sampled"
+    },
+    {
+      "n": 4095,
+      "size": 28548,
+      "bound": 28548,
+      "file": "majority_u2_n4095_size28548.bench",
+      "check": "sampled"
+    }
+  ],
+  "improvements": [],
+  "exact_bdd_input_range": [
+    2,
+    160
+  ],
+  "larger_checks": "sampled",
+  "script_sha256": "22549b98bc73da76f31926dc9c26ff58d273a080f53ba5777ceab4c4dd775dac",
+  "literature_novelty_established": false
+}

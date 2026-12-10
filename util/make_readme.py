@@ -39,19 +39,17 @@ def forecasts():
     if not os.path.exists(p):
         return ''
     coef = json.load(open(p))
-    rows = ['| function | B2: n=64 | U2: n=64 | B2 MAE: AICc / new | U2 MAE: AICc / new |',
-            '|---|---:|---:|---:|---:|']
+    known = json.load(open(os.path.join(REPO, 'util', 'data', 'bounds.json')))['functions']
+    rows = ['| function | basis | lower | predicted | upper |',
+            '|---|---|---:|---:|---:|']
     for f in FUNCTIONS:
-        cells, errors = [], []
         for b in BASES:
             e = coef.get('%s %s' % (f, b))
-            if not e:
-                cells.append('–')
-                errors.append('–')
-            else:
-                cells.append(str(round(e['forecasts']['64']['size'])))
-                errors.append('%.2f / %.2f' % (e['aicc_backtest_mae'], e['backtest_mae']))
-        rows.append('| %s | %s |' % (f, ' | '.join(cells + errors)))
+            predicted = ('%.4f' % e['a']).rstrip('0').rstrip('.') if e else '–'
+            d = known[f][b]
+            rows.append('| %s | %s | %g | %s | %g |' %
+                        (f if b == BASES[0] else '', b.upper(),
+                         d['lower_coefficient'], predicted, d['upper_coefficient']))
     return '\n'.join(rows)
 
 

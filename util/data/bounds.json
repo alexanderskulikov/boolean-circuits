@@ -4,7 +4,7 @@
     "sum": {
       "b2": {
         "lower": "$2.5n+\\Omega(\\log n)$ [St77, Se26]",
-        "upper": "$4.5n-2m$ [GKL25]",
+        "upper": "$4n+\\lfloor n/2\\rfloor-2m-2p-e$ (MDFA column accounting [Uniform])",
         "lower_coefficient": 2.5,
         "upper_coefficient": 4.5
       },
@@ -18,13 +18,13 @@
     "majority": {
       "b2": {
         "lower": "$2.5n-O(1)$ [St77]",
-        "upper": "$4.5n-m-1$ (SUM [GKL25] + comparator)",
+        "upper": "$4n+\\lfloor n/2\\rfloor-2m-3p-v+1+[p=1]-2e$ (refined MDFA terminals [Uniform])",
         "lower_coefficient": 2.5,
         "upper_coefficient": 4.5
       },
       "u2": {
         "lower": "$2.5n-O(1)$ [St77], by basis inclusion",
-        "upper": "$7n-3m-3p-1$ (SUM + comparator)",
+        "upper": "$7n-3m-7p-3v+3$ (carry-only offset construction [Uniform])",
         "lower_coefficient": 2.5,
         "upper_coefficient": 7
       }
@@ -38,7 +38,7 @@
       },
       "u2": {
         "lower": "$4n-O(1)$ [Zw91]",
-        "upper": "$\\frac{11}{2}n+O(1)$ [KKY09]; repeated block cycle verified in [Repo]",
+        "upper": "$(11n-26+[n\\text{ odd}])/2$ for $n\\ge7$ [Uniform]; leading bound [KKY09]",
         "lower_coefficient": 4,
         "upper_coefficient": 5.5
       }
@@ -46,13 +46,13 @@
     "mod4": {
       "b2": {
         "lower": "$2.5n-O(1)$ [St77]",
-        "upper": "$2.5n+O(1)$ [St77]",
+        "upper": "$\\lfloor5n/2\\rfloor-3-[4\\mid n]$ for $n\\ge5$ [Uniform]; leading bound [St77]",
         "lower_coefficient": 2.5,
         "upper_coefficient": 2.5
       },
       "u2": {
         "lower": "$4n-O(1)$ [Zw91]",
-        "upper": "$5n+O(1)$ [Zw91]",
+        "upper": "$5n-8-[n\\text{ odd}]$ for $n\\ge7$ [Uniform]; leading bound [Zw91]",
         "lower_coefficient": 4,
         "upper_coefficient": 5
       }
@@ -60,13 +60,13 @@
     "sort": {
       "b2": {
         "lower": "$3n-6$ [KM65, LS73, Se26]",
-        "upper": "$6.5n+O(\\sqrt n)$ [Se26]",
+        "upper": "$6n+\\lfloor n/2\\rfloor-3m-3p-e$ for $n\\ge2$ (bounded binary-to-unary decoder [Uniform])",
         "lower_coefficient": 3,
         "upper_coefficient": 6.5
       },
       "u2": {
         "lower": "$3n-6$, by basis inclusion",
-        "upper": "$9n+O(\\sqrt n)$ (SUM + AND/OR unary decoder [Se26])",
+        "upper": "$9n-5m-4p$ for $n\\ge2$ (bounded binary-to-unary decoder [Uniform])",
         "lower_coefficient": 3,
         "upper_coefficient": 9
       }
@@ -74,13 +74,13 @@
     "threshold2": {
       "b2": {
         "lower": "$2n-3$ [KM65, Sc74]",
-        "upper": "$2n+\\sqrt{2n}+O(n^{1/3})$ [KPS26]",
+        "upper": "$2n+\\sqrt{2n}+3\\,2^{-1/3}n^{1/3}+O(n^{5/18})$ [Uniform], bootstrapped [KPS26] construction",
         "lower_coefficient": 2,
         "upper_coefficient": 2
       },
       "u2": {
         "lower": "$2n-3$, by basis inclusion",
-        "upper": "$2n+\\sqrt{2n}+O(n^{1/3})$ [KPS26], monotone construction",
+        "upper": "$2n+\\sqrt{2n}+3\\,2^{-1/3}n^{1/3}+O(n^{5/18})$ [Uniform], bootstrapped [KPS26] construction",
         "lower_coefficient": 2,
         "upper_coefficient": 2
       }
@@ -88,13 +88,13 @@
     "threshold3": {
       "b2": {
         "lower": "$2n-O(1)$ [St77]",
-        "upper": "$3n+O(\\log n)$ [Se20], monotone construction",
+        "upper": "$3n+o(n)$ (in fact $3n+O(\\log n)$) [Uniform]; explicitly $3n-\\ell-4+H(\\ell)$ for $n\\ge3$, monotone; 0 at n=2",
         "lower_coefficient": 2,
         "upper_coefficient": 3
       },
       "u2": {
         "lower": "$2n-O(1)$, by basis inclusion",
-        "upper": "$3n+O(\\log n)$ [Se20], monotone construction",
+        "upper": "$3n+o(n)$ (in fact $3n+O(\\log n)$) [Uniform]; explicitly $3n-\\ell-4+H(\\ell)$ for $n\\ge3$, monotone; 0 at n=2",
         "lower_coefficient": 2,
         "upper_coefficient": 3
       }
@@ -102,13 +102,13 @@
     "threshold4": {
       "b2": {
         "lower": "$2n-O(1)$ [St77]",
-        "upper": "$3.5n+o(n)$ [KPS22]",
+        "upper": "$3.5n+\\sqrt n+3\\,2^{-2/3}n^{1/3}+O(n^{5/18})$ [Uniform], bootstrapped joint multipartite circuit",
         "lower_coefficient": 2,
         "upper_coefficient": 3.5
       },
       "u2": {
         "lower": "$2n-O(1)$, by basis inclusion",
-        "upper": "$4n+o(n)$ [Se20], monotone construction",
+        "upper": "$4n+(2+\\sqrt2)\\sqrt n+\\frac{3}{2^{1/3}(2^{1/3}-1)}n^{1/3}+O(n^{5/18})$ [Uniform], bootstrapped pairing and joint multipartite circuit; explicit integer bound $\\mathcal B_4(n)$ [Uniform]",
         "lower_coefficient": 2,
         "upper_coefficient": 4
       }
@@ -116,29 +116,29 @@
     "exact2": {
       "b2": {
         "lower": "$2n-3$ for $n\\ge3$ [Sc74]",
-        "upper": "$3.5n+O(\\sqrt n)$ [Repo], joint carry predicates",
+        "upper": "$3n+o(n)$ (in fact $3n+O(\\log n)$) [Uniform]; explicitly $\\min\\{3n+2\\ell-9,\\ 3n-\\ell-3+H(\\ell)\\}$ for $n\\ge3$; 1 at n=2",
         "lower_coefficient": 2,
-        "upper_coefficient": 3.5
+        "upper_coefficient": 3
       },
       "u2": {
         "lower": "$2n-3$ for $n\\ge3$, by basis inclusion",
-        "upper": "$4.5n+O(\\sqrt n)$ [Repo], joint carry predicates",
+        "upper": "$3n+o(n)$ (in fact $3n+O(\\log n)$) [Uniform]; explicitly $\\min\\{3n+2\\ell-7,\\ 3n-\\ell-3+H(\\ell)\\}$ for $n\\ge3$; 1 at n=2",
         "lower_coefficient": 2,
-        "upper_coefficient": 4.5
+        "upper_coefficient": 3
       }
     },
     "exact3": {
       "b2": {
         "lower": "$2n-3$ for $n\\ge4$ [Sc74]",
-        "upper": "$3.5n+O(\\sqrt n)$ [Repo], joint carry predicates",
+        "upper": "$3.5n+\\sqrt n+3\\,2^{-2/3}n^{1/3}+O(n^{5/18})$ [Uniform], bootstrapped joint multipartite circuit",
         "lower_coefficient": 2,
         "upper_coefficient": 3.5
       },
       "u2": {
         "lower": "$2n-3$ for $n\\ge4$, by basis inclusion",
-        "upper": "$4.5n+O(\\sqrt n)$ [Repo], joint carry predicates",
+        "upper": "$4n+(2+\\sqrt2)\\sqrt n+\\frac{3}{2^{1/3}(2^{1/3}-1)}n^{1/3}+O(n^{5/18})$ [Uniform], bootstrapped pairing and joint multipartite circuit; explicit integer bound $\\mathcal B_4(n)+1$ [Uniform]",
         "lower_coefficient": 2,
-        "upper_coefficient": 4.5
+        "upper_coefficient": 4
       }
     }
   },
@@ -154,6 +154,7 @@
     "KM65_LS73": "Checked through Se26 and the earliest-output argument for a set of n-2 distinct non-extreme thresholds.",
     "DKKY10": "Checked through KPS22, GKL25 and Se26.",
     "Repo": "Constructive proofs in util/consequences.py and exactly verified block/circuit witnesses; not a claim of literature novelty.",
-    "KKY09": "Attribution retained from the merged README; the 11-gate/two-input U2 cycle is independently checked using the stored blocks in util/audit_readme.py."
+    "KKY09": "Attribution retained from the merged README; the 11-gate/two-input U2 cycle is independently checked using the stored blocks in util/audit_readme.py.",
+    "Uniform": "Proofs for all n in util/uniform_bounds.md; standalone pairing/grid generators and checked periodic seeds/cycles in util/uniform_bounds.py; report util/data/uniform_bounds.json. Improvements are relative to the prior repository table, not a literature novelty claim. Sharper square-root remainders follow from joint multipartite OR/THR2 in util/uniform_multipartite.md and .py; report util/data/uniform_multipartite.json. Carry-only unused low columns sharpen MAJ/U2 by 2z+popcount(n mod 2^z), proved in util/partial_sum.md and generated by util/partial_sum.py; report util/data/partial_sum.json. The carry-only offset recurrence further simplifies to MAJ/U2 <=7n-3m-7p-3nu2(n)+3 for every n>=2, with a binary popcount proof in util/partial_sum.md. Explicit counting of the known MDFA and Stockmeyer blocks gives SUM/B2 <=4n+floor(n/2)-2m-2popcount(n)-e, with e indicating leading binary digits 10. Omitting low outputs also gives MAJ/B2 <=4n+floor(n/2)-m-2popcount(n)-2z-e-1 for n>=3. The all-n column proof and generator are util/mdfa_bounds.md and .py; report util/data/mdfa_bounds.json. Leading coefficient remains 4.5; literature novelty is not claimed. A carry-only MDFA offset gives MAJ/B2 <=4n+floor(n/2)-5popcount(n)-3nu2(n)+1, combined pointwise with the partial-output bound (base n=2 is AND). The integer recurrence and all-n bitwise proof are in util/mdfa_offset.md, generated by util/mdfa_offset.py; report util/data/mdfa_offset.json. At n=2^q, q>=2, it gives 4.5n-3m-1. Leading coefficient 4.5 is unchanged. Refined six-gate carry and five-gate last-threshold terminals improve this to MAJ/B2 <=4n+floor(n/2)-2m-3p-v+1-[p=1] for every n>=2, hence <=floor(9n/2)-2m-5 for every n>=3. This proves and strengthens the former finite-only 4.5n-2m-4 pattern. At powers of two the precise bound is 4.5n-3m-2. Proof util/mdfa_terminals.md, generator util/mdfa_terminals.py, report util/data/mdfa_terminals.json; leading coefficient and novelty qualifications are unchanged. A seven-gate height-five threshold terminal further saves 2(e-[p=1]), giving MAJ/B2 <=4n+floor(n/2)-2m-3p-v+1+[p=1]-2e, with the same coarse consequence and powers-of-two bound. Its condition and all-code proof are in the same mdfa_terminals.md. A bounded-word binary-to-unary decoder costs at most2n-m-popcount(n) AND/OR gates on the complete count domain0..n. Its all-n induction and composition give SORT/B2 <=6n+floor(n/2)-3m-3p-e and SORT/U2 <=9n-5m-4p for every n>=2. Proof util/uniform_sort.md, generator util/uniform_sort.py, report util/data/uniform_sort.json. This proves the former finite SORT/B2 <=6.5n-11 pattern for all n>=2; leading coefficients unchanged, literature novelty not established."
   }
 }

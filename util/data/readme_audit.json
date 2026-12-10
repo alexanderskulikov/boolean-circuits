@@ -649,11 +649,31 @@
       "all_unsat": true
     }
   ],
+  "uniform_bounds": {
+    "proof": "util/uniform_bounds.md",
+    "periodic_families_rechecked": [
+      "mod3_u2",
+      "mod4_b2",
+      "mod4_u2"
+    ],
+    "additional_proofs_with_checked_source_hashes": [
+      "util/uniform_multipartite.md",
+      "util/partial_sum.md",
+      "util/mdfa_bounds.md",
+      "util/mdfa_offset.md",
+      "util/mdfa_terminals.md",
+      "util/uniform_sort.md",
+      "util/uniform_collision.md",
+      "util/uniform_collision_four.md",
+      "util/multipartite_expansion.md",
+      "util/uniform_collision.md"
+    ]
+  },
   "forecast_evaluation": {
     "target": "continuation of stored upper bounds, not optimal complexity",
     "heldout_predictions": 800,
-    "new_mae": 1.0098670022996452,
-    "aicc_mae": 1.1302199007116398,
+    "new_mae": 0.9104227844983636,
+    "aicc_mae": 1.1735729692651593,
     "sequences_improved": 9,
     "sequences_worse": 6
   },

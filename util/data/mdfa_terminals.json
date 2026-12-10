@@ -1,0 +1,160 @@
+{
+  "proof": "util/mdfa_terminals.md",
+  "construction": "Carry-only MDFA with shared offset and final threshold terminals",
+  "script_sha256": "fa744cff4edaa9c1c86cce42aef0e970919c5731fba5583959942c3862c49288",
+  "dependency_sha256": {
+    "mdfa_bounds.py": "ec7b4e9451e9d0c986556dc3a142e5bd6acc5dd74db8c001e59b2092b3854047",
+    "mdfa_offset.py": "e31352255ec6e88bae4cb00c47fea63e63d14f55f513db0b977cdc788b459480"
+  },
+  "exact_bdd_input_range": [
+    2,
+    160
+  ],
+  "larger_checks": "sampled",
+  "literature_novelty_established": false,
+  "samples": [
+    {
+      "n": 7,
+      "size": 17,
+      "bound": 17,
+      "file": "majority_b2_n7_size17.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 15,
+      "size": 48,
+      "bound": 48,
+      "file": "majority_b2_n15_size48.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 16,
+      "size": 55,
+      "bound": 55,
+      "file": "majority_b2_n16_size55.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 24,
+      "size": 90,
+      "bound": 90,
+      "file": "majority_b2_n24_size90.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 31,
+      "size": 115,
+      "bound": 115,
+      "file": "majority_b2_n31_size115.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 32,
+      "size": 124,
+      "bound": 124,
+      "file": "majority_b2_n32_size124.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 48,
+      "size": 195,
+      "bound": 195,
+      "file": "majority_b2_n48_size195.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 63,
+      "size": 254,
+      "bound": 254,
+      "file": "majority_b2_n63_size254.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 64,
+      "size": 265,
+      "bound": 265,
+      "file": "majority_b2_n64_size265.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 127,
+      "size": 537,
+      "bound": 537,
+      "file": "majority_b2_n127_size537.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 128,
+      "size": 550,
+      "bound": 550,
+      "file": "majority_b2_n128_size550.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 255,
+      "size": 1108,
+      "bound": 1108,
+      "file": "majority_b2_n255_size1108.bench",
+      "check": "sampled"
+    },
+    {
+      "n": 256,
+      "size": 1123,
+      "bound": 1123,
+      "file": "majority_b2_n256_size1123.bench",
+      "check": "sampled"
+    },
+    {
+      "n": 511,
+      "size": 2255,
+      "bound": 2255,
+      "file": "majority_b2_n511_size2255.bench",
+      "check": "sampled"
+    },
+    {
+      "n": 512,
+      "size": 2272,
+      "bound": 2272,
+      "file": "majority_b2_n512_size2272.bench",
+      "check": "sampled"
+    },
+    {
+      "n": 1023,
+      "size": 4554,
+      "bound": 4554,
+      "file": "majority_b2_n1023_size4554.bench",
+      "check": "sampled"
+    },
+    {
+      "n": 1024,
+      "size": 4573,
+      "bound": 4573,
+      "file": "majority_b2_n1024_size4573.bench",
+      "check": "sampled"
+    },
+    {
+      "n": 4095,
+      "size": 18368,
+      "bound": 18368,
+      "file": "majority_b2_n4095_size18368.bench",
+      "check": "sampled"
+    }
+  ],
+  "improvements": [
+    {
+      "n": 53,
+      "old_size": 217,
+      "size": 215
+    },
+    {
+      "n": 55,
+      "old_size": 222,
+      "size": 221
+    },
+    {
+      "n": 61,
+      "old_size": 249,
+      "size": 248
+    }
+  ]
+}

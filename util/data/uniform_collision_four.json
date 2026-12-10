@@ -1,0 +1,4638 @@
+{
+  "proof": "util/uniform_collision_four.md",
+  "literature_novelty_established": false,
+  "script_sha256": "bd2a4e9516fc76b393437690d5d4cdd537f03718de4c1e65e6aed423b95df6cb",
+  "dependency_sha256": {
+    "uniform_bounds.py": "ec002f7ab05ba240de4f1a5a03910cb513cb19689e08a5b053ee1f2dc87d616d",
+    "uniform_multipartite.py": "d1c02974899de0d9dc5675e1b5e9259d3914c3205b37bb71c601c219b170d546",
+    "uniform_collision.py": "31856810dd9e172e1ef628efa3f616d72079d0586090f6b6c6232418121080e7"
+  },
+  "leading_coefficient_u2": 4,
+  "previous_integer_bound_saving": "at least 2ell+d-H(d), ell=ceil(log2n),d=ceil(log2ell), n>=5",
+  "samples": [
+    {
+      "n": 31,
+      "basis": "b2",
+      "function": "exact3",
+      "size": 146,
+      "bound": 147,
+      "check": "full_bdd",
+      "file": "exact3_b2_n31_size146.bench"
+    },
+    {
+      "n": 31,
+      "basis": "b2",
+      "function": "threshold4",
+      "size": 144,
+      "bound": 146,
+      "check": "full_bdd",
+      "file": "threshold4_b2_n31_size144.bench"
+    },
+    {
+      "n": 31,
+      "basis": "b2",
+      "function": "joint34",
+      "size": 146,
+      "bound": 147,
+      "check": "full_bdd",
+      "file": "joint34_b2_n31_size146.bench"
+    },
+    {
+      "n": 32,
+      "basis": "b2",
+      "function": "exact3",
+      "size": 150,
+      "bound": 151,
+      "check": "full_bdd",
+      "file": "exact3_b2_n32_size150.bench"
+    },
+    {
+      "n": 32,
+      "basis": "b2",
+      "function": "threshold4",
+      "size": 148,
+      "bound": 150,
+      "check": "full_bdd",
+      "file": "threshold4_b2_n32_size148.bench"
+    },
+    {
+      "n": 32,
+      "basis": "b2",
+      "function": "joint34",
+      "size": 150,
+      "bound": 151,
+      "check": "full_bdd",
+      "file": "joint34_b2_n32_size150.bench"
+    },
+    {
+      "n": 50,
+      "basis": "b2",
+      "function": "exact3",
+      "size": 233,
+      "bound": 236,
+      "check": "full_bdd",
+      "file": "exact3_b2_n50_size233.bench"
+    },
+    {
+      "n": 50,
+      "basis": "b2",
+      "function": "threshold4",
+      "size": 231,
+      "bound": 235,
+      "check": "full_bdd",
+      "file": "threshold4_b2_n50_size231.bench"
+    },
+    {
+      "n": 50,
+      "basis": "b2",
+      "function": "joint34",
+      "size": 233,
+      "bound": 236,
+      "check": "full_bdd",
+      "file": "joint34_b2_n50_size233.bench"
+    },
+    {
+      "n": 63,
+      "basis": "b2",
+      "function": "exact3",
+      "size": 293,
+      "bound": 296,
+      "check": "full_bdd",
+      "file": "exact3_b2_n63_size293.bench"
+    },
+    {
+      "n": 63,
+      "basis": "b2",
+      "function": "threshold4",
+      "size": 291,
+      "bound": 295,
+      "check": "full_bdd",
+      "file": "threshold4_b2_n63_size291.bench"
+    },
+    {
+      "n": 63,
+      "basis": "b2",
+      "function": "joint34",
+      "size": 293,
+      "bound": 296,
+      "check": "full_bdd",
+      "file": "joint34_b2_n63_size293.bench"
+    },
+    {
+      "n": 64,
+      "basis": "b2",
+      "function": "exact3",
+      "size": 297,
+      "bound": 300,
+      "check": "full_bdd",
+      "file": "exact3_b2_n64_size297.bench"
+    },
+    {
+      "n": 64,
+      "basis": "b2",
+      "function": "threshold4",
+      "size": 295,
+      "bound": 299,
+      "check": "full_bdd",
+      "file": "threshold4_b2_n64_size295.bench"
+    },
+    {
+      "n": 64,
+      "basis": "b2",
+      "function": "joint34",
+      "size": 297,
+      "bound": 300,
+      "check": "full_bdd",
+      "file": "joint34_b2_n64_size297.bench"
+    },
+    {
+      "n": 127,
+      "basis": "b2",
+      "function": "exact3",
+      "size": 575,
+      "bound": 580,
+      "check": "full_bdd",
+      "file": "exact3_b2_n127_size575.bench"
+    },
+    {
+      "n": 127,
+      "basis": "b2",
+      "function": "threshold4",
+      "size": 573,
+      "bound": 579,
+      "check": "full_bdd",
+      "file": "threshold4_b2_n127_size573.bench"
+    },
+    {
+      "n": 127,
+      "basis": "b2",
+      "function": "joint34",
+      "size": 575,
+      "bound": 580,
+      "check": "full_bdd",
+      "file": "joint34_b2_n127_size575.bench"
+    },
+    {
+      "n": 128,
+      "basis": "b2",
+      "function": "exact3",
+      "size": 582,
+      "bound": 586,
+      "check": "full_bdd",
+      "file": "exact3_b2_n128_size582.bench"
+    },
+    {
+      "n": 128,
+      "basis": "b2",
+      "function": "threshold4",
+      "size": 580,
+      "bound": 585,
+      "check": "full_bdd",
+      "file": "threshold4_b2_n128_size580.bench"
+    },
+    {
+      "n": 128,
+      "basis": "b2",
+      "function": "joint34",
+      "size": 582,
+      "bound": 586,
+      "check": "full_bdd",
+      "file": "joint34_b2_n128_size582.bench"
+    },
+    {
+      "n": 255,
+      "basis": "b2",
+      "function": "exact3",
+      "size": 1130,
+      "bound": 1135,
+      "check": "full_bdd",
+      "file": "exact3_b2_n255_size1130.bench"
+    },
+    {
+      "n": 255,
+      "basis": "b2",
+      "function": "threshold4",
+      "size": 1128,
+      "bound": 1134,
+      "check": "full_bdd",
+      "file": "threshold4_b2_n255_size1128.bench"
+    },
+    {
+      "n": 255,
+      "basis": "b2",
+      "function": "joint34",
+      "size": 1130,
+      "bound": 1135,
+      "check": "full_bdd",
+      "file": "joint34_b2_n255_size1130.bench"
+    },
+    {
+      "n": 256,
+      "basis": "b2",
+      "function": "exact3",
+      "size": 1134,
+      "bound": 1139,
+      "check": "full_bdd",
+      "file": "exact3_b2_n256_size1134.bench"
+    },
+    {
+      "n": 256,
+      "basis": "b2",
+      "function": "threshold4",
+      "size": 1132,
+      "bound": 1138,
+      "check": "full_bdd",
+      "file": "threshold4_b2_n256_size1132.bench"
+    },
+    {
+      "n": 256,
+      "basis": "b2",
+      "function": "joint34",
+      "size": 1134,
+      "bound": 1139,
+      "check": "full_bdd",
+      "file": "joint34_b2_n256_size1134.bench"
+    },
+    {
+      "n": 1000,
+      "basis": "b2",
+      "function": "exact3",
+      "size": 4234,
+      "bound": 4247,
+      "check": "sampled",
+      "file": "exact3_b2_n1000_size4234.bench"
+    },
+    {
+      "n": 1000,
+      "basis": "b2",
+      "function": "threshold4",
+      "size": 4232,
+      "bound": 4246,
+      "check": "sampled",
+      "file": "threshold4_b2_n1000_size4232.bench"
+    },
+    {
+      "n": 1000,
+      "basis": "b2",
+      "function": "joint34",
+      "size": 4234,
+      "bound": 4247,
+      "check": "sampled",
+      "file": "joint34_b2_n1000_size4234.bench"
+    },
+    {
+      "n": 4096,
+      "basis": "b2",
+      "function": "exact3",
+      "size": 16848,
+      "bound": 16872,
+      "check": "sampled",
+      "file": "exact3_b2_n4096_size16848.bench"
+    },
+    {
+      "n": 4096,
+      "basis": "b2",
+      "function": "threshold4",
+      "size": 16846,
+      "bound": 16871,
+      "check": "sampled",
+      "file": "threshold4_b2_n4096_size16846.bench"
+    },
+    {
+      "n": 4096,
+      "basis": "b2",
+      "function": "joint34",
+      "size": 16848,
+      "bound": 16872,
+      "check": "sampled",
+      "file": "joint34_b2_n4096_size16848.bench"
+    },
+    {
+      "n": 31,
+      "basis": "u2",
+      "function": "exact3",
+      "size": 146,
+      "bound": 147,
+      "check": "full_bdd",
+      "file": "exact3_u2_n31_size146.bench"
+    },
+    {
+      "n": 31,
+      "basis": "u2",
+      "function": "threshold4",
+      "size": 144,
+      "bound": 146,
+      "check": "full_bdd",
+      "file": "threshold4_u2_n31_size144.bench"
+    },
+    {
+      "n": 31,
+      "basis": "u2",
+      "function": "joint34",
+      "size": 146,
+      "bound": 147,
+      "check": "full_bdd",
+      "file": "joint34_u2_n31_size146.bench"
+    },
+    {
+      "n": 32,
+      "basis": "u2",
+      "function": "exact3",
+      "size": 150,
+      "bound": 151,
+      "check": "full_bdd",
+      "file": "exact3_u2_n32_size150.bench"
+    },
+    {
+      "n": 32,
+      "basis": "u2",
+      "function": "threshold4",
+      "size": 148,
+      "bound": 150,
+      "check": "full_bdd",
+      "file": "threshold4_u2_n32_size148.bench"
+    },
+    {
+      "n": 32,
+      "basis": "u2",
+      "function": "joint34",
+      "size": 150,
+      "bound": 151,
+      "check": "full_bdd",
+      "file": "joint34_u2_n32_size150.bench"
+    },
+    {
+      "n": 50,
+      "basis": "u2",
+      "function": "exact3",
+      "size": 233,
+      "bound": 236,
+      "check": "full_bdd",
+      "file": "exact3_u2_n50_size233.bench"
+    },
+    {
+      "n": 50,
+      "basis": "u2",
+      "function": "threshold4",
+      "size": 231,
+      "bound": 235,
+      "check": "full_bdd",
+      "file": "threshold4_u2_n50_size231.bench"
+    },
+    {
+      "n": 50,
+      "basis": "u2",
+      "function": "joint34",
+      "size": 233,
+      "bound": 236,
+      "check": "full_bdd",
+      "file": "joint34_u2_n50_size233.bench"
+    },
+    {
+      "n": 63,
+      "basis": "u2",
+      "function": "exact3",
+      "size": 293,
+      "bound": 296,
+      "check": "full_bdd",
+      "file": "exact3_u2_n63_size293.bench"
+    },
+    {
+      "n": 63,
+      "basis": "u2",
+      "function": "threshold4",
+      "size": 291,
+      "bound": 295,
+      "check": "full_bdd",
+      "file": "threshold4_u2_n63_size291.bench"
+    },
+    {
+      "n": 63,
+      "basis": "u2",
+      "function": "joint34",
+      "size": 293,
+      "bound": 296,
+      "check": "full_bdd",
+      "file": "joint34_u2_n63_size293.bench"
+    },
+    {
+      "n": 64,
+      "basis": "u2",
+      "function": "exact3",
+      "size": 297,
+      "bound": 300,
+      "check": "full_bdd",
+      "file": "exact3_u2_n64_size297.bench"
+    },
+    {
+      "n": 64,
+      "basis": "u2",
+      "function": "threshold4",
+      "size": 295,
+      "bound": 299,
+      "check": "full_bdd",
+      "file": "threshold4_u2_n64_size295.bench"
+    },
+    {
+      "n": 64,
+      "basis": "u2",
+      "function": "joint34",
+      "size": 297,
+      "bound": 300,
+      "check": "full_bdd",
+      "file": "joint34_u2_n64_size297.bench"
+    },
+    {
+      "n": 127,
+      "basis": "u2",
+      "function": "exact3",
+      "size": 575,
+      "bound": 580,
+      "check": "full_bdd",
+      "file": "exact3_u2_n127_size575.bench"
+    },
+    {
+      "n": 127,
+      "basis": "u2",
+      "function": "threshold4",
+      "size": 573,
+      "bound": 579,
+      "check": "full_bdd",
+      "file": "threshold4_u2_n127_size573.bench"
+    },
+    {
+      "n": 127,
+      "basis": "u2",
+      "function": "joint34",
+      "size": 575,
+      "bound": 580,
+      "check": "full_bdd",
+      "file": "joint34_u2_n127_size575.bench"
+    },
+    {
+      "n": 128,
+      "basis": "u2",
+      "function": "exact3",
+      "size": 582,
+      "bound": 586,
+      "check": "full_bdd",
+      "file": "exact3_u2_n128_size582.bench"
+    },
+    {
+      "n": 128,
+      "basis": "u2",
+      "function": "threshold4",
+      "size": 580,
+      "bound": 585,
+      "check": "full_bdd",
+      "file": "threshold4_u2_n128_size580.bench"
+    },
+    {
+      "n": 128,
+      "basis": "u2",
+      "function": "joint34",
+      "size": 582,
+      "bound": 586,
+      "check": "full_bdd",
+      "file": "joint34_u2_n128_size582.bench"
+    },
+    {
+      "n": 255,
+      "basis": "u2",
+      "function": "exact3",
+      "size": 1130,
+      "bound": 1135,
+      "check": "full_bdd",
+      "file": "exact3_u2_n255_size1130.bench"
+    },
+    {
+      "n": 255,
+      "basis": "u2",
+      "function": "threshold4",
+      "size": 1128,
+      "bound": 1134,
+      "check": "full_bdd",
+      "file": "threshold4_u2_n255_size1128.bench"
+    },
+    {
+      "n": 255,
+      "basis": "u2",
+      "function": "joint34",
+      "size": 1130,
+      "bound": 1135,
+      "check": "full_bdd",
+      "file": "joint34_u2_n255_size1130.bench"
+    },
+    {
+      "n": 256,
+      "basis": "u2",
+      "function": "exact3",
+      "size": 1134,
+      "bound": 1139,
+      "check": "full_bdd",
+      "file": "exact3_u2_n256_size1134.bench"
+    },
+    {
+      "n": 256,
+      "basis": "u2",
+      "function": "threshold4",
+      "size": 1132,
+      "bound": 1138,
+      "check": "full_bdd",
+      "file": "threshold4_u2_n256_size1132.bench"
+    },
+    {
+      "n": 256,
+      "basis": "u2",
+      "function": "joint34",
+      "size": 1134,
+      "bound": 1139,
+      "check": "full_bdd",
+      "file": "joint34_u2_n256_size1134.bench"
+    },
+    {
+      "n": 1000,
+      "basis": "u2",
+      "function": "exact3",
+      "size": 4234,
+      "bound": 4247,
+      "check": "sampled",
+      "file": "exact3_u2_n1000_size4234.bench"
+    },
+    {
+      "n": 1000,
+      "basis": "u2",
+      "function": "threshold4",
+      "size": 4232,
+      "bound": 4246,
+      "check": "sampled",
+      "file": "threshold4_u2_n1000_size4232.bench"
+    },
+    {
+      "n": 1000,
+      "basis": "u2",
+      "function": "joint34",
+      "size": 4234,
+      "bound": 4247,
+      "check": "sampled",
+      "file": "joint34_u2_n1000_size4234.bench"
+    },
+    {
+      "n": 4096,
+      "basis": "u2",
+      "function": "exact3",
+      "size": 16848,
+      "bound": 16872,
+      "check": "sampled",
+      "file": "exact3_u2_n4096_size16848.bench"
+    },
+    {
+      "n": 4096,
+      "basis": "u2",
+      "function": "threshold4",
+      "size": 16846,
+      "bound": 16871,
+      "check": "sampled",
+      "file": "threshold4_u2_n4096_size16846.bench"
+    },
+    {
+      "n": 4096,
+      "basis": "u2",
+      "function": "joint34",
+      "size": 16848,
+      "bound": 16872,
+      "check": "sampled",
+      "file": "joint34_u2_n4096_size16848.bench"
+    }
+  ],
+  "improvements": [
+    {
+      "n": 35,
+      "basis": "u2",
+      "function": "exact3",
+      "old_size": 165,
+      "size": 164
+    },
+    {
+      "n": 36,
+      "basis": "u2",
+      "function": "exact3",
+      "old_size": 170,
+      "size": 168
+    },
+    {
+      "n": 38,
+      "basis": "u2",
+      "function": "exact3",
+      "old_size": 179,
+      "size": 178
+    },
+    {
+      "n": 46,
+      "basis": "u2",
+      "function": "exact3",
+      "old_size": 217,
+      "size": 216
+    },
+    {
+      "n": 47,
+      "basis": "u2",
+      "function": "exact3",
+      "old_size": 221,
+      "size": 219
+    },
+    {
+      "n": 48,
+      "basis": "u2",
+      "function": "exact3",
+      "old_size": 226,
+      "size": 223
+    },
+    {
+      "n": 49,
+      "basis": "u2",
+      "function": "exact3",
+      "old_size": 230,
+      "size": 228
+    },
+    {
+      "n": 50,
+      "basis": "u2",
+      "function": "exact3",
+      "old_size": 234,
+      "size": 233
+    },
+    {
+      "n": 52,
+      "basis": "u2",
+      "function": "exact3",
+      "old_size": 244,
+      "size": 243
+    },
+    {
+      "n": 54,
+      "basis": "u2",
+      "function": "exact3",
+      "old_size": 253,
+      "size": 252
+    },
+    {
+      "n": 56,
+      "basis": "u2",
+      "function": "exact3",
+      "old_size": 264,
+      "size": 262
+    },
+    {
+      "n": 57,
+      "basis": "u2",
+      "function": "exact3",
+      "old_size": 268,
+      "size": 267
+    },
+    {
+      "n": 58,
+      "basis": "u2",
+      "function": "exact3",
+      "old_size": 273,
+      "size": 271
+    },
+    {
+      "n": 59,
+      "basis": "u2",
+      "function": "exact3",
+      "old_size": 277,
+      "size": 275
+    },
+    {
+      "n": 60,
+      "basis": "u2",
+      "function": "exact3",
+      "old_size": 281,
+      "size": 279
+    },
+    {
+      "n": 61,
+      "basis": "u2",
+      "function": "exact3",
+      "old_size": 286,
+      "size": 284
+    },
+    {
+      "n": 62,
+      "basis": "u2",
+      "function": "exact3",
+      "old_size": 290,
+      "size": 289
+    },
+    {
+      "n": 63,
+      "basis": "u2",
+      "function": "exact3",
+      "old_size": 295,
+      "size": 293
+    }
+  ],
+  "exact_checks": [
+    {
+      "n": 1,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 1,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 1,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 2,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 2,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 2,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 3,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 3,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 3,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 4,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 4,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 4,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 5,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 5,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 5,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 6,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 6,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 6,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 7,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 7,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 7,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 8,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 8,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 8,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 9,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 9,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 9,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 10,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 10,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 10,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 11,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 11,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 11,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 12,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 12,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 12,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 13,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 13,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 13,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 14,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 14,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 14,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 15,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 15,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 15,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 16,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 16,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 16,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 17,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 17,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 17,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 18,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 18,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 18,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 19,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 19,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 19,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 20,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 20,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 20,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 21,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 21,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 21,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 22,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 22,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 22,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 23,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 23,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 23,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 24,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 24,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 24,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 25,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 25,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 25,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 26,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 26,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 26,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 27,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 27,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 27,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 28,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 28,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 28,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 29,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 29,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 29,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 30,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 30,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 30,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 31,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 31,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 31,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 32,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 32,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 32,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 33,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 33,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 33,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 34,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 34,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 34,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 35,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 35,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 35,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 36,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 36,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 36,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 37,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 37,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 37,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 38,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 38,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 38,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 39,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 39,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 39,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 40,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 40,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 40,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 41,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 41,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 41,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 42,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 42,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 42,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 43,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 43,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 43,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 44,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 44,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 44,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 45,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 45,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 45,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 46,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 46,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 46,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 47,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 47,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 47,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 48,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 48,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 48,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 49,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 49,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 49,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 50,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 50,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 50,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 51,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 51,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 51,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 52,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 52,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 52,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 53,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 53,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 53,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 54,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 54,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 54,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 55,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 55,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 55,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 56,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 56,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 56,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 57,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 57,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 57,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 58,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 58,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 58,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 59,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 59,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 59,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 60,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 60,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 60,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 61,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 61,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 61,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 62,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 62,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 62,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 63,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 63,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 63,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 64,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 64,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 64,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 65,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 65,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 65,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 66,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 66,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 66,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 67,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 67,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 67,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 68,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 68,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 68,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 69,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 69,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 69,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 70,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 70,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 70,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 71,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 71,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 71,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 72,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 72,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 72,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 73,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 73,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 73,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 74,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 74,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 74,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 75,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 75,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 75,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 76,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 76,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 76,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 77,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 77,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 77,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 78,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 78,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 78,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 79,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 79,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 79,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 80,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 80,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 80,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 81,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 81,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 81,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 82,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 82,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 82,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 83,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 83,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 83,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 84,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 84,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 84,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 85,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 85,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 85,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 86,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 86,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 86,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 87,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 87,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 87,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 88,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 88,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 88,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 89,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 89,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 89,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 90,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 90,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 90,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 91,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 91,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 91,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 92,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 92,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 92,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 93,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 93,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 93,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 94,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 94,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 94,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 95,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 95,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 95,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 96,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 96,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 96,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 97,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 97,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 97,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 98,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 98,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 98,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 99,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 99,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 99,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 100,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 100,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 100,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 101,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 101,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 101,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 102,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 102,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 102,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 103,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 103,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 103,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 104,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 104,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 104,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 105,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 105,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 105,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 106,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 106,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 106,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 107,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 107,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 107,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 108,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 108,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 108,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 109,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 109,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 109,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 110,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 110,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 110,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 111,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 111,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 111,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 112,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 112,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 112,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 113,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 113,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 113,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 114,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 114,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 114,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 115,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 115,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 115,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 116,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 116,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 116,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 117,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 117,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 117,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 118,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 118,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 118,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 119,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 119,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 119,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 120,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 120,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 120,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 121,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 121,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 121,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 122,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 122,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 122,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 123,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 123,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 123,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 124,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 124,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 124,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 125,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 125,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 125,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 126,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 126,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 126,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 127,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 127,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 127,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 128,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 128,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 128,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 255,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 255,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 255,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 256,
+      "basis": "b2",
+      "function": "exact3"
+    },
+    {
+      "n": 256,
+      "basis": "b2",
+      "function": "threshold4"
+    },
+    {
+      "n": 256,
+      "basis": "b2",
+      "function": "joint34"
+    },
+    {
+      "n": 1,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 1,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 1,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 2,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 2,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 2,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 3,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 3,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 3,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 4,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 4,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 4,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 5,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 5,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 5,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 6,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 6,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 6,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 7,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 7,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 7,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 8,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 8,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 8,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 9,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 9,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 9,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 10,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 10,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 10,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 11,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 11,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 11,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 12,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 12,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 12,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 13,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 13,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 13,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 14,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 14,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 14,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 15,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 15,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 15,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 16,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 16,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 16,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 17,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 17,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 17,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 18,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 18,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 18,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 19,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 19,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 19,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 20,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 20,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 20,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 21,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 21,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 21,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 22,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 22,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 22,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 23,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 23,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 23,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 24,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 24,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 24,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 25,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 25,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 25,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 26,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 26,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 26,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 27,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 27,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 27,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 28,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 28,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 28,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 29,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 29,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 29,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 30,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 30,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 30,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 31,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 31,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 31,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 32,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 32,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 32,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 33,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 33,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 33,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 34,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 34,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 34,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 35,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 35,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 35,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 36,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 36,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 36,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 37,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 37,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 37,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 38,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 38,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 38,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 39,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 39,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 39,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 40,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 40,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 40,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 41,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 41,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 41,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 42,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 42,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 42,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 43,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 43,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 43,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 44,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 44,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 44,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 45,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 45,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 45,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 46,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 46,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 46,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 47,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 47,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 47,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 48,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 48,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 48,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 49,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 49,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 49,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 50,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 50,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 50,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 51,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 51,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 51,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 52,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 52,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 52,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 53,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 53,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 53,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 54,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 54,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 54,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 55,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 55,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 55,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 56,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 56,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 56,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 57,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 57,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 57,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 58,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 58,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 58,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 59,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 59,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 59,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 60,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 60,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 60,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 61,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 61,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 61,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 62,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 62,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 62,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 63,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 63,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 63,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 64,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 64,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 64,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 65,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 65,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 65,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 66,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 66,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 66,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 67,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 67,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 67,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 68,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 68,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 68,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 69,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 69,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 69,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 70,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 70,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 70,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 71,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 71,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 71,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 72,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 72,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 72,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 73,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 73,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 73,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 74,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 74,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 74,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 75,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 75,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 75,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 76,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 76,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 76,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 77,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 77,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 77,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 78,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 78,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 78,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 79,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 79,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 79,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 80,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 80,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 80,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 81,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 81,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 81,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 82,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 82,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 82,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 83,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 83,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 83,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 84,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 84,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 84,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 85,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 85,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 85,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 86,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 86,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 86,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 87,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 87,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 87,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 88,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 88,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 88,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 89,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 89,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 89,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 90,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 90,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 90,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 91,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 91,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 91,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 92,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 92,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 92,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 93,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 93,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 93,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 94,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 94,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 94,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 95,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 95,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 95,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 96,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 96,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 96,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 97,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 97,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 97,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 98,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 98,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 98,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 99,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 99,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 99,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 100,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 100,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 100,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 101,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 101,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 101,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 102,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 102,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 102,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 103,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 103,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 103,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 104,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 104,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 104,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 105,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 105,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 105,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 106,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 106,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 106,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 107,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 107,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 107,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 108,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 108,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 108,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 109,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 109,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 109,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 110,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 110,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 110,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 111,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 111,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 111,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 112,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 112,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 112,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 113,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 113,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 113,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 114,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 114,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 114,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 115,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 115,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 115,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 116,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 116,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 116,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 117,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 117,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 117,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 118,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 118,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 118,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 119,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 119,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 119,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 120,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 120,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 120,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 121,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 121,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 121,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 122,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 122,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 122,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 123,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 123,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 123,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 124,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 124,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 124,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 125,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 125,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 125,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 126,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 126,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 126,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 127,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 127,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 127,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 128,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 128,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 128,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 255,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 255,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 255,
+      "basis": "u2",
+      "function": "joint34"
+    },
+    {
+      "n": 256,
+      "basis": "u2",
+      "function": "exact3"
+    },
+    {
+      "n": 256,
+      "basis": "u2",
+      "function": "threshold4"
+    },
+    {
+      "n": 256,
+      "basis": "u2",
+      "function": "joint34"
+    }
+  ]
+}

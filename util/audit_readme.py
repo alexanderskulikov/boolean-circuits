@@ -6,6 +6,7 @@ Literature checks and their source levels are recorded in data/bounds.json.
 """
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -13,8 +14,13 @@ from chain import deser
 from consequences import block_rows
 from exact import SAT, UNSAT, check_rows, synth, symmetric_rows
 from make_readme import render
+from mdfa_bounds import sum_bound as mdfa_sum_bound
+from mdfa_terminals import majority_bound as mdfa_majority_bound
+from uniform_sort import sort_bound
+from partial_sum import majority_bound
 from spec import BASES, FUNCTIONS, NS, spec
 from store import REPO, best_path, best_size
+from uniform_bounds import exact2_bound, exact2_b2_bound, periodic_certificate
 from verify import check
 from xaig import read_bench
 
@@ -49,6 +55,30 @@ def main():
             if e.get('optimal') and e.get('size') == d['size']:
                 report['small_sat_replays'].append(d)
     bounds = json.loads((root / 'util/data/bounds.json').read_text())['functions']
+    uniform = json.loads((root / 'util/data/uniform_bounds.json').read_text())
+    assert uniform['script_sha256'] == hashlib.sha256(
+        (root / 'util/uniform_bounds.py').read_bytes()).hexdigest()
+    for name, saved in uniform['periodic'].items():
+        current = periodic_certificate(name)
+        assert all(saved[k] == v for k, v in current.items()), name
+        fname, basis = name.split('_')
+        lib = json.loads((root / 'util/blocks' / (name + '.json')).read_text())
+        for key in saved['exhaustively_verified_blocks']:
+            c = deser(lib[key]['c'])
+            assert basis != 'u2' or c.is_aig()
+            assert c.size() == lib[key]['size']
+            assert check_rows(c, list(block_rows(fname, key)))
+    report['uniform_bounds'] = {'proof': 'util/uniform_bounds.md',
+                                'periodic_families_rechecked': list(uniform['periodic'])}
+    additional=[]
+    for stem in ('uniform_multipartite','partial_sum','mdfa_bounds','mdfa_offset','mdfa_terminals','uniform_sort','uniform_collision','uniform_collision_four','multipartite_expansion','uniform_collision_prefix'):
+        evidence=json.loads((root/'util/data'/('%s.json' % stem)).read_text())
+        assert evidence['script_sha256']==hashlib.sha256(
+            (root/'util'/('%s.py' % stem)).read_bytes()).hexdigest()
+        for dependency,digest in evidence.get('dependency_sha256',{}).items():
+            assert digest==hashlib.sha256((root/'util'/dependency).read_bytes()).hexdigest()
+        additional.append(evidence['proof'])
+    report['uniform_bounds']['additional_proofs_with_checked_source_hashes']=additional
     assert set(bounds) == set(FUNCTIONS)
     for pair in bounds.values():
         for d in pair.values():
@@ -96,10 +126,17 @@ def main():
             assert best_size('threshold2', b, n) >= 2 * n - 3
             if n >= 3:
                 assert best_size('exact2', b, n) >= 2 * n - 3
+            assert best_size('exact2', b, n) <= (exact2_b2_bound(n) if b=='b2' else exact2_bound(n))
             if n >= 4:
                 assert best_size('exact3', b, n) >= 2 * n - 3
             report['finite_bound_checks'] += 2 + (n >= 3) + (n >= 4)
-        assert 2 * best_size('sum', 'b2', n) <= 9 * n - 4 * n.bit_length()
+        assert best_size('sum', 'b2', n) <= mdfa_sum_bound(n)
+        m, p, k = n.bit_length(), n.bit_count(), n//2 + 1
+        z = (k & -k).bit_length() - 1
+        assert best_size('majority', 'b2', n) <= mdfa_majority_bound(n)
+        assert best_size('majority', 'u2', n) <= majority_bound(n)
+        for basis in BASES:
+            assert best_size('sort',basis,n)<=sort_bound(n,basis)
     for f, b, start, formula, fn in PATTERNS:
         assert all(best_size(f, b, n) == fn(n) for n in range(start, 64))
         report['patterns'].append({'function': f, 'basis': b, 'range': [start, 63],
