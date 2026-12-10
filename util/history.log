@@ -4717,3 +4717,8 @@
 2026-12-10 13:06:13 threshold2 u2 n=34 83 -> 82  [piecewise-residual (cut): pivot = 3 wires of threshold2 u2 n=33, residual = 1 fresh inputs, exact reconstructor (3 gates)]
 2026-12-10 13:09:02 threshold2 u2 n=41 99 -> 98  [piecewise-residual (cut): pivot = 3 wires of threshold2 u2 n=40, residual = 1 fresh inputs, exact reconstructor (3 gates)]
 2026-12-10 13:09:21 threshold2 b2 n=42 100 -> 99  [piecewise-residual (cut): pivot = 3 wires of threshold2 b2 n=41, residual = 1 fresh inputs, exact reconstructor (3 gates)]
+2026-12-10 13:11:53 threshold2 u2 n=49 117 -> 116  [piecewise-residual (cut): pivot = 3 wires of threshold2 u2 n=48, residual = 1 fresh inputs, exact reconstructor (3 gates)]
+2026-12-10 13:12:54 threshold2 b2 n=51 120 -> 119  [piecewise-residual (cut): pivot = 3 wires of threshold2 b2 n=50, residual = 1 fresh inputs, exact reconstructor (3 gates)]
+2026-12-10 13:15:17 threshold2 u2 n=58 137 -> 136  [piecewise-residual (cut): pivot = 3 wires of threshold2 u2 n=57, residual = 1 fresh inputs, exact reconstructor (3 gates)]
+2026-12-10 13:16:32 threshold2 b2 n=61 142 -> 141  [piecewise-residual (cut): pivot = 3 wires of threshold2 b2 n=60, residual = 1 fresh inputs, exact reconstructor (3 gates)]
+2026-12-10 13:16:59 threshold4 u2 n=62 286 -> 284  [piecewise-residual (cut): pivot = 3 wires of exact3 u2 n=61, residual = 1 fresh inputs, exact reconstructor (3 gates)]
