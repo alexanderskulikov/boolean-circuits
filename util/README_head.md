@@ -339,7 +339,17 @@ the circuit on all $2^n$ inputs and checks the size in the file name.
 
 ## Plots
 
-Red points are the **stored upper bounds**. Neither an exact fit nor an
+Red points are the **stored upper bounds**. For every $n$, the two gray
+points are the explicit lower and upper bounds from
+[Known bounds](#known-bounds), computed by
+[util/known_bounds.py](util/known_bounds.py). Where only $cn-O(1)$ is
+known, the plots use a weaker bound with an explicit constant: for MAJ/B2
+and SUM/B2 (its top output is $\mathrm{THR}_{2^{m-1}}$) Stockmeyer's
+$2n+\min\{k,n-k\}-5$ as quoted in [Se26]; for MOD3/B2 and MOD4/B2 the
+bound $2n-3$ [Sc74]; for MOD3/U2 and MOD4/U2 Theorem 3.3 of [Zw91],
+$4n-13$ and $4n-17$. Asymptotic upper bounds are drawn by their integer
+recurrences. Every B2 lower bound is drawn for U2 too, and every U2 upper
+bound for B2, whichever is better. Neither an exact fit nor an
 estimated coefficient establishes an exact complexity or its asymptotic
 coefficient. The old AICc fit suggested 3.77 for EXACT3/B2, although a
 construction proves upper coefficient 3.5; its 2.70 for THR3/B2 is likewise
@@ -350,11 +360,9 @@ sizes. It fits $an+d$ with logarithmic, square-root, cube-root, popcount and
 small residue corrections. Candidate slopes include values suggested by
 constructions and simple patterns. Models are selected by predicting the
 next eight sizes after training through 23, 31, 39, 47, and 55.
-The gray curves are these finite-size fits. Their explicit formulas appear
-below the axes, with coefficients rounded to four decimal places and any
-abbreviations defined there. The table compares the coefficients of $n$:
+These fits are no longer drawn. The table compares the coefficients of $n$:
 **lower** and **upper** come from [Known bounds](#known-bounds), and
-**predicted** is the coefficient in the gray fitted curve, rounded to four
+**predicted** is the coefficient of the fitted model, rounded to four
 decimal places. There is one row per function and basis. The fitted
 coefficient need not lie between the proved lower and upper coefficients.
 
