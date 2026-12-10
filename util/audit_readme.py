@@ -15,6 +15,7 @@ from consequences import block_rows
 from exact import SAT, UNSAT, check_rows, synth, symmetric_rows
 from make_readme import render
 from lower_bounds import sort_lower, sum_lower
+from threshold_lower_bounds import exact_lower, majority_lower, threshold_lower
 from mdfa_bounds import sum_bound as mdfa_sum_bound
 from mdfa_terminals import majority_bound as mdfa_majority_bound
 from uniform_sort import sort_bound
@@ -72,7 +73,7 @@ def main():
     report['uniform_bounds'] = {'proof': 'util/uniform_bounds.md',
                                 'periodic_families_rechecked': list(uniform['periodic'])}
     additional=[]
-    for stem in ('uniform_multipartite','partial_sum','mdfa_bounds','mdfa_offset','mdfa_terminals','uniform_sort','uniform_collision','uniform_collision_four','multipartite_expansion','uniform_collision_prefix','lower_bounds'):
+    for stem in ('uniform_multipartite','partial_sum','mdfa_bounds','mdfa_offset','mdfa_terminals','uniform_sort','uniform_collision','uniform_collision_four','multipartite_expansion','uniform_collision_prefix','lower_bounds','threshold_lower_bounds'):
         evidence=json.loads((root/'util/data'/('%s.json' % stem)).read_text())
         assert evidence['script_sha256']==hashlib.sha256(
             (root/'util'/('%s.py' % stem)).read_bytes()).hexdigest()
@@ -137,6 +138,15 @@ def main():
         assert best_size('sum', 'b2', n) <= mdfa_sum_bound(n)
         assert best_size('sum', 'u2', n) >= sum_lower(n)
         report['finite_bound_checks'] += 1
+        assert best_size('majority', 'u2', n) >= majority_lower(n)
+        report['finite_bound_checks'] += 1
+        for fname in ('threshold2', 'threshold3', 'threshold4', 'exact2', 'exact3'):
+            bp = best_path(fname, 'u2', n)
+            if bp is None:
+                continue
+            lower = exact_lower(n, int(fname[-1])) if fname.startswith('exact') else threshold_lower(n, int(fname[-1]))
+            assert bp[0] >= lower, (fname, n, bp[0], lower)
+            report['finite_bound_checks'] += 1
         m, p, k = n.bit_length(), n.bit_count(), n//2 + 1
         z = (k & -k).bit_length() - 1
         assert best_size('majority', 'b2', n) <= mdfa_majority_bound(n)

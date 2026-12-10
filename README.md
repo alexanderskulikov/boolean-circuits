@@ -53,7 +53,7 @@ in [Plots](#plots) do not predict exact optimal complexities.
 | $`\mathrm{SUM}`$ | b2 | $`2.5n+\Omega(\log n)`$ [St77, Se26] | $`4n+\lfloor n/2\rfloor-2m-2p-e`$ (MDFA column accounting [Uniform]) |
 |  | u2 | $`4n-5`$ for $`n\ge2`$ (vector gate elimination [Lower]) | $`7n-4m-3p`$ (FA/HA construction) |
 | $`\mathrm{MAJ}`$ | b2 | $`2.5n-O(1)`$ [St77] | $`4n+\lfloor n/2\rfloor-2m-3p-v+1+[p=1]-2e`$ (refined MDFA terminals [Uniform]) |
-|  | u2 | $`2.5n-O(1)`$ [St77], by basis inclusion | $`7n-3m-7p-3v+3`$ (carry-only offset construction [Uniform]) |
+|  | u2 | $`3n-6-[n\text{ even}]`$ for $`n\ge3`$ [ThresholdLower] | $`7n-3m-7p-3v+3`$ (carry-only offset construction [Uniform]) |
 | $`\mathrm{MOD_3}`$ | b2 | $`2.5n-O(1)`$ [St77] | $`3n-5-[3\mid n]`$ for $`n\ge3`$ [KPS22]; conjectured exact [Kn15] |
 |  | u2 | $`4n-O(1)`$ [Zw91] | $`(11n-26+[n\text{ odd}])/2`$ for $`n\ge7`$ [Uniform]; leading bound [KKY09] |
 | $`\mathrm{MOD_4}`$ | b2 | $`2.5n-O(1)`$ [St77] | $`\lfloor5n/2\rfloor-3-[4\mid n]`$ for $`n\ge5`$ [Uniform]; leading bound [St77] |
@@ -63,13 +63,13 @@ in [Plots](#plots) do not predict exact optimal complexities.
 | $`\mathrm{THR_2}`$ | b2 | $`2n-3`$ [KM65, Sc74] | $`2n+\sqrt{2n}+3\,2^{-1/3}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped [KPS26] construction |
 |  | u2 | $`2n-3`$, by basis inclusion | $`2n+\sqrt{2n}+3\,2^{-1/3}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped [KPS26] construction |
 | $`\mathrm{THR_3}`$ | b2 | $`2n-O(1)`$ [St77] | $`3n+o(n)`$ (in fact $`3n+O(\log n)`$) [Uniform]; explicitly $`3n-\ell-4+H(\ell)`$ for $`n\ge3`$, monotone; 0 at n=2 |
-|  | u2 | $`2n-O(1)`$, by basis inclusion | $`3n+o(n)`$ (in fact $`3n+O(\log n)`$) [Uniform]; explicitly $`3n-\ell-4+H(\ell)`$ for $`n\ge3`$, monotone; 0 at n=2 |
+|  | u2 | $`2n-1`$ for $`n\ge5`$ [ThresholdLower] | $`3n+o(n)`$ (in fact $`3n+O(\log n)`$) [Uniform]; explicitly $`3n-\ell-4+H(\ell)`$ for $`n\ge3`$, monotone; 0 at n=2 |
 | $`\mathrm{THR_4}`$ | b2 | $`2n-O(1)`$ [St77] | $`3.5n+\sqrt n+3\,2^{-2/3}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped joint multipartite circuit |
-|  | u2 | $`2n-O(1)`$, by basis inclusion | $`4n+(2+\sqrt2)\sqrt n+\frac{3}{2^{1/3}(2^{1/3}-1)}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped pairing and joint multipartite circuit; explicit integer bound $`\mathcal B_4(n)`$ [Uniform] |
+|  | u2 | $`2n+1`$ for $`n\ge7`$ [ThresholdLower] | $`4n+(2+\sqrt2)\sqrt n+\frac{3}{2^{1/3}(2^{1/3}-1)}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped pairing and joint multipartite circuit; explicit integer bound $`\mathcal B_4(n)`$ [Uniform] |
 | $`\mathrm{EXACT_2}`$ | b2 | $`2n-3`$ for $`n\ge3`$ [Sc74] | $`3n+o(n)`$ (in fact $`3n+O(\log n)`$) [Uniform]; explicitly $`\min\{3n+2\ell-9,\ 3n-\ell-3+H(\ell)\}`$ for $`n\ge3`$; 1 at n=2 |
-|  | u2 | $`2n-3`$ for $`n\ge3`$, by basis inclusion | $`3n+o(n)`$ (in fact $`3n+O(\log n)`$) [Uniform]; explicitly $`\min\{3n+2\ell-7,\ 3n-\ell-3+H(\ell)\}`$ for $`n\ge3`$; 1 at n=2 |
+|  | u2 | $`2n+1`$ for $`n\ge4`$ [ThresholdLower] | $`3n+o(n)`$ (in fact $`3n+O(\log n)`$) [Uniform]; explicitly $`\min\{3n+2\ell-7,\ 3n-\ell-3+H(\ell)\}`$ for $`n\ge3`$; 1 at n=2 |
 | $`\mathrm{EXACT_3}`$ | b2 | $`2n-3`$ for $`n\ge4`$ [Sc74] | $`3.5n+\sqrt n+3\,2^{-2/3}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped joint multipartite circuit |
-|  | u2 | $`2n-3`$ for $`n\ge4`$, by basis inclusion | $`4n+(2+\sqrt2)\sqrt n+\frac{3}{2^{1/3}(2^{1/3}-1)}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped pairing and joint multipartite circuit; explicit integer bound $`\mathcal B_4(n)+1`$ [Uniform] |
+|  | u2 | $`2n+3`$ for $`n\ge6`$ [ThresholdLower] | $`4n+(2+\sqrt2)\sqrt n+\frac{3}{2^{1/3}(2^{1/3}-1)}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped pairing and joint multipartite circuit; explicit integer bound $`\mathcal B_4(n)+1`$ [Uniform] |
 
 These bounds determine the leading coefficient of optimal complexity for
 THR2 in both bases (2) and MOD4 in B2 (2.5). In the other rows a gap remains.
@@ -177,7 +177,7 @@ Notes.
   [uniform_collision_four.py](util/uniform_collision_four.py).
   The comparison concerns upper recurrences, with no optimality or
   literature novelty claim.
-* The EXACT lower bounds exclude the AND-function cases: EXACT2 uses
+* The B2 EXACT lower bounds exclude the AND-function cases: EXACT2 uses
   $`n\ge3`$ and EXACT3 uses $`n\ge4`$. In particular, EXACT3 on three inputs
   costs 2, contradicting an unqualified $`2n-3`$ lower bound.
 * The B2 lower bound for $`\mathrm{SORT}`$ combines $`2n - 3`$ for each output
@@ -192,6 +192,18 @@ Notes.
   lower coefficient from 3 to 4. An independent reduction from sparse
   sorted outputs to a square-wave function gives $`4n-O(\sqrt n)`$
   directly from [Zw91]. Neither argument strengthens the B2 coefficient.
+* For MAJ/U2, combining Zwick's elimination lemma with a restriction to a
+  prescribed value raises the lower coefficient from 2.5 to 3:
+  $`C_{U_2}(\mathrm{MAJ}_n)\ge3n-6-[n\text{ even}]`$ for $`n\ge3`$.
+  With the potential $`P(C)=|C|-d_1(C)`$, one freely chosen restriction
+  decreases P by at least 4; a second, complementary restriction decreases
+  it by at least 2 and restores the majority threshold on two fewer inputs.
+  More generally, [ThresholdLower] proves
+  $`C_{U_2}(\mathrm{THR}_n^k)\ge2n+2\min\{k,n-k+1\}-7`$
+  for $`2\le k\le n-1`$, and
+  $`C_{U_2}(\mathrm{EXACT}_n^k)\ge2n+2\min\{k,n-k\}-3`$
+  for $`1\le k\le n-1`$. The fixed-threshold and fixed-exact-weight lower
+  coefficients remain 2. These bounds do not apply to B2.
 * [Du84] gives $`\mathrm{THR}_k \le kn + o(n)`$ for $`2 \le k \le 4`$ (as quoted in
   [KPS22]).  [Se20] works with AND and OR gates only (monotone circuits, a
   special case of u2): $`2n + \Theta(\sqrt n)`$ for $`\mathrm{THR}_2`$ (upper and
@@ -287,6 +299,8 @@ References.
 
 * [Lower] Lower-bound deductions: [vector gate elimination and independent square-wave reduction](util/lower_bounds.md), [transformation checks](util/lower_bounds.py), [BDD verification results](util/data/lower_bounds.json). These improve the repository's table; literature novelty is not claimed.
 
+* [ThresholdLower] Lower-bound deductions for [majority, thresholds and exact weights over U2](util/threshold_lower_bounds.md), [verification script](util/threshold_lower_bounds.py), [BDD verification results](util/data/threshold_lower_bounds.json). These improve the repository's table; literature novelty is not claimed.
+
 The source-by-source audit, including secondary-source checks, is recorded
 in [util/data/bounds.json](util/data/bounds.json).
 
@@ -338,7 +352,7 @@ redraws plots and recomputes these data.
 | function | basis | lower | predicted | upper |
 |---|---|---:|---:|---:|
 | majority | B2 | 2.5 | 4.5 | 4.5 |
-|  | U2 | 2.5 | 7 | 7 |
+|  | U2 | 3 | 7 | 7 |
 | mod3 | B2 | 2.5 | 3 | 3 |
 |  | U2 | 4 | 5.5 | 5.5 |
 | mod4 | B2 | 2.5 | 2.5 | 2.5 |
@@ -428,41 +442,41 @@ synthesis (all smaller sizes are UNSAT).
 | 5 | 9 / 10 | 10 / 15 | 9 / 14 | 15 / 18 | 11 / 17 | 10 / 10 | 9 / 10 | 10 / 10 | 9 / 14 | 9 / 14 |
 | 6 | 13 / 15 | 12 / 21 | 12 / 20 | 21 / 24 | 16 / 24 | 13 / 13 | 13 / 15 | 13 / 15 | 13 / 17 | 11 / 19 |
 | 7 | 16 / 20 | 16 / 26 | 14 / 26 | 27 / 32 | 19 / 28 | 16 / 16 | 17 / 18 | 16 / 20 | 17 / 20 | 16 / 24 |
-| 8 | 21 / 25 | 19 / 31 | 16 / 32 | 33 / 38 | 25 / 37 | 19 / 19 | 21 / 21 | 21 / 25 | 20 / 23 | 22 / 29 |
+| 8 | 21 / 25 | 19 / 31 | 16 / 32 | 33 / 38 | 25 / 37 | 19 / 19 | 21 / 21 | 21 / 25 | 20 / 23 | 20 / 29 |
 | 9 | 23 / 30 | 21 / 37 | 19 / 36 | 37 / 46 | 27 / 41 | 21 / 21 | 24 / 24 | 24 / 30 | 23 / 28 | 24 / 34 |
-| 10 | 28 / 35 | 25 / 42 | 22 / 42 | 43 / 58 | 31 / 48 | 24 / 24 | 28 / 29 | 29 / 35 | 28 / 31 | 29 / 39 |
+| 10 | 28 / 35 | 25 / 42 | 22 / 42 | 43 / 58 | 31 / 48 | 24 / 24 | 28 / 29 | 29 / 35 | 28 / 31 | 27 / 39 |
 | 11 | 31 / 42 | 28 / 48 | 24 / 46 | 49 / 63 | 34 / 52 | 27 / 27 | 31 / 32 | 32 / 40 | 30 / 34 | 32 / 44 |
 | 12 | 38 / 49 | 30 / 53 | 26 / 52 | 56 / 73 | 41 / 62 | 29 / 29 | 34 / 35 | 37 / 45 | 34 / 37 | 35 / 49 |
 | 13 | 39 / 54 | 34 / 59 | 29 / 56 | 62 / 78 | 43 / 66 | 32 / 32 | 38 / 38 | 39 / 50 | 38 / 40 | 40 / 54 |
 | 14 | 44 / 61 | 37 / 64 | 32 / 62 | 65 / 90 | 48 / 73 | 34 / 35 | 41 / 41 | 44 / 55 | 41 / 43 | 44 / 59 |
 | 15 | 47 / 66 | 39 / 70 | 34 / 66 | 73 / 95 | 51 / 77 | 37 / 37 | 44 / 44 | 47 / 60 | 44 / 46 | 48 / 64 |
 | 16 | 55 / 74 | 43 / 75 | 36 / 72 | 79 / 108 | 59 / 89 | 39 / 39 | 47 / 47 | 52 / 67 | 47 / 49 | 51 / 69 |
-| 17 | 57 / 84 | 46 / 81 | 39 / 76 | 88 / 113 | 61 / 93 | 42 / 42 | 50 / 50 | 54 / 71 | 51 / 54 | 55 / 74 |
-| 18 | 61 / 86 | 48 / 86 | 42 / 82 | 93 / 122 | 65 / 100 | 44 / 45 | 54 / 55 | 62 / 77 | 54 / 57 | 59 / 79 |
+| 17 | 57 / 84 | 46 / 81 | 39 / 76 | 88 / 113 | 61 / 93 | 42 / 42 | 50 / 50 | 54 / 70 | 51 / 54 | 55 / 74 |
+| 18 | 61 / 86 | 48 / 86 | 42 / 82 | 93 / 122 | 65 / 100 | 44 / 45 | 54 / 55 | 62 / 75 | 54 / 57 | 59 / 79 |
 | 19 | 64 / 93 | 52 / 92 | 44 / 86 | 98 / 127 | 68 / 104 | 46 / 47 | 57 / 58 | 65 / 81 | 57 / 60 | 64 / 84 |
 | 20 | 71 / 100 | 55 / 97 | 46 / 92 | 107 / 143 | 74 / 114 | 49 / 49 | 61 / 61 | 70 / 87 | 61 / 63 | 66 / 89 |
 | 21 | 73 / 108 | 57 / 103 | 49 / 96 | 111 / 148 | 77 / 118 | 51 / 51 | 64 / 64 | 73 / 92 | 64 / 66 | 70 / 94 |
-| 22 | 77 / 112 | 61 / 108 | 52 / 102 | 117 / 157 | 81 / 125 | 54 / 55 | 67 / 67 | 75 / 96 | 67 / 69 | 73 / 99 |
-| 23 | 80 / 116 | 64 / 114 | 54 / 106 | 121 / 163 | 84 / 129 | 56 / 57 | 70 / 70 | 81 / 101 | 70 / 72 | 78 / 106 |
+| 22 | 77 / 112 | 61 / 108 | 52 / 102 | 117 / 157 | 81 / 125 | 54 / 54 | 67 / 67 | 75 / 95 | 67 / 69 | 73 / 99 |
+| 23 | 80 / 116 | 64 / 114 | 54 / 106 | 121 / 163 | 84 / 129 | 56 / 57 | 70 / 70 | 81 / 100 | 70 / 72 | 78 / 106 |
 | 24 | 89 / 126 | 66 / 119 | 56 / 112 | 134 / 179 | 93 / 142 | 58 / 59 | 73 / 73 | 85 / 106 | 73 / 75 | 81 / 109 |
 | 25 | 92 / 137 | 70 / 125 | 59 / 116 | 137 / 184 | 95 / 146 | 60 / 61 | 76 / 76 | 88 / 110 | 76 / 78 | 86 / 114 |
 | 26 | 97 / 140 | 73 / 130 | 62 / 122 | 143 / 192 | 99 / 153 | 63 / 63 | 79 / 79 | 93 / 115 | 79 / 81 | 89 / 121 |
 | 27 | 99 / 145 | 75 / 136 | 64 / 126 | 147 / 197 | 102 / 157 | 65 / 65 | 82 / 82 | 96 / 120 | 82 / 84 | 94 / 126 |
-| 28 | 106 / 152 | 79 / 141 | 66 / 132 | 158 / 212 | 110 / 167 | 68 / 69 | 85 / 85 | 100 / 125 | 85 / 87 | 98 / 131 |
+| 28 | 106 / 152 | 79 / 141 | 66 / 132 | 158 / 212 | 110 / 167 | 68 / 68 | 85 / 85 | 100 / 125 | 85 / 87 | 98 / 131 |
 | 29 | 108 / 160 | 82 / 147 | 69 / 136 | 161 / 217 | 112 / 171 | 70 / 71 | 88 / 88 | 103 / 130 | 88 / 90 | 101 / 134 |
 | 30 | 112 / 164 | 84 / 152 | 72 / 142 | 167 / 225 | 116 / 178 | 72 / 73 | 91 / 91 | 108 / 135 | 91 / 93 | 106 / 141 |
 | 31 | 115 / 168 | 88 / 158 | 74 / 146 | 171 / 231 | 119 / 182 | 74 / 75 | 94 / 94 | 111 / 139 | 94 / 96 | 108 / 144 |
 | 32 | 124 / 180 | 91 / 163 | 76 / 152 | 186 / 247 | 129 / 197 | 76 / 77 | 97 / 97 | 115 / 144 | 97 / 99 | 110 / 148 |
-| 33 | 127 / 192 | 93 / 169 | 79 / 156 | 189 / 252 | 131 / 201 | 79 / 79 | 101 / 102 | 118 / 148 | 101 / 104 | 115 / 153 |
-| 34 | 133 / 197 | 97 / 174 | 82 / 162 | 195 / 261 | 135 / 208 | 82 / 83 | 105 / 105 | 123 / 154 | 105 / 107 | 117 / 157 |
+| 33 | 127 / 192 | 93 / 169 | 79 / 156 | 189 / 252 | 131 / 201 | 79 / 79 | 100 / 100 | 118 / 148 | 101 / 104 | 115 / 153 |
+| 34 | 133 / 197 | 97 / 174 | 82 / 162 | 195 / 261 | 135 / 208 | 82 / 82 | 105 / 105 | 123 / 154 | 105 / 107 | 117 / 157 |
 | 35 | 134 / 200 | 100 / 180 | 84 / 166 | 199 / 268 | 138 / 212 | 84 / 85 | 108 / 108 | 126 / 159 | 108 / 110 | 122 / 164 |
 | 36 | 141 / 209 | 102 / 185 | 86 / 172 | 209 / 279 | 145 / 222 | 86 / 87 | 111 / 111 | 130 / 164 | 111 / 113 | 125 / 168 |
 | 37 | 142 / 215 | 106 / 191 | 89 / 176 | 212 / 285 | 147 / 226 | 88 / 89 | 114 / 114 | 133 / 168 | 113 / 116 | 130 / 173 |
 | 38 | 146 / 219 | 109 / 196 | 92 / 182 | 218 / 293 | 151 / 233 | 90 / 91 | 117 / 117 | 137 / 173 | 117 / 119 | 132 / 177 |
 | 39 | 149 / 223 | 111 / 202 | 94 / 186 | 222 / 298 | 154 / 237 | 92 / 93 | 120 / 120 | 140 / 177 | 120 / 122 | 137 / 182 |
-| 40 | 157 / 240 | 115 / 207 | 96 / 192 | 235 / 320 | 163 / 250 | 94 / 95 | 123 / 123 | 145 / 182 | 123 / 125 | 143 / 186 |
-| 41 | 161 / 244 | 118 / 213 | 99 / 196 | 238 / 325 | 165 / 254 | 96 / 99 | 126 / 126 | 148 / 186 | 126 / 128 | 145 / 191 |
-| 42 | 165 / 248 | 120 / 218 | 102 / 202 | 244 / 334 | 169 / 261 | 100 / 101 | 129 / 129 | 152 / 191 | 129 / 131 | 147 / 195 |
+| 40 | 157 / 237 | 115 / 207 | 96 / 192 | 235 / 320 | 163 / 250 | 94 / 95 | 123 / 123 | 145 / 182 | 123 / 125 | 143 / 186 |
+| 41 | 161 / 244 | 118 / 213 | 99 / 196 | 238 / 325 | 165 / 254 | 96 / 98 | 126 / 126 | 148 / 186 | 126 / 128 | 145 / 191 |
+| 42 | 165 / 248 | 120 / 218 | 102 / 202 | 244 / 334 | 169 / 261 | 99 / 101 | 129 / 129 | 152 / 191 | 129 / 131 | 147 / 195 |
 | 43 | 168 / 252 | 124 / 224 | 104 / 206 | 248 / 339 | 172 / 265 | 102 / 103 | 131 / 132 | 155 / 195 | 132 / 134 | 152 / 200 |
 | 44 | 174 / 259 | 127 / 229 | 106 / 212 | 258 / 352 | 179 / 275 | 104 / 105 | 135 / 135 | 160 / 201 | 135 / 137 | 156 / 205 |
 | 45 | 176 / 266 | 129 / 235 | 109 / 216 | 261 / 358 | 181 / 279 | 106 / 107 | 138 / 138 | 163 / 206 | 138 / 140 | 160 / 211 |

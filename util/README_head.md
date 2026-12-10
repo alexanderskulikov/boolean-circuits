@@ -156,7 +156,7 @@ Notes.
   [uniform_collision_four.py](util/uniform_collision_four.py).
   The comparison concerns upper recurrences, with no optimality or
   literature novelty claim.
-* The EXACT lower bounds exclude the AND-function cases: EXACT2 uses
+* The B2 EXACT lower bounds exclude the AND-function cases: EXACT2 uses
   $n\ge3$ and EXACT3 uses $n\ge4$. In particular, EXACT3 on three inputs
   costs 2, contradicting an unqualified $2n-3$ lower bound.
 * The B2 lower bound for $\mathrm{SORT}$ combines $2n - 3$ for each output
@@ -171,6 +171,18 @@ Notes.
   lower coefficient from 3 to 4. An independent reduction from sparse
   sorted outputs to a square-wave function gives $4n-O(\sqrt n)$
   directly from [Zw91]. Neither argument strengthens the B2 coefficient.
+* For MAJ/U2, combining Zwick's elimination lemma with a restriction to a
+  prescribed value raises the lower coefficient from 2.5 to 3:
+  $C_{U_2}(\mathrm{MAJ}_n)\ge3n-6-[n\text{ even}]$ for $n\ge3$.
+  With the potential $P(C)=|C|-d_1(C)$, one freely chosen restriction
+  decreases P by at least 4; a second, complementary restriction decreases
+  it by at least 2 and restores the majority threshold on two fewer inputs.
+  More generally, [ThresholdLower] proves
+  $C_{U_2}(\mathrm{THR}_n^k)\ge2n+2\min\{k,n-k+1\}-7$
+  for $2\le k\le n-1$, and
+  $C_{U_2}(\mathrm{EXACT}_n^k)\ge2n+2\min\{k,n-k\}-3$
+  for $1\le k\le n-1$. The fixed-threshold and fixed-exact-weight lower
+  coefficients remain 2. These bounds do not apply to B2.
 * [Du84] gives $\mathrm{THR}_k \le kn + o(n)$ for $2 \le k \le 4$ (as quoted in
   [KPS22]).  [Se20] works with AND and OR gates only (monotone circuits, a
   special case of u2): $2n + \Theta(\sqrt n)$ for $\mathrm{THR}_2$ (upper and
@@ -266,6 +278,8 @@ References.
 * [Repo] Constructive deductions and exact verification: [util/consequences.py](util/consequences.py), [results](util/data/consequences_20261209.json). Literature novelty is not claimed.
 
 * [Lower] Lower-bound deductions: [vector gate elimination and independent square-wave reduction](util/lower_bounds.md), [transformation checks](util/lower_bounds.py), [BDD verification results](util/data/lower_bounds.json). These improve the repository's table; literature novelty is not claimed.
+
+* [ThresholdLower] Lower-bound deductions for [majority, thresholds and exact weights over U2](util/threshold_lower_bounds.md), [verification script](util/threshold_lower_bounds.py), [BDD verification results](util/data/threshold_lower_bounds.json). These improve the repository's table; literature novelty is not claimed.
 
 The source-by-source audit, including secondary-source checks, is recorded
 in [util/data/bounds.json](util/data/bounds.json).
