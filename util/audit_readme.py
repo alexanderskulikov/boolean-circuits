@@ -37,6 +37,8 @@ PATTERNS = [
     ('mod3', 'u2', 7, '(11n-26+[n odd])/2', lambda n: (11 * n - 26 + n % 2) // 2),
     ('mod4', 'b2', 5, 'floor(5n/2)-3-[4|n]', lambda n: 5 * n // 2 - 3 - (n % 4 == 0)),
     ('mod4', 'u2', 7, '5n-8-[n odd]', lambda n: 5 * n - 8 - n % 2),
+    ('aox', 'b2', 2, 'floor(5n/2)-2+[n odd]', lambda n: 5 * n // 2 - 2 + n % 2),
+    ('aox', 'u2', 2, '4n-5+[n odd]', lambda n: 4 * n - 5 + n % 2),
 ]
 
 

@@ -1,6 +1,6 @@
 {
-  "stored_sizes_checked": 1232,
-  "bold_functional_checks": 52,
+  "stored_sizes_checked": 1356,
+  "bold_functional_checks": 57,
   "finite_bound_checks": 1165,
   "patterns": [
     {
@@ -51,6 +51,26 @@
         63
       ],
       "formula": "5n-8-[n odd]",
+      "matches": true
+    },
+    {
+      "function": "aox",
+      "basis": "b2",
+      "range": [
+        2,
+        63
+      ],
+      "formula": "floor(5n/2)-2+[n odd]",
+      "matches": true
+    },
+    {
+      "function": "aox",
+      "basis": "u2",
+      "range": [
+        2,
+        63
+      ],
+      "formula": "4n-5+[n odd]",
       "matches": true
     }
   ],
@@ -674,11 +694,11 @@
   },
   "forecast_evaluation": {
     "target": "continuation of stored upper bounds, not optimal complexity",
-    "heldout_predictions": 800,
-    "new_mae": 0.9104227844983636,
-    "aicc_mae": 1.1735729692651593,
-    "sequences_improved": 9,
-    "sequences_worse": 6
+    "heldout_predictions": 880,
+    "new_mae": 0.8298304362626687,
+    "aicc_mae": 1.0161049411759426,
+    "sequences_improved": 8,
+    "sequences_worse": 7
   },
   "small_sat_scope": "Solver outcome replay, not independently checked proof certificates."
 }
