@@ -1,7 +1,7 @@
 {
   "stored_sizes_checked": 1232,
   "bold_functional_checks": 46,
-  "finite_bound_checks": 490,
+  "finite_bound_checks": 552,
   "patterns": [
     {
       "function": "sum",
@@ -666,7 +666,8 @@
       "util/uniform_collision.md",
       "util/uniform_collision_four.md",
       "util/multipartite_expansion.md",
-      "util/uniform_collision.md"
+      "util/uniform_collision.md",
+      "util/lower_bounds.md"
     ]
   },
   "forecast_evaluation": {

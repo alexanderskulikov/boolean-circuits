@@ -1,0 +1,2338 @@
+{
+  "proof": "util/lower_bounds.md",
+  "scope": "Finite checks of transformations; the all-n lower bounds use the proof.",
+  "script_sha256": "3e863535d9cc7d185e1ec11a16d2783b1c8d60d2f1d5be3cbee118ab4342e70a",
+  "proof_sha256": "e1e03aea259a802e3d9ad652f3a8b2fb465c6672de00af524857d7e7bba81560",
+  "triangle_polarities_checked": 32,
+  "square_wave_cases_checked": 8001,
+  "stored_bounds_checked": 124,
+  "paths": [
+    {
+      "steps": [],
+      "terminal_size": 2,
+      "function": "sort",
+      "n": 2,
+      "original_size": 2,
+      "circuit": "sort/sort_u2_n02_size2.bench",
+      "circuit_sha256": "ea0ecdd114c1d44db5edaf0778fd39daecc056a0677b6c1e2bef9866cabaf1e8"
+    },
+    {
+      "steps": [
+        {
+          "n": 3,
+          "input": 2,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        }
+      ],
+      "terminal_size": 2,
+      "function": "sort",
+      "n": 3,
+      "original_size": 6,
+      "circuit": "sort/sort_u2_n03_size6.bench",
+      "circuit_sha256": "2d807bc151d6e1afd06fbd72f29c8d99df882b4517a21c196b388b3aebca6d78"
+    },
+    {
+      "steps": [
+        {
+          "n": 4,
+          "input": 3,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 3,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        }
+      ],
+      "terminal_size": 2,
+      "function": "sort",
+      "n": 4,
+      "original_size": 10,
+      "circuit": "sort/sort_u2_n04_size10.bench",
+      "circuit_sha256": "5965cb973d97f04743efd1a59627c7987e75ca96d06889c30d76d1aedadd3ede"
+    },
+    {
+      "steps": [
+        {
+          "n": 5,
+          "input": 2,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 4,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 3,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        }
+      ],
+      "terminal_size": 4,
+      "function": "sort",
+      "n": 5,
+      "original_size": 18,
+      "circuit": "sort/sort_u2_n05_size18.bench",
+      "circuit_sha256": "08c2899a175be5f7531b4143ded13fa6f41d83d61b2157d28d5cf02a03538581"
+    },
+    {
+      "steps": [
+        {
+          "n": 6,
+          "input": 3,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 5,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 8
+        },
+        {
+          "n": 4,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 3,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        }
+      ],
+      "terminal_size": 2,
+      "function": "sort",
+      "n": 6,
+      "original_size": 24,
+      "circuit": "sort/sort_u2_n06_size24.bench",
+      "circuit_sha256": "2bd212bb05f6f35a69b6a5909d88e508e061de0bda6e88776f3189a64133b6db"
+    },
+    {
+      "steps": [
+        {
+          "n": 7,
+          "input": 5,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 6,
+          "input": 3,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 8
+        },
+        {
+          "n": 5,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 4,
+          "input": 2,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 3,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        }
+      ],
+      "terminal_size": 2,
+      "function": "sort",
+      "n": 7,
+      "original_size": 32,
+      "circuit": "sort/sort_u2_n07_size32.bench",
+      "circuit_sha256": "6ad3a60e47bc7526aa68c856f28064cb26c563a53398b3227ddbd26c5d252912"
+    },
+    {
+      "steps": [
+        {
+          "n": 8,
+          "input": 6,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 7,
+          "input": 2,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 8
+        },
+        {
+          "n": 6,
+          "input": 4,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 5,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 8
+        },
+        {
+          "n": 4,
+          "input": 2,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 3,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        }
+      ],
+      "terminal_size": 2,
+      "function": "sort",
+      "n": 8,
+      "original_size": 38,
+      "circuit": "sort/sort_u2_n08_size38.bench",
+      "circuit_sha256": "1e26f8cef291f5292d0ecc3142091dab0274c1ea3e862160501bd62b1c7f5f60"
+    },
+    {
+      "steps": [
+        {
+          "n": 9,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 8,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 9
+        },
+        {
+          "n": 7,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 6,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 5,
+          "input": 3,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 4,
+          "input": 3,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 9
+        },
+        {
+          "n": 3,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        }
+      ],
+      "terminal_size": 5,
+      "function": "sort",
+      "n": 9,
+      "original_size": 46,
+      "circuit": "sort/sort_u2_n09_size46.bench",
+      "circuit_sha256": "5e304c9a534ad6696cf240d0d2bf47a69a73ccbf3b5b66725192210bd1e56b78"
+    },
+    {
+      "steps": [
+        {
+          "n": 10,
+          "input": 3,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 8
+        },
+        {
+          "n": 9,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 8
+        },
+        {
+          "n": 8,
+          "input": 2,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 8
+        },
+        {
+          "n": 7,
+          "input": 2,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 8
+        },
+        {
+          "n": 6,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 8
+        },
+        {
+          "n": 5,
+          "input": 3,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 4,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 3,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        }
+      ],
+      "terminal_size": 2,
+      "function": "sort",
+      "n": 10,
+      "original_size": 58,
+      "circuit": "sort/sort_u2_n10_size58.bench",
+      "circuit_sha256": "d9e559373bb156461a77862bf7c796e24d130466064fa52a2c9744c94babc251"
+    },
+    {
+      "steps": [
+        {
+          "n": 11,
+          "input": 6,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 10,
+          "input": 5,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 11
+        },
+        {
+          "n": 9,
+          "input": 8,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 8,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 11
+        },
+        {
+          "n": 7,
+          "input": 4,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 6,
+          "input": 4,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 5,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 4,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 9
+        },
+        {
+          "n": 3,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        }
+      ],
+      "terminal_size": 5,
+      "function": "sort",
+      "n": 11,
+      "original_size": 63,
+      "circuit": "sort/sort_u2_n11_size63.bench",
+      "circuit_sha256": "d7871ab387bb380aff886bd421a3c703bac894993aa70d8062c59106261e1fc7"
+    },
+    {
+      "steps": [
+        {
+          "n": 12,
+          "input": 10,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 11,
+          "input": 8,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 10,
+          "input": 6,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 9,
+          "input": 3,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 8,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 7,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 6,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 5,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 16
+        },
+        {
+          "n": 4,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 15
+        },
+        {
+          "n": 3,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        }
+      ],
+      "terminal_size": 2,
+      "function": "sort",
+      "n": 12,
+      "original_size": 73,
+      "circuit": "sort/sort_u2_n12_size73.bench",
+      "circuit_sha256": "517f927b9b2dca59eb23d91e5921401ee1d093322c3b279548fbd09fb87e900b"
+    },
+    {
+      "steps": [
+        {
+          "n": 16,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 15,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 14,
+          "input": 3,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 13,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 15
+        },
+        {
+          "n": 12,
+          "input": 9,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 11,
+          "input": 8,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 10,
+          "input": 6,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 9,
+          "input": 5,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 17
+        },
+        {
+          "n": 8,
+          "input": 3,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 7,
+          "input": 6,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 6,
+          "input": 5,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 5,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 4,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 18
+        },
+        {
+          "n": 3,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        }
+      ],
+      "terminal_size": 5,
+      "function": "sort",
+      "n": 16,
+      "original_size": 108,
+      "circuit": "sort/sort_u2_n16_size108.bench",
+      "circuit_sha256": "42b55852342a52c9bdea64699980a3a75028f44b7d9d47afc1508771d2845cd8"
+    },
+    {
+      "steps": [
+        {
+          "n": 31,
+          "input": 26,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 30,
+          "input": 25,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 29,
+          "input": 23,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 28,
+          "input": 22,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 10
+        },
+        {
+          "n": 27,
+          "input": 20,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 26,
+          "input": 19,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 25,
+          "input": 14,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 24,
+          "input": 13,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 23,
+          "input": 11,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 22,
+          "input": 10,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 29
+        },
+        {
+          "n": 21,
+          "input": 13,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 20,
+          "input": 12,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 10
+        },
+        {
+          "n": 19,
+          "input": 8,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 18,
+          "input": 7,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 17,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 16,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 10
+        },
+        {
+          "n": 15,
+          "input": 3,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 14,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 13,
+          "input": 3,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 12,
+          "input": 3,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 11,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 10,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 9,
+          "input": 7,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 8,
+          "input": 6,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 26
+        },
+        {
+          "n": 7,
+          "input": 3,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 6,
+          "input": 2,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 5,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 4,
+          "input": 2,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 3,
+          "input": 2,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 24
+        }
+      ],
+      "terminal_size": 12,
+      "function": "sort",
+      "n": 31,
+      "original_size": 231,
+      "circuit": "sort/sort_u2_n31_size231.bench",
+      "circuit_sha256": "dbdbff9227318eda07ab51524f16a548b48d35cc9cf8163acce8512d47395443"
+    },
+    {
+      "steps": [
+        {
+          "n": 32,
+          "input": 28,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 31,
+          "input": 8,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 30,
+          "input": 7,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 29,
+          "input": 7,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 28,
+          "input": 5,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 27,
+          "input": 4,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 26,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 25,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 9
+        },
+        {
+          "n": 24,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 23,
+          "input": 19,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 22,
+          "input": 12,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 21,
+          "input": 11,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 20,
+          "input": 13,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 19,
+          "input": 14,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 18,
+          "input": 12,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 17,
+          "input": 6,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 16,
+          "input": 5,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 28
+        },
+        {
+          "n": 15,
+          "input": 5,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 14,
+          "input": 9,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 10
+        },
+        {
+          "n": 13,
+          "input": 8,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 12,
+          "input": 3,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 11,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 10,
+          "input": 9,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 9,
+          "input": 8,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 8,
+          "input": 2,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 7,
+          "input": 3,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 6,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 27
+        },
+        {
+          "n": 5,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 4,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 10
+        },
+        {
+          "n": 3,
+          "input": 2,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 39
+        }
+      ],
+      "terminal_size": 5,
+      "function": "sort",
+      "n": 32,
+      "original_size": 247,
+      "circuit": "sort/sort_u2_n32_size247.bench",
+      "circuit_sha256": "0a209d3d892e2a6540dfcff6015de75b35cfa0962b431550d9df47e8a045ed46"
+    },
+    {
+      "steps": [],
+      "terminal_size": 3,
+      "function": "sum",
+      "n": 2,
+      "original_size": 3,
+      "circuit": "sum/sum_u2_n02_size3.bench",
+      "circuit_sha256": "90e731d67dbb9b7da9cb8d0b05dcc13f72c2d666566e532322a816850b850d3d"
+    },
+    {
+      "steps": [
+        {
+          "n": 3,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        }
+      ],
+      "terminal_size": 3,
+      "function": "sum",
+      "n": 3,
+      "original_size": 7,
+      "circuit": "sum/sum_u2_n03_size7.bench",
+      "circuit_sha256": "5322461c9edf6105845fe2af978ea4c498fd1435871f88d3582b64077628292f"
+    },
+    {
+      "steps": [
+        {
+          "n": 4,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 3,
+          "input": 2,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        }
+      ],
+      "terminal_size": 3,
+      "function": "sum",
+      "n": 4,
+      "original_size": 13,
+      "circuit": "sum/sum_u2_n04_size13.bench",
+      "circuit_sha256": "6aa935f4083e2ed0f0386a6e19584ada87612cd5422749d1a0155c86a17b7639"
+    },
+    {
+      "steps": [
+        {
+          "n": 5,
+          "input": 4,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 4,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 3,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        }
+      ],
+      "terminal_size": 3,
+      "function": "sum",
+      "n": 5,
+      "original_size": 17,
+      "circuit": "sum/sum_u2_n05_size17.bench",
+      "circuit_sha256": "2981b26e8d11438f0496ba149cb823ba8dc419823157b5b7e9679a5926d9dda5"
+    },
+    {
+      "steps": [
+        {
+          "n": 6,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 5,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 4,
+          "input": 2,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 3,
+          "input": 2,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        }
+      ],
+      "terminal_size": 3,
+      "function": "sum",
+      "n": 6,
+      "original_size": 24,
+      "circuit": "sum/sum_u2_n06_size24.bench",
+      "circuit_sha256": "ba6328f1886c8a256356e30a0adc58efe3f51a69245c6de9c28a4a4baa3b7cc6"
+    },
+    {
+      "steps": [
+        {
+          "n": 7,
+          "input": 4,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 6,
+          "input": 4,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 5,
+          "input": 4,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 4,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 3,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        }
+      ],
+      "terminal_size": 3,
+      "function": "sum",
+      "n": 7,
+      "original_size": 28,
+      "circuit": "sum/sum_u2_n07_size28.bench",
+      "circuit_sha256": "8c0010d3de1d83ebeadde4ec8ec22f54a9f908130c6d7b5d19d00f4e72c4cb31"
+    },
+    {
+      "steps": [
+        {
+          "n": 8,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 7,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 5
+        },
+        {
+          "n": 6,
+          "input": 5,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 5,
+          "input": 3,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 4,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 9
+        },
+        {
+          "n": 3,
+          "input": 2,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        }
+      ],
+      "terminal_size": 4,
+      "function": "sum",
+      "n": 8,
+      "original_size": 37,
+      "circuit": "sum/sum_u2_n08_size37.bench",
+      "circuit_sha256": "796e7294ba2f9ba4ab113b8c527c728e0916996734b9a70f4ac03c26b0e4d12d"
+    },
+    {
+      "steps": [
+        {
+          "n": 9,
+          "input": 8,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 8,
+          "input": 7,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 7,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 6,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 9
+        },
+        {
+          "n": 5,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 4,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 3,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        }
+      ],
+      "terminal_size": 3,
+      "function": "sum",
+      "n": 9,
+      "original_size": 41,
+      "circuit": "sum/sum_u2_n09_size41.bench",
+      "circuit_sha256": "b9901e67294583bbcf28813452bec2bf37457d65cdfb102c6e28facd9f3dbb70"
+    },
+    {
+      "steps": [
+        {
+          "n": 10,
+          "input": 5,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 9,
+          "input": 4,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 8,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 7,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 10
+        },
+        {
+          "n": 6,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 5,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 4,
+          "input": 3,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 3,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        }
+      ],
+      "terminal_size": 3,
+      "function": "sum",
+      "n": 10,
+      "original_size": 48,
+      "circuit": "sum/sum_u2_n10_size48.bench",
+      "circuit_sha256": "ee1850af8b227e92524da2ffaf6a78c2ae71fa4b4f5a7014e6abef65fed4f1ba"
+    },
+    {
+      "steps": [
+        {
+          "n": 11,
+          "input": 7,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 10,
+          "input": 6,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 9,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 8,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 7,
+          "input": 4,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 6,
+          "input": 4,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 5,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 4,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 9
+        },
+        {
+          "n": 3,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        }
+      ],
+      "terminal_size": 3,
+      "function": "sum",
+      "n": 11,
+      "original_size": 52,
+      "circuit": "sum/sum_u2_n11_size52.bench",
+      "circuit_sha256": "8f5ddcdaef60f2f28709381d945e84416502dd923c5efcc5dde6842024b0d7b1"
+    },
+    {
+      "steps": [
+        {
+          "n": 12,
+          "input": 6,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 11,
+          "input": 5,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 10,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 9,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 9
+        },
+        {
+          "n": 8,
+          "input": 3,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 7,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 6,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 5,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 4,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 10
+        },
+        {
+          "n": 3,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        }
+      ],
+      "terminal_size": 3,
+      "function": "sum",
+      "n": 12,
+      "original_size": 62,
+      "circuit": "sum/sum_u2_n12_size62.bench",
+      "circuit_sha256": "008a130dd54ffdf56a98da331e916175e218c1742e70aa8df4cea271f3b67fbc"
+    },
+    {
+      "steps": [
+        {
+          "n": 16,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 15,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 14,
+          "input": 6,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 13,
+          "input": 5,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 12,
+          "input": 3,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 11,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 10,
+          "input": 2,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 9,
+          "input": 8,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 8,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 10
+        },
+        {
+          "n": 7,
+          "input": 5,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 6,
+          "input": 4,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 12
+        },
+        {
+          "n": 5,
+          "input": 4,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 4,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 10
+        },
+        {
+          "n": 3,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        }
+      ],
+      "terminal_size": 3,
+      "function": "sum",
+      "n": 16,
+      "original_size": 89,
+      "circuit": "sum/sum_u2_n16_size89.bench",
+      "circuit_sha256": "b8d91d6297456a48116c7b7a3b0fbf94213235032e384df0492476faf6e0f395"
+    },
+    {
+      "steps": [
+        {
+          "n": 31,
+          "input": 23,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 30,
+          "input": 22,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 29,
+          "input": 17,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 28,
+          "input": 16,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 27,
+          "input": 16,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 26,
+          "input": 17,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 25,
+          "input": 16,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 9
+        },
+        {
+          "n": 24,
+          "input": 16,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 23,
+          "input": 8,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 22,
+          "input": 7,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 21,
+          "input": 9,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 20,
+          "input": 8,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 14
+        },
+        {
+          "n": 19,
+          "input": 7,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 18,
+          "input": 9,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 17,
+          "input": 8,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 16,
+          "input": 7,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        },
+        {
+          "n": 15,
+          "input": 7,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 14,
+          "input": 12,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 13,
+          "input": 11,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 12,
+          "input": 9,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 11,
+          "input": 8,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 11
+        },
+        {
+          "n": 10,
+          "input": 8,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 9,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 8,
+          "input": 1,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 9
+        },
+        {
+          "n": 7,
+          "input": 3,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 6,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 5,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 4,
+          "input": 1,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 16
+        },
+        {
+          "n": 3,
+          "input": 2,
+          "value": 1,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        }
+      ],
+      "terminal_size": 3,
+      "function": "sum",
+      "n": 31,
+      "original_size": 182,
+      "circuit": "sum/sum_u2_n31_size182.bench",
+      "circuit_sha256": "da8b3b60cba44226b99605148a1ffb5c2b705a90300641fc6545a104555e1b33"
+    },
+    {
+      "steps": [
+        {
+          "n": 32,
+          "input": 31,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 31,
+          "input": 30,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 10
+        },
+        {
+          "n": 30,
+          "input": 29,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 29,
+          "input": 28,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 28,
+          "input": 27,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 27,
+          "input": 26,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 15
+        },
+        {
+          "n": 26,
+          "input": 25,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 25,
+          "input": 24,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 24,
+          "input": 23,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 23,
+          "input": 22,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 10
+        },
+        {
+          "n": 22,
+          "input": 21,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 21,
+          "input": 20,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 20,
+          "input": 19,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 19,
+          "input": 18,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 13
+        },
+        {
+          "n": 18,
+          "input": 17,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 17,
+          "input": 16,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 16,
+          "input": 15,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 15,
+          "input": 14,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 10
+        },
+        {
+          "n": 14,
+          "input": 13,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 13,
+          "input": 12,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 12,
+          "input": 11,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 11,
+          "input": 10,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 12
+        },
+        {
+          "n": 10,
+          "input": 9,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 9,
+          "input": 8,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 8,
+          "input": 7,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 7,
+          "input": 6,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 9
+        },
+        {
+          "n": 6,
+          "input": 5,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 5,
+          "input": 4,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 7
+        },
+        {
+          "n": 4,
+          "input": 3,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 4
+        },
+        {
+          "n": 3,
+          "input": 2,
+          "value": 0,
+          "triangle_rewrites": 0,
+          "normalization_savings": 0,
+          "restriction_savings": 6
+        }
+      ],
+      "terminal_size": 3,
+      "function": "sum",
+      "n": 32,
+      "original_size": 197,
+      "circuit": "sum/sum_u2_n32_size197.bench",
+      "circuit_sha256": "05008bab65dc12a326d347e4445e47b1b382cd751cb1ff6d30d6c1dedb7df2e3"
+    }
+  ],
+  "bdd_verified_steps": 256
+}

@@ -51,7 +51,7 @@ in [Plots](#plots) do not predict exact optimal complexities.
 | function | basis | lower bound | upper bound |
 |---|---|---|---|
 | $`\mathrm{SUM}`$ | b2 | $`2.5n+\Omega(\log n)`$ [St77, Se26] | $`4n+\lfloor n/2\rfloor-2m-2p-e`$ (MDFA column accounting [Uniform]) |
-|  | u2 | $`4n-O(1)`$ [Zw91], from output $`s_1`$ | $`7n-4m-3p`$ (FA/HA construction) |
+|  | u2 | $`4n-5`$ for $`n\ge2`$ (vector gate elimination [Lower]) | $`7n-4m-3p`$ (FA/HA construction) |
 | $`\mathrm{MAJ}`$ | b2 | $`2.5n-O(1)`$ [St77] | $`4n+\lfloor n/2\rfloor-2m-3p-v+1+[p=1]-2e`$ (refined MDFA terminals [Uniform]) |
 |  | u2 | $`2.5n-O(1)`$ [St77], by basis inclusion | $`7n-3m-7p-3v+3`$ (carry-only offset construction [Uniform]) |
 | $`\mathrm{MOD_3}`$ | b2 | $`2.5n-O(1)`$ [St77] | $`3n-5-[3\mid n]`$ for $`n\ge3`$ [KPS22]; conjectured exact [Kn15] |
@@ -59,7 +59,7 @@ in [Plots](#plots) do not predict exact optimal complexities.
 | $`\mathrm{MOD_4}`$ | b2 | $`2.5n-O(1)`$ [St77] | $`\lfloor5n/2\rfloor-3-[4\mid n]`$ for $`n\ge5`$ [Uniform]; leading bound [St77] |
 |  | u2 | $`4n-O(1)`$ [Zw91] | $`5n-8-[n\text{ odd}]`$ for $`n\ge7`$ [Uniform]; leading bound [Zw91] |
 | $`\mathrm{SORT}`$ | b2 | $`3n-6`$ [KM65, LS73, Se26] | $`6n+\lfloor n/2\rfloor-3m-3p-e`$ for $`n\ge2`$ (bounded binary-to-unary decoder [Uniform]) |
-|  | u2 | $`3n-6`$, by basis inclusion | $`9n-5m-4p`$ for $`n\ge2`$ (bounded binary-to-unary decoder [Uniform]) |
+|  | u2 | $`4n-6`$ for $`n\ge2`$ (vector gate elimination [Lower]) | $`9n-5m-4p`$ for $`n\ge2`$ (bounded binary-to-unary decoder [Uniform]) |
 | $`\mathrm{THR_2}`$ | b2 | $`2n-3`$ [KM65, Sc74] | $`2n+\sqrt{2n}+3\,2^{-1/3}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped [KPS26] construction |
 |  | u2 | $`2n-3`$, by basis inclusion | $`2n+\sqrt{2n}+3\,2^{-1/3}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped [KPS26] construction |
 | $`\mathrm{THR_3}`$ | b2 | $`2n-O(1)`$ [St77] | $`3n+o(n)`$ (in fact $`3n+O(\log n)`$) [Uniform]; explicitly $`3n-\ell-4+H(\ell)`$ for $`n\ge3`$, monotone; 0 at n=2 |
@@ -180,9 +180,18 @@ Notes.
 * The EXACT lower bounds exclude the AND-function cases: EXACT2 uses
   $`n\ge3`$ and EXACT3 uses $`n\ge4`$. In particular, EXACT3 on three inputs
   costs 2, contradicting an unqualified $`2n-3`$ lower bound.
-* The lower bound for $`\mathrm{SORT}`$ combines $`2n - 3`$ for each output
+* The B2 lower bound for $`\mathrm{SORT}`$ combines $`2n - 3`$ for each output
   except the minimum and the maximum [KM65] with
   $`C(f_1, \dots, f_k) \ge \min_i C(f_i) + k - 1`$ [LS73], as done in [Se26].
+  Over U2, the entire sorted output distinguishes every input weight.
+  A vector version of Zwick's gate-elimination argument removes at least
+  four gates per fixed input until two inputs remain, proving $`4n-6`$
+  for SORT and $`4n-5`$ for SUM, for every $`n\ge2`$ [Lower]. The two-input
+  terminal costs at least two gates for SORT and three for SUM (its
+  parity output needs three U2 gates). This raises the SORT/U2 leading
+  lower coefficient from 3 to 4. An independent reduction from sparse
+  sorted outputs to a square-wave function gives $`4n-O(\sqrt n)`$
+  directly from [Zw91]. Neither argument strengthens the B2 coefficient.
 * [Du84] gives $`\mathrm{THR}_k \le kn + o(n)`$ for $`2 \le k \le 4`$ (as quoted in
   [KPS22]).  [Se20] works with AND and OR gates only (monotone circuits, a
   special case of u2): $`2n + \Theta(\sqrt n)`$ for $`\mathrm{THR}_2`$ (upper and
@@ -276,6 +285,8 @@ References.
 
 * [Repo] Constructive deductions and exact verification: [util/consequences.py](util/consequences.py), [results](util/data/consequences_20261209.json). Literature novelty is not claimed.
 
+* [Lower] Lower-bound deductions: [vector gate elimination and independent square-wave reduction](util/lower_bounds.md), [transformation checks](util/lower_bounds.py), [BDD verification results](util/data/lower_bounds.json). These improve the repository's table; literature novelty is not claimed.
+
 The source-by-source audit, including secondary-source checks, is recorded
 in [util/data/bounds.json](util/data/bounds.json).
 
@@ -333,7 +344,7 @@ redraws plots and recomputes these data.
 | mod4 | B2 | 2.5 | 2.5 | 2.5 |
 |  | U2 | 4 | 5 | 5 |
 | sort | B2 | 3 | 6.5 | 6.5 |
-|  | U2 | 3 | 9 | 9 |
+|  | U2 | 4 | 9 | 9 |
 | sum | B2 | 2.5 | 4.5 | 4.5 |
 |  | U2 | 4 | 7 | 7 |
 | threshold2 | B2 | 2 | 2.1035 | 2 |

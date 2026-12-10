@@ -159,9 +159,18 @@ Notes.
 * The EXACT lower bounds exclude the AND-function cases: EXACT2 uses
   $n\ge3$ and EXACT3 uses $n\ge4$. In particular, EXACT3 on three inputs
   costs 2, contradicting an unqualified $2n-3$ lower bound.
-* The lower bound for $\mathrm{SORT}$ combines $2n - 3$ for each output
+* The B2 lower bound for $\mathrm{SORT}$ combines $2n - 3$ for each output
   except the minimum and the maximum [KM65] with
   $C(f_1, \dots, f_k) \ge \min_i C(f_i) + k - 1$ [LS73], as done in [Se26].
+  Over U2, the entire sorted output distinguishes every input weight.
+  A vector version of Zwick's gate-elimination argument removes at least
+  four gates per fixed input until two inputs remain, proving $4n-6$
+  for SORT and $4n-5$ for SUM, for every $n\ge2$ [Lower]. The two-input
+  terminal costs at least two gates for SORT and three for SUM (its
+  parity output needs three U2 gates). This raises the SORT/U2 leading
+  lower coefficient from 3 to 4. An independent reduction from sparse
+  sorted outputs to a square-wave function gives $4n-O(\sqrt n)$
+  directly from [Zw91]. Neither argument strengthens the B2 coefficient.
 * [Du84] gives $\mathrm{THR}_k \le kn + o(n)$ for $2 \le k \le 4$ (as quoted in
   [KPS22]).  [Se20] works with AND and OR gates only (monotone circuits, a
   special case of u2): $2n + \Theta(\sqrt n)$ for $\mathrm{THR}_2$ (upper and
@@ -255,6 +264,8 @@ References.
 * [Uniform] Uniform constructions and proofs: [util/uniform_bounds.md](util/uniform_bounds.md), [generator](util/uniform_bounds.py), [checked block certificates](util/data/uniform_bounds.json); [sharper multipartite remainders](util/uniform_multipartite.md), [generator](util/uniform_multipartite.py), [checks](util/data/uniform_multipartite.json); [partial sums and majority](util/partial_sum.md), [generator](util/partial_sum.py), [checks](util/data/partial_sum.json); [MDFA popcount and unused-output savings](util/mdfa_bounds.md), [generator](util/mdfa_bounds.py), [checks](util/data/mdfa_bounds.json); [MDFA carry-only offsets](util/mdfa_offset.md), [generator](util/mdfa_offset.py), [checks](util/data/mdfa_offset.json); [refined carry and threshold terminals](util/mdfa_terminals.md), [generator](util/mdfa_terminals.py), [checks](util/data/mdfa_terminals.json). Literature novelty is not claimed.
 
 * [Repo] Constructive deductions and exact verification: [util/consequences.py](util/consequences.py), [results](util/data/consequences_20261209.json). Literature novelty is not claimed.
+
+* [Lower] Lower-bound deductions: [vector gate elimination and independent square-wave reduction](util/lower_bounds.md), [transformation checks](util/lower_bounds.py), [BDD verification results](util/data/lower_bounds.json). These improve the repository's table; literature novelty is not claimed.
 
 The source-by-source audit, including secondary-source checks, is recorded
 in [util/data/bounds.json](util/data/bounds.json).
