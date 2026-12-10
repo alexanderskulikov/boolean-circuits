@@ -203,7 +203,7 @@ Notes.
   [util/uniform_multipartite.md](util/uniform_multipartite.md).
   The expansion can also be taken to a growing depth with a uniform error:
   put $\alpha_j=1/4+1/(12\cdot3^j)$ and
-  $R(n)=\lfloor\log_3(\operatorname{bit\_length}(n))\rfloor$. Then the joint
+  $R(n)=\lfloor\log_3(\lfloor\log_2 n\rfloor+1)\rfloor$. Then the joint
   OR/THR2 integer family satisfies
   $F(n)\le2n+\sqrt{2n}+3\sum_{j<R(n)}(n/2)^{\alpha_j}+O(n^{1/4})$,
   with an absolute implicit constant independent of the expansion depth.
@@ -213,9 +213,9 @@ Notes.
   [multipartite_expansion.md](util/multipartite_expansion.md).
 * [KKY09] builds $\mathrm{MOD}_3$ from a chain of blocks, each adding 2 inputs
   to a 2-wire encoding of $s \bmod 3$ with 11 u2 gates (and 3 inputs with
-  9 b2 gates). The stored transitions MID1_-012_0121 and MID1_0121_-012
-  process two inputs with 11 gates. The 3-gate IN2_-012 and free
-  OUT0_-012 close the cycle, proving coefficient $11/2$ with bounded padding.
+  9 b2 gates). The stored transitions `MID1_-012_0121` and `MID1_0121_-012`
+  process two inputs with 11 gates. The 3-gate `IN2_-012` and free
+  `OUT0_-012` close the cycle, proving coefficient $11/2$ with bounded padding.
   `util/chain.py` searches such chains with optimized ends; their observed
   sizes for $7 \le n \le 63$ are listed below.
 * Knuth [Kn15] conjectured that $C(\mathrm{MOD}_n^{3,r}) = 3n - 5 - [(n + r) \equiv 0 \pmod 3]$

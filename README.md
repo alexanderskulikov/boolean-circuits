@@ -2,7 +2,7 @@
 
 This repository collects efficient (small) Boolean circuits for ten
 symmetric functions — majority, MOD3, MOD4, sorting, summation, three
-threshold and two exact functions — for every $n = 2, \dots, 63$ inputs, over
+threshold and two exact functions — for every $`n = 2, \dots, 63`$ inputs, over
 two bases:
 
 * **b2**: all binary Boolean functions (B2); NOT gates are free.
@@ -21,21 +21,21 @@ $$s = x_1 + x_2 + \dotsb + x_n .$$
 
 | function | folder | outputs | definition |
 |---|---|---|---|
-| $\mathrm{MAJ}$ | `majority` | 1 | $[s > n/2]$ (for even $n$, a tie gives 0) |
-| $\mathrm{MOD}_3$ | `mod3` | 1 | $[s \equiv 0 \pmod 3]$ |
-| $\mathrm{MOD}_4$ | `mod4` | 1 | $[s \equiv 0 \pmod 4]$ |
-| $\mathrm{SORT}$ | `sort` | $n$ | the input bits sorted ascending: $y_i = [s \ge n+1-i]$, so $y_1 \le \dotsb \le y_n$ |
-| $\mathrm{SUM}$ | `sum` | $\lceil \log_2(n+1) \rceil$ | the binary representation of $s$; output $s_j$ is bit $j$ ($s_0$ is the least significant) |
-| $\mathrm{THR}_2$ | `threshold2` | 1 | $[s \ge 2]$ |
-| $\mathrm{THR}_3$ | `threshold3` | 1 | $[s \ge 3]$ |
-| $\mathrm{THR}_4$ | `threshold4` | 1 | $[s \ge 4]$ |
-| $\mathrm{EXACT}_2$ | `exact2` | 1 | $[s = 2]$ |
-| $\mathrm{EXACT}_3$ | `exact3` | 1 | $[s = 3]$ |
+| $`\mathrm{MAJ}`$ | `majority` | 1 | $`[s > n/2]`$ (for even $`n`$, a tie gives 0) |
+| $`\mathrm{MOD}_3`$ | `mod3` | 1 | $`[s \equiv 0 \pmod 3]`$ |
+| $`\mathrm{MOD}_4`$ | `mod4` | 1 | $`[s \equiv 0 \pmod 4]`$ |
+| $`\mathrm{SORT}`$ | `sort` | $`n`$ | the input bits sorted ascending: $`y_i = [s \ge n+1-i]`$, so $`y_1 \le \dotsb \le y_n`$ |
+| $`\mathrm{SUM}`$ | `sum` | $`\lceil \log_2(n+1) \rceil`$ | the binary representation of $`s`$; output $`s_j`$ is bit $`j`$ ($`s_0`$ is the least significant) |
+| $`\mathrm{THR}_2`$ | `threshold2` | 1 | $`[s \ge 2]`$ |
+| $`\mathrm{THR}_3`$ | `threshold3` | 1 | $`[s \ge 3]`$ |
+| $`\mathrm{THR}_4`$ | `threshold4` | 1 | $`[s \ge 4]`$ |
+| $`\mathrm{EXACT}_2`$ | `exact2` | 1 | $`[s = 2]`$ |
+| $`\mathrm{EXACT}_3`$ | `exact3` | 1 | $`[s = 3]`$ |
 
 MAJ, SORT and SUM are defined as in [arXiv:2412.14933](https://arxiv.org/abs/2412.14933);
-$\mathrm{MOD}_3$ is $\mathrm{MOD}_n^{3,0}$ of [arXiv:2102.12579](https://arxiv.org/abs/2102.12579).
-For $n = 2$, $\mathrm{THR}_3$ and $\mathrm{EXACT}_3$ are the constant 0, and
-for $n \le 3$ so is $\mathrm{THR}_4$, so those files are missing.
+$`\mathrm{MOD}_3`$ is $`\mathrm{MOD}_n^{3,0}`$ of [arXiv:2102.12579](https://arxiv.org/abs/2102.12579).
+For $`n = 2`$, $`\mathrm{THR}_3`$ and $`\mathrm{EXACT}_3`$ are the constant 0, and
+for $`n \le 3`$ so is $`\mathrm{THR}_4`$, so those files are missing.
 
 ## Known bounds
 
@@ -44,32 +44,32 @@ free), including deductions from the stored constructions [Repo].
 This is not an exhaustive literature survey. A u2
 circuit is also a b2 circuit, so every b2 lower bound is a u2 lower bound and
 every u2 upper bound is a b2 upper bound. Transferred bounds are labelled
-as such.  The sizes in this repository for $n \le 63$
+as such.  The sizes in this repository for $`n \le 63`$
 are in [Sizes](#sizes). These stored sizes are upper bounds; their forecasts
 in [Plots](#plots) do not predict exact optimal complexities.
 
 | function | basis | lower bound | upper bound |
 |---|---|---|---|
-| $\mathrm{SUM}$ | b2 | $2.5n+\Omega(\log n)$ [St77, Se26] | $4n+\lfloor n/2\rfloor-2m-2p-e$ (MDFA column accounting [Uniform]) |
-|  | u2 | $4n-O(1)$ [Zw91], from output $s_1$ | $7n-4m-3p$ (FA/HA construction) |
-| $\mathrm{MAJ}$ | b2 | $2.5n-O(1)$ [St77] | $4n+\lfloor n/2\rfloor-2m-3p-v+1+[p=1]-2e$ (refined MDFA terminals [Uniform]) |
-|  | u2 | $2.5n-O(1)$ [St77], by basis inclusion | $7n-3m-7p-3v+3$ (carry-only offset construction [Uniform]) |
-| $\mathrm{MOD_3}$ | b2 | $2.5n-O(1)$ [St77] | $3n-5-[3\mid n]$ for $n\ge3$ [KPS22]; conjectured exact [Kn15] |
-|  | u2 | $4n-O(1)$ [Zw91] | $(11n-26+[n\text{ odd}])/2$ for $n\ge7$ [Uniform]; leading bound [KKY09] |
-| $\mathrm{MOD_4}$ | b2 | $2.5n-O(1)$ [St77] | $\lfloor5n/2\rfloor-3-[4\mid n]$ for $n\ge5$ [Uniform]; leading bound [St77] |
-|  | u2 | $4n-O(1)$ [Zw91] | $5n-8-[n\text{ odd}]$ for $n\ge7$ [Uniform]; leading bound [Zw91] |
-| $\mathrm{SORT}$ | b2 | $3n-6$ [KM65, LS73, Se26] | $6n+\lfloor n/2\rfloor-3m-3p-e$ for $n\ge2$ (bounded binary-to-unary decoder [Uniform]) |
-|  | u2 | $3n-6$, by basis inclusion | $9n-5m-4p$ for $n\ge2$ (bounded binary-to-unary decoder [Uniform]) |
-| $\mathrm{THR_2}$ | b2 | $2n-3$ [KM65, Sc74] | $2n+\sqrt{2n}+3\,2^{-1/3}n^{1/3}+O(n^{5/18})$ [Uniform], bootstrapped [KPS26] construction |
-|  | u2 | $2n-3$, by basis inclusion | $2n+\sqrt{2n}+3\,2^{-1/3}n^{1/3}+O(n^{5/18})$ [Uniform], bootstrapped [KPS26] construction |
-| $\mathrm{THR_3}$ | b2 | $2n-O(1)$ [St77] | $3n+o(n)$ (in fact $3n+O(\log n)$) [Uniform]; explicitly $3n-\ell-4+H(\ell)$ for $n\ge3$, monotone; 0 at n=2 |
-|  | u2 | $2n-O(1)$, by basis inclusion | $3n+o(n)$ (in fact $3n+O(\log n)$) [Uniform]; explicitly $3n-\ell-4+H(\ell)$ for $n\ge3$, monotone; 0 at n=2 |
-| $\mathrm{THR_4}$ | b2 | $2n-O(1)$ [St77] | $3.5n+\sqrt n+3\,2^{-2/3}n^{1/3}+O(n^{5/18})$ [Uniform], bootstrapped joint multipartite circuit |
-|  | u2 | $2n-O(1)$, by basis inclusion | $4n+(2+\sqrt2)\sqrt n+\frac{3}{2^{1/3}(2^{1/3}-1)}n^{1/3}+O(n^{5/18})$ [Uniform], bootstrapped pairing and joint multipartite circuit; explicit integer bound $\mathcal B_4(n)$ [Uniform] |
-| $\mathrm{EXACT_2}$ | b2 | $2n-3$ for $n\ge3$ [Sc74] | $3n+o(n)$ (in fact $3n+O(\log n)$) [Uniform]; explicitly $\min\{3n+2\ell-9,\ 3n-\ell-3+H(\ell)\}$ for $n\ge3$; 1 at n=2 |
-|  | u2 | $2n-3$ for $n\ge3$, by basis inclusion | $3n+o(n)$ (in fact $3n+O(\log n)$) [Uniform]; explicitly $\min\{3n+2\ell-7,\ 3n-\ell-3+H(\ell)\}$ for $n\ge3$; 1 at n=2 |
-| $\mathrm{EXACT_3}$ | b2 | $2n-3$ for $n\ge4$ [Sc74] | $3.5n+\sqrt n+3\,2^{-2/3}n^{1/3}+O(n^{5/18})$ [Uniform], bootstrapped joint multipartite circuit |
-|  | u2 | $2n-3$ for $n\ge4$, by basis inclusion | $4n+(2+\sqrt2)\sqrt n+\frac{3}{2^{1/3}(2^{1/3}-1)}n^{1/3}+O(n^{5/18})$ [Uniform], bootstrapped pairing and joint multipartite circuit; explicit integer bound $\mathcal B_4(n)+1$ [Uniform] |
+| $`\mathrm{SUM}`$ | b2 | $`2.5n+\Omega(\log n)`$ [St77, Se26] | $`4n+\lfloor n/2\rfloor-2m-2p-e`$ (MDFA column accounting [Uniform]) |
+|  | u2 | $`4n-O(1)`$ [Zw91], from output $`s_1`$ | $`7n-4m-3p`$ (FA/HA construction) |
+| $`\mathrm{MAJ}`$ | b2 | $`2.5n-O(1)`$ [St77] | $`4n+\lfloor n/2\rfloor-2m-3p-v+1+[p=1]-2e`$ (refined MDFA terminals [Uniform]) |
+|  | u2 | $`2.5n-O(1)`$ [St77], by basis inclusion | $`7n-3m-7p-3v+3`$ (carry-only offset construction [Uniform]) |
+| $`\mathrm{MOD_3}`$ | b2 | $`2.5n-O(1)`$ [St77] | $`3n-5-[3\mid n]`$ for $`n\ge3`$ [KPS22]; conjectured exact [Kn15] |
+|  | u2 | $`4n-O(1)`$ [Zw91] | $`(11n-26+[n\text{ odd}])/2`$ for $`n\ge7`$ [Uniform]; leading bound [KKY09] |
+| $`\mathrm{MOD_4}`$ | b2 | $`2.5n-O(1)`$ [St77] | $`\lfloor5n/2\rfloor-3-[4\mid n]`$ for $`n\ge5`$ [Uniform]; leading bound [St77] |
+|  | u2 | $`4n-O(1)`$ [Zw91] | $`5n-8-[n\text{ odd}]`$ for $`n\ge7`$ [Uniform]; leading bound [Zw91] |
+| $`\mathrm{SORT}`$ | b2 | $`3n-6`$ [KM65, LS73, Se26] | $`6n+\lfloor n/2\rfloor-3m-3p-e`$ for $`n\ge2`$ (bounded binary-to-unary decoder [Uniform]) |
+|  | u2 | $`3n-6`$, by basis inclusion | $`9n-5m-4p`$ for $`n\ge2`$ (bounded binary-to-unary decoder [Uniform]) |
+| $`\mathrm{THR_2}`$ | b2 | $`2n-3`$ [KM65, Sc74] | $`2n+\sqrt{2n}+3\,2^{-1/3}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped [KPS26] construction |
+|  | u2 | $`2n-3`$, by basis inclusion | $`2n+\sqrt{2n}+3\,2^{-1/3}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped [KPS26] construction |
+| $`\mathrm{THR_3}`$ | b2 | $`2n-O(1)`$ [St77] | $`3n+o(n)`$ (in fact $`3n+O(\log n)`$) [Uniform]; explicitly $`3n-\ell-4+H(\ell)`$ for $`n\ge3`$, monotone; 0 at n=2 |
+|  | u2 | $`2n-O(1)`$, by basis inclusion | $`3n+o(n)`$ (in fact $`3n+O(\log n)`$) [Uniform]; explicitly $`3n-\ell-4+H(\ell)`$ for $`n\ge3`$, monotone; 0 at n=2 |
+| $`\mathrm{THR_4}`$ | b2 | $`2n-O(1)`$ [St77] | $`3.5n+\sqrt n+3\,2^{-2/3}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped joint multipartite circuit |
+|  | u2 | $`2n-O(1)`$, by basis inclusion | $`4n+(2+\sqrt2)\sqrt n+\frac{3}{2^{1/3}(2^{1/3}-1)}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped pairing and joint multipartite circuit; explicit integer bound $`\mathcal B_4(n)`$ [Uniform] |
+| $`\mathrm{EXACT_2}`$ | b2 | $`2n-3`$ for $`n\ge3`$ [Sc74] | $`3n+o(n)`$ (in fact $`3n+O(\log n)`$) [Uniform]; explicitly $`\min\{3n+2\ell-9,\ 3n-\ell-3+H(\ell)\}`$ for $`n\ge3`$; 1 at n=2 |
+|  | u2 | $`2n-3`$ for $`n\ge3`$, by basis inclusion | $`3n+o(n)`$ (in fact $`3n+O(\log n)`$) [Uniform]; explicitly $`\min\{3n+2\ell-7,\ 3n-\ell-3+H(\ell)\}`$ for $`n\ge3`$; 1 at n=2 |
+| $`\mathrm{EXACT_3}`$ | b2 | $`2n-3`$ for $`n\ge4`$ [Sc74] | $`3.5n+\sqrt n+3\,2^{-2/3}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped joint multipartite circuit |
+|  | u2 | $`2n-3`$ for $`n\ge4`$, by basis inclusion | $`4n+(2+\sqrt2)\sqrt n+\frac{3}{2^{1/3}(2^{1/3}-1)}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped pairing and joint multipartite circuit; explicit integer bound $`\mathcal B_4(n)+1`$ [Uniform] |
 
 These bounds determine the leading coefficient of optimal complexity for
 THR2 in both bases (2) and MOD4 in B2 (2.5). In the other rows a gap remains.
@@ -78,80 +78,80 @@ lower bound, even if it matches every observed size exactly.
 
 Notes.
 
-* $m = \lceil \log_2(n+1) \rceil$ is the number of outputs of $\mathrm{SUM}$
-  and $p=\mathrm{popcount}(n)$. For MAJ, $z=\nu_2(\lfloor n/2\rfloor+1)$
+* $`m = \lceil \log_2(n+1) \rceil`$ is the number of outputs of $`\mathrm{SUM}`$
+  and $`p=\mathrm{popcount}(n)`$. For MAJ, $`z=\nu_2(\lfloor n/2\rfloor+1)`$
   counts the trailing zero bits of its comparison threshold, and
-  $v=\nu_2(n)$ counts the trailing zero bits of n itself.
-  In the B2 SUM and MAJ bounds, $e=1$ when the first two binary digits
-  of n are 10, and $e=0$ otherwise.
-  [GKL25] proves $4.5n - 2m$ more generally, for adding $n$ bits of arbitrary
-  weights into $m$ **nonconstant** output bits; identically zero positions
-  are excluded.  [DKKY10] proves $4.5n + o(n)$ for every
-  symmetric function (and $3n + O(1)$ for $\mathrm{MOD}_3$, first shown in
+  $`v=\nu_2(n)`$ counts the trailing zero bits of n itself.
+  In the B2 SUM and MAJ bounds, $`e=1`$ when the first two binary digits
+  of n are 10, and $`e=0`$ otherwise.
+  [GKL25] proves $`4.5n - 2m`$ more generally, for adding $`n`$ bits of arbitrary
+  weights into $`m`$ **nonconstant** output bits; identically zero positions
+  are excluded.  [DKKY10] proves $`4.5n + o(n)`$ for every
+  symmetric function (and $`3n + O(1)`$ for $`\mathrm{MOD}_3`$, first shown in
   [KKY09]).
   For equally weighted inputs, counting the known MDFA/Stockmeyer blocks
-  more closely gives $4n+\lfloor n/2\rfloor-2m-2p-e$ for SUM [Uniform].
+  more closely gives $`4n+\lfloor n/2\rfloor-2m-2p-e`$ for SUM [Uniform].
   Omitting its unused low outputs gives the MAJ/B2 bound
-  $4n+\lfloor n/2\rfloor-m-2p-2z-e-1$ for $n\ge3$.
+  $`4n+\lfloor n/2\rfloor-m-2p-2z-e-1`$ for $`n\ge3`$.
   A carry-only MDFA offset construction also gives
-  $4n+\lfloor n/2\rfloor-5p-3v+1$. A six-gate shared carry terminal
-  saves another $2(m-p-v)$ gates, and a five-gate final predicate saves
+  $`4n+\lfloor n/2\rfloor-5p-3v+1`$. A six-gate shared carry terminal
+  saves another $`2(m-p-v)`$ gates, and a five-gate final predicate saves
   one gate at powers of two. A seven-gate final predicate saves two more
   when the leading bits are 10 and n is not a power of two. This proves
   the displayed refined bound
-  $4n+\lfloor n/2\rfloor-2m-3p-v+1+[p=1]-2e$ for every $n\ge2$.
-  Consequently MAJ/B2 is at most $\lfloor9n/2\rfloor-2m-5$ for every
-  $n\ge3$. At $n=2^q$, $q\ge1$, the precise bound is $4.5n-3m-2$.
+  $`4n+\lfloor n/2\rfloor-2m-3p-v+1+[p=1]-2e`$ for every $`n\ge2`$.
+  Consequently MAJ/B2 is at most $`\lfloor9n/2\rfloor-2m-5`$ for every
+  $`n\ge3`$. At $`n=2^q`$, $`q\ge1`$, the precise bound is $`4.5n-3m-2`$.
   These refinements leave the leading coefficient 4.5 unchanged.
-* [St77] proves $2.5n - O(1)$ for $\mathrm{MOD}_k$ for every fixed $k \ge 3$, and for
-  $\mathrm{MOD}_4$ this is tight.  For $\mathrm{THR}_k = [s \ge k]$ it gives
-  $2n + \min\{k, n - k\} - O(1)$ (as quoted in [Se26]), hence $2.5n - O(1)$
-  for $\mathrm{MAJ}$ and $2n - O(1)$ for constant $k$.  For the components of
-  $\mathrm{SUM}$ except the lowest and a few of the highest it gives
-  $2.5n - O(1)$ [Se26].
-* [Sc74] proves $2n - 3$ for every symmetric function of $n \ge 2$ variables
+* [St77] proves $`2.5n - O(1)`$ for $`\mathrm{MOD}_k`$ for every fixed $`k \ge 3`$, and for
+  $`\mathrm{MOD}_4`$ this is tight.  For $`\mathrm{THR}_k = [s \ge k]`$ it gives
+  $`2n + \min\{k, n - k\} - O(1)`$ (as quoted in [Se26]), hence $`2.5n - O(1)`$
+  for $`\mathrm{MAJ}`$ and $`2n - O(1)`$ for constant $`k`$.  For the components of
+  $`\mathrm{SUM}`$ except the lowest and a few of the highest it gives
+  $`2.5n - O(1)`$ [Se26].
+* [Sc74] proves $`2n - 3`$ for every symmetric function of $`n \ge 2`$ variables
   except eight simple ones (as quoted by Paterson, *Astérisque* 38–39, 1976).
-* [Zw91] proves $4n - O(1)$ over u2 for every symmetric function whose value
-  vector $(f(0), \dots, f(n))$ has neither long constant nor long alternating
-  runs; this includes $\mathrm{MOD}_k$ for fixed $k \ge 3$ and the function
-  $[s \bmod 4 \in \{2, 3\}]$, which is the output $s_1$ of $\mathrm{SUM}$.
-  Section 4 gives $5n-7$ for MOD4 when $n\ge3$ is odd; padding one input
-  with 0 gives $5n-2$ for even $n\ge2$.
-  The general U2 bound $7n+o(n)$ instead follows from SUM followed by an
-  $O(2^m/m)=o(n)$ circuit for the final function of the sum bits.
-* The full-/half-adder construction uses $n-m$ full adders and $m-p$ half
-  adders. Their U2 costs are 7 and 3, giving $7n-4m-3p$. Comparing
-  $m$ sum bits with the MAJ threshold ignores its $z$ trailing zeros and costs
-  at most $m-z-1$ AND/OR gates [Uniform]. The displayed MAJ bounds also
+* [Zw91] proves $`4n - O(1)`$ over u2 for every symmetric function whose value
+  vector $`(f(0), \dots, f(n))`$ has neither long constant nor long alternating
+  runs; this includes $`\mathrm{MOD}_k`$ for fixed $`k \ge 3`$ and the function
+  $`[s \bmod 4 \in \{2, 3\}]`$, which is the output $`s_1`$ of $`\mathrm{SUM}`$.
+  Section 4 gives $`5n-7`$ for MOD4 when $`n\ge3`$ is odd; padding one input
+  with 0 gives $`5n-2`$ for even $`n\ge2`$.
+  The general U2 bound $`7n+o(n)`$ instead follows from SUM followed by an
+  $`O(2^m/m)=o(n)`$ circuit for the final function of the sum bits.
+* The full-/half-adder construction uses $`n-m`$ full adders and $`m-p`$ half
+  adders. Their U2 costs are 7 and 3, giving $`7n-4m-3p`$. Comparing
+  $`m`$ sum bits with the MAJ threshold ignores its $`z`$ trailing zeros and costs
+  at most $`m-z-1`$ AND/OR gates [Uniform]. The displayed MAJ bounds also
   use the savings from omitting unused low outputs.
   In U2 the unused low sum outputs can also be omitted: replace the final
   adder in each such column by a carry-only AND or majority-of-three.
-  This saves another $2z+\mathrm{popcount}(n\bmod2^z)$ gates. A carry-only
-  offset construction further sharpens MAJ/U2 to $7n-3m-7p-3v+3$ for
+  This saves another $`2z+\mathrm{popcount}(n\bmod2^z)`$ gates. A carry-only
+  offset construction further sharpens MAJ/U2 to $`7n-3m-7p-3v+3`$ for
   every n>=2 [Uniform]. Its integer recurrence simplifies to that closed
-  formula: for $n=2^m-1$ it is $7n-10m+3$, and for $n=2^q$, where
-  m=q+1, it is $7n-6m-1$. The leading coefficient remains 7.
+  formula: for $`n=2^m-1`$ it is $`7n-10m+3`$, and for $`n=2^q`$, where
+  m=q+1, it is $`7n-6m-1`$. The leading coefficient remains 7.
   A binary-to-unary decoder was previously bounded by
-  $2n+O(\sqrt n)$ AND/OR gates [Se26]. A bounded-word recursion now
-  gives at most $2n-m-p$ gates on the domain $0,\ldots,n$ [Uniform].
+  $`2n+O(\sqrt n)`$ AND/OR gates [Se26]. A bounded-word recursion now
+  gives at most $`2n-m-p`$ gates on the domain $`0,\ldots,n`$ [Uniform].
   OR the highest word bit into every lower bit for the lower thresholds;
   AND it into the relevant lower bits for the upper thresholds and
   recurse. Together with SUM this proves the displayed SORT bounds
-  $6n+\lfloor n/2\rfloor-3m-3p-e$ over B2 and $9n-5m-4p$ over U2,
-  for every $n\ge2$. The leading coefficients 6.5 and 9 are unchanged;
+  $`6n+\lfloor n/2\rfloor-3m-3p-e`$ over B2 and $`9n-5m-4p`$ over U2,
+  for every $`n\ge2`$. The leading coefficients 6.5 and 9 are unchanged;
   the former positive square-root remainder is replaced by logarithmic
   savings. The induction, generator and exact verification are in
   [uniform_sort.md](util/uniform_sort.md) and
   [uniform_sort.py](util/uniform_sort.py). Literature novelty is not established.
-* For EXACT2 and THR3, put $\ell=\lceil\log_2 n\rceil$ and let
-  $H(r)$ be the smaller of $\max(0,3r-4)$ and the explicit joint OR/THR2
+* For EXACT2 and THR3, put $`\ell=\lceil\log_2 n\rceil`$ and let
+  $`H(r)`$ be the smaller of $`\max(0,3r-4)`$ and the explicit joint OR/THR2
   multipartite bound in [uniform_multipartite.md](util/uniform_multipartite.md).
-  Its asymptotic envelope is $2r+\sqrt{2r}+O(r^{1/3})$.
+  Its asymptotic envelope is $`2r+\sqrt{2r}+O(r^{1/3})`$.
   Collect the OR of the pair ANDs at every level of the OR-pairing tree.
-  THR2 of the original inputs is OR of these $\ell$ collision flags;
+  THR2 of the original inputs is OR of these $`\ell`$ collision flags;
   THR3 is THR2 of them, so EXACT2 is EXACT1 of them. The front costs
-  at most $3n-\ell-4$ gates. Processing the flags together proves
-  $3n+\ell+\sqrt{2\ell}+O(\ell^{1/3})$ for both EXACT2 and THR3 in
+  at most $`3n-\ell-4`$ gates. Processing the flags together proves
+  $`3n+\ell+\sqrt{2\ell}+O(\ell^{1/3})`$ for both EXACT2 and THR3 in
   both bases, improving EXACT2's previous logarithmic coefficient 2 to 1.
   The integer bound in the table applies to every n, including rounding;
   the earlier EXACT2 bound is retained when smaller. The leading
@@ -159,18 +159,18 @@ Notes.
   [uniform_collision.md](util/uniform_collision.md),
   [uniform_collision.py](util/uniform_collision.py). Literature novelty is not established.
   Restoring the omitted root OR also computes THR1, THR2 and THR3 jointly
-  within $3n-\ell-3+H(\ell)$ for every $n\ge2$; two further gates give the
+  within $`3n-\ell-3+H(\ell)`$ for every $`n\ge2`$; two further gates give the
   four disjoint weight classes 0, 1, 2 and at least 3. See the
   [joint-prefix generator](util/uniform_collision_prefix.py).
-* Batching also gives a smaller all-n integer bound $\mathcal B_4(n)$
-  for THR4/U2, and $\mathcal B_4(n)+1$ for EXACT3/U2. At pairing level i,
-  retain $A_i=\mathrm{OR}(\text{pair ANDs})$ and
-  $B_i=\mathrm{THR2}(\text{pair ANDs})$. Then
-  $T_4(x)=\mathrm{THR3}(A_1,\ldots,A_\ell)\lor\bigvee_iB_i$, and
+* Batching also gives a smaller all-n integer bound $`\mathcal B_4(n)`$
+  for THR4/U2, and $`\mathcal B_4(n)+1`$ for EXACT3/U2. At pairing level i,
+  retain $`A_i=\mathrm{OR}(\text{pair ANDs})`$ and
+  $`B_i=\mathrm{THR2}(\text{pair ANDs})`$. Then
+  $`T_4(x)=\mathrm{THR3}(A_1,\ldots,A_\ell)\lor\bigvee_iB_i`$, and
   EXACT3 is EXACT2 of the A flags, AND the negation of the OR of the B flags.
   Relative to the previous multipartite integer recurrence, the new bound
-  saves at least $2\ell+d-H(d)$ gates for every n>=5, where
-  $d=\lceil\log_2\ell\rceil$. This is $2\log_2 n-O(\log\log n)$;
+  saves at least $`2\ell+d-H(d)`$ gates for every n>=5, where
+  $`d=\lceil\log_2\ell\rceil`$. This is $`2\log_2 n-O(\log\log n)`$;
   the leading coefficient 4 and its square-root/cube-root terms are unchanged.
   The full integer formula, rounding proof and generator are in
   [uniform_collision_four.md](util/uniform_collision_four.md) and
@@ -178,76 +178,75 @@ Notes.
   The comparison concerns upper recurrences, with no optimality or
   literature novelty claim.
 * The EXACT lower bounds exclude the AND-function cases: EXACT2 uses
-  $n\ge3$ and EXACT3 uses $n\ge4$. In particular, EXACT3 on three inputs
-  costs 2, contradicting an unqualified $2n-3$ lower bound.
-* The lower bound for $\mathrm{SORT}$ combines $2n - 3$ for each output
+  $`n\ge3`$ and EXACT3 uses $`n\ge4`$. In particular, EXACT3 on three inputs
+  costs 2, contradicting an unqualified $`2n-3`$ lower bound.
+* The lower bound for $`\mathrm{SORT}`$ combines $`2n - 3`$ for each output
   except the minimum and the maximum [KM65] with
-  $C(f_1, \dots, f_k) \ge \min_i C(f_i) + k - 1$ [LS73], as done in [Se26].
-* [Du84] gives $\mathrm{THR}_k \le kn + o(n)$ for $2 \le k \le 4$ (as quoted in
+  $`C(f_1, \dots, f_k) \ge \min_i C(f_i) + k - 1`$ [LS73], as done in [Se26].
+* [Du84] gives $`\mathrm{THR}_k \le kn + o(n)`$ for $`2 \le k \le 4`$ (as quoted in
   [KPS22]).  [Se20] works with AND and OR gates only (monotone circuits, a
-  special case of u2): $2n + \Theta(\sqrt n)$ for $\mathrm{THR}_2$ (upper and
-  lower bound), $3n + O(\log n)$ for $\mathrm{THR}_3$, and
-  $2 \log_2 k \cdot n + o(n)$ for every constant $k$.  Monotone lower bounds
+  special case of u2): $`2n + \Theta(\sqrt n)`$ for $`\mathrm{THR}_2`$ (upper and
+  lower bound), $`3n + O(\log n)`$ for $`\mathrm{THR}_3`$, and
+  $`2 \log_2 k \cdot n + o(n)`$ for every constant $`k`$.  Monotone lower bounds
   do not apply to u2.  [KPS22] gives
-  $(4.5 - 2^{2 - \lceil \log_2 k \rceil}) n + o(n)$ over b2 for constant
-  $k \ge 4$.
+  $`(4.5 - 2^{2 - \lceil \log_2 k \rceil}) n + o(n)`$ over b2 for constant
+  $`k \ge 4`$.
 * [Repo] gives joint THR1--THR4 and EXACT0--EXACT3 circuits of size
-  $3.5n+O(\sqrt n)$ in B2 and $4.5n+O(\sqrt n)$ in U2. A full-adder
-  column yields $s=p_0+2G$. Compute $q=[G\ge1]$ and $r=[G\ge2]$
+  $`3.5n+O(\sqrt n)`$ in B2 and $`4.5n+O(\sqrt n)`$ in U2. A full-adder
+  column yields $`s=p_0+2G`$. Compute $`q=[G\ge1]`$ and $`r=[G\ge2]`$
   jointly by the grid construction; then EXACT2 is
-  $\neg p_0\land q\land\neg r$ and EXACT3 is $p_0\land q\land\neg r$.
+  $`\neg p_0\land q\land\neg r`$ and EXACT3 is $`p_0\land q\land\neg r`$.
 * [Uniform] jointly computes THR2 and THR3 by pairing, giving EXACT2
-  at most $3n+2\lceil\log_2 n\rceil-7$ gates for every $n\ge2$ in both bases.
-  In B2, using $(T_2(u)\mathbin{\mathrm{xor}}T_1(a))\land\neg T_3(u)$
+  at most $`3n+2\lceil\log_2 n\rceil-7`$ gates for every $`n\ge2`$ in both bases.
+  In B2, using $`(T_2(u)\mathbin{\mathrm{xor}}T_1(a))\land\neg T_3(u)`$
   as the final predicate sharpens this to
-  $3n+2\lceil\log_2 n\rceil-9$ for every $n\ge3$ (one AND at n=2).
+  $`3n+2\lceil\log_2 n\rceil-9`$ for every $`n\ge3`$ (one AND at n=2).
   It improves the stored B2 circuits at n=31,32,50 by one gate each.
   Pairing with a joint OR/THR2 grid gives EXACT3/U2 and joint THR1--THR4
-  at most $4n+O(\sqrt n)$ gates. A fully explicit EXACT3 envelope is
-  $4n+20\sqrt n+1$. The proof and integer size recurrences cover every $n$;
+  at most $`4n+O(\sqrt n)`$ gates. A fully explicit EXACT3 envelope is
+  $`4n+20\sqrt n+1`$. The proof and integer size recurrences cover every $`n`$;
   the generators also improve four stored EXACT2/U2 circuits.
   Retaining the auxiliary OR in the multipartite construction [KPS26]
   sharpens EXACT3/U2 and joint THR1--THR4 to
-  $4n+(2+\sqrt2)\sqrt n+O(n^{1/3})$. With a full-adder column it gives
-  EXACT3/B2 and THR4/B2 at most $3.5n+\sqrt n+O(n^{1/3})$.
+  $`4n+(2+\sqrt2)\sqrt n+O(n^{1/3})`$. With a full-adder column it gives
+  EXACT3/B2 and THR4/B2 at most $`3.5n+\sqrt n+O(n^{1/3})`$.
   These improve sublinear terms; the leading coefficients are unchanged.
   Bootstrapping the same integer recurrence, with
-  $p=\max(3,\lfloor(n/2)^{1/6}\rfloor)$ multipartite parts, makes the
+  $`p=\max(3,\lfloor(n/2)^{1/6}\rfloor)`$ multipartite parts, makes the
   next term explicit: joint OR/THR2 costs at most
-  $2n+\sqrt{2n}+3\,2^{-1/3}n^{1/3}+O(n^{5/18})$.
+  $`2n+\sqrt{2n}+3\,2^{-1/3}n^{1/3}+O(n^{5/18})`$.
   Consequently EXACT3/B2 and THR4/B2 cost at most
-  $3.5n+\sqrt n+3\,2^{-2/3}n^{1/3}+O(n^{5/18})$;
+  $`3.5n+\sqrt n+3\,2^{-2/3}n^{1/3}+O(n^{5/18})`$;
   the corresponding U2 bound is
-  $4n+(2+\sqrt2)\sqrt n+
-  \frac{3}{2^{1/3}(2^{1/3}-1)}n^{1/3}+O(n^{5/18})$.
+  $`4n+(2+\sqrt2)\sqrt n+ \frac{3}{2^{1/3}(2^{1/3}-1)}n^{1/3}+O(n^{5/18})`$.
   These further terms follow from the all-n recurrence in
   [util/uniform_multipartite.md](util/uniform_multipartite.md).
   The expansion can also be taken to a growing depth with a uniform error:
-  put $\alpha_j=1/4+1/(12\cdot3^j)$ and
-  $R(n)=\lfloor\log_3(\operatorname{bit\_length}(n))\rfloor$. Then the joint
+  put $`\alpha_j=1/4+1/(12\cdot3^j)`$ and
+  $`R(n)=\lfloor\log_3(\lfloor\log_2 n\rfloor+1)\rfloor`$. Then the joint
   OR/THR2 integer family satisfies
-  $F(n)\le2n+\sqrt{2n}+3\sum_{j<R(n)}(n/2)^{\alpha_j}+O(n^{1/4})$,
+  $`F(n)\le2n+\sqrt{2n}+3\sum_{j<R(n)}(n/2)^{\alpha_j}+O(n^{1/4})`$,
   with an absolute implicit constant independent of the expansion depth.
   This strengthens the former fixed-depth remainder; it leaves the
   construction and its reported leading coefficients unchanged.
   The summable-error proof and consequences for EXACT2/3 and THR3/4 are in
   [multipartite_expansion.md](util/multipartite_expansion.md).
-* [KKY09] builds $\mathrm{MOD}_3$ from a chain of blocks, each adding 2 inputs
-  to a 2-wire encoding of $s \bmod 3$ with 11 u2 gates (and 3 inputs with
-  9 b2 gates). The stored transitions MID1_-012_0121 and MID1_0121_-012
-  process two inputs with 11 gates. The 3-gate IN2_-012 and free
-  OUT0_-012 close the cycle, proving coefficient $11/2$ with bounded padding.
+* [KKY09] builds $`\mathrm{MOD}_3`$ from a chain of blocks, each adding 2 inputs
+  to a 2-wire encoding of $`s \bmod 3`$ with 11 u2 gates (and 3 inputs with
+  9 b2 gates). The stored transitions `MID1_-012_0121` and `MID1_0121_-012`
+  process two inputs with 11 gates. The 3-gate `IN2_-012` and free
+  `OUT0_-012` close the cycle, proving coefficient $`11/2`$ with bounded padding.
   `util/chain.py` searches such chains with optimized ends; their observed
-  sizes for $7 \le n \le 63$ are listed below.
-* Knuth [Kn15] conjectured that $C(\mathrm{MOD}_n^{3,r}) = 3n - 5 - [(n + r) \equiv 0 \pmod 3]$
-  for $n \ge 3$ and every $r$; the circuits here match it for $r = 0$ and
-  $3 \le n \le 63$.
-* For comparison, known lower bounds for general explicit functions include $3.1n - o(n)$ over b2 [LY22] (before that, $(3 + 1/86)n - o(n)$
-  [FGHK16]) and $5n - o(n)$ over u2 [IM02] (before that, $4.5n - o(n)$
+  sizes for $`7 \le n \le 63`$ are listed below.
+* Knuth [Kn15] conjectured that $`C(\mathrm{MOD}_n^{3,r}) = 3n - 5 - [(n + r) \equiv 0 \pmod 3]`$
+  for $`n \ge 3`$ and every $`r`$; the circuits here match it for $`r = 0`$ and
+  $`3 \le n \le 63`$.
+* For comparison, known lower bounds for general explicit functions include $`3.1n - o(n)`$ over b2 [LY22] (before that, $`(3 + 1/86)n - o(n)`$
+  [FGHK16]) and $`5n - o(n)`$ over u2 [IM02] (before that, $`4.5n - o(n)`$
   [LR01]). These functions are not symmetric. The listed bounds give no
   leading lower coefficient above 2.5 in B2 or 4 in U2 for a **single-output**
   symmetric function; multi-output operators SUM and SORT are separate.
-* Exact values for small $n$ are the **bold** entries of [Sizes](#sizes)
+* Exact values for small $`n`$ are the **bold** entries of [Sizes](#sizes)
   (SAT-based exact synthesis). The repeatable numeric and SAT audit is
   [util/audit_readme.py](util/audit_readme.py); its latest results are in
   [util/data/readme_audit.json](util/data/readme_audit.json).
@@ -283,9 +282,9 @@ in [util/data/bounds.json](util/data/bounds.json).
 ## Contributing
 
 Any improvement is welcome!  If you have a smaller circuit for any function,
-$n$ and basis, please open a pull request that replaces the file (with the new
+$`n`$ and basis, please open a pull request that replaces the file (with the new
 size in its name).  Please run `python util/verify.py <file>` first: it checks
-the circuit on all $2^n$ inputs and checks the size in the file name.
+the circuit on all $`2^n`$ inputs and checks the size in the file name.
 
 ## Plots
 
@@ -296,13 +295,13 @@ construction proves upper coefficient 3.5; its 2.70 for THR3/B2 is likewise
 not evidence of a construction beating 3.
 
 [util/forecast.py](util/forecast.py) forecasts the continuation of stored
-sizes. It fits $an+d$ with logarithmic, square-root, cube-root, popcount and
+sizes. It fits $`an+d`$ with logarithmic, square-root, cube-root, popcount and
 small residue corrections. Candidate slopes include values suggested by
 constructions and simple patterns. Models are selected by predicting the
 next eight sizes after training through 23, 31, 39, 47, and 55.
 The gray curves are these finite-size fits. Their explicit formulas appear
 below the axes, with coefficients rounded to four decimal places and any
-abbreviations defined there. The table compares the coefficients of $n$:
+abbreviations defined there. The table compares the coefficients of $`n`$:
 **lower** and **upper** come from [Known bounds](#known-bounds), and
 **predicted** is the coefficient in the gray fitted curve, rounded to four
 decimal places. There is one row per function and basis. The fitted
@@ -315,7 +314,7 @@ insufficient inner validation data.
 
 These are retrospective backtests, not guarantees of future accuracy.
 They describe similar constructions and search effort; new constructions
-may change the sequence. A prediction at a new $n$ is not itself a verified
+may change the sequence. A prediction at a new $`n`$ is not itself a verified
 upper bound.
 The new method improves average error across the 20 sequences but does not
 win on every sequence. Both methods' mean absolute errors in gates,
@@ -352,32 +351,32 @@ Several sequences have exact descriptions **on the observed range**:
 
 | stored sizes | formula | matching range |
 |---|---|---|
-| SUM / U2 | $7n-4m-3p$ | $2\le n\le63$ |
-| MOD3 / B2 | $3n-5-[3\mid n]$ | $2\le n\le63$ |
-| MOD3 / U2 | $(11n-26+[n\text{ odd}])/2$ | $7\le n\le63$ |
-| MOD4 / B2 | $\lfloor5n/2\rfloor-3-[4\mid n]$ | $5\le n\le63$ |
-| MOD4 / U2 | $5n-8-[n\text{ odd}]$ | $7\le n\le63$ |
+| SUM / U2 | $`7n-4m-3p`$ | $`2\le n\le63`$ |
+| MOD3 / B2 | $`3n-5-[3\mid n]`$ | $`2\le n\le63`$ |
+| MOD3 / U2 | $`(11n-26+[n\text{ odd}])/2`$ | $`7\le n\le63`$ |
+| MOD4 / B2 | $`\lfloor5n/2\rfloor-3-[4\mid n]`$ | $`5\le n\le63`$ |
+| MOD4 / U2 | $`5n-8-[n\text{ odd}]`$ | $`7\le n\le63`$ |
 
-The SUM formula is a constructive upper bound for every $n$; it does not
+The SUM formula is a constructive upper bound for every $`n`$; it does not
 prove that coefficient 7 is optimal. The MOD3/B2 formula has a proof as an
 upper bound and Knuth's conjecture as an equality. The MOD3/U2 and both
 MOD4 formulas are constructive upper bounds over
-the entire corresponding range $n\ge7$ or $n\ge5$: [Uniform] verifies a
+the entire corresponding range $`n\ge7`$ or $`n\ge5`$: [Uniform] verifies a
 short initial chain in each residue and an insertable cycle, proving the
-extension to every larger $n$. This does not prove optimality.
+extension to every larger $`n`$. This does not prove optimality.
 
-The former finite-range pattern MAJ/B2 $\le4.5n-2m-4$ now has a proof
-for every $n\ge2$ from the refined MDFA terminals above, with the stronger
-bound $\lfloor9n/2\rfloor-2m-5$ for every $n\ge3$.
-The former finite-range pattern SORT/B2 $\le6.5n-11$ also now holds
-for every $n\ge2$, by the bounded binary-to-unary decoder above.
-For $n\ge3$ its more precise bound is at most $\lfloor6.5n\rfloor-12$;
-at $n=2$ use the two-gate comparator. On the stored range
-$2\le n\le63$, MAJ over U2 is at most $7n-13$; that last statement
+The former finite-range pattern MAJ/B2 $`\le4.5n-2m-4`$ now has a proof
+for every $`n\ge2`$ from the refined MDFA terminals above, with the stronger
+bound $`\lfloor9n/2\rfloor-2m-5`$ for every $`n\ge3`$.
+The former finite-range pattern SORT/B2 $`\le6.5n-11`$ also now holds
+for every $`n\ge2`$, by the bounded binary-to-unary decoder above.
+For $`n\ge3`$ its more precise bound is at most $`\lfloor6.5n\rfloor-12`$;
+at $`n=2`$ use the two-gate comparator. On the stored range
+$`2\le n\le63`$, MAJ over U2 is at most $`7n-13`$; that last statement
 remains a finite database check.
 The pairing construction behind the THR4/u2 bound uses
-$u_i=x_{2i-1}\lor x_{2i}$, $a_i=x_{2i-1}\land x_{2i}$ and
-$\mathrm{THR}_4(x)=T_4(u)\lor(T_3(u)\land T_1(a))\lor T_2(a)$,
+$`u_i=x_{2i-1}\lor x_{2i}`$, $`a_i=x_{2i-1}\land x_{2i}`$ and
+$`\mathrm{THR}_4(x)=T_4(u)\lor(T_3(u)\land T_1(a))\lor T_2(a)`$,
 applied recursively (pad an unpaired input with 0). It and the b2
 construction using full-adder carries are implemented in
 `util/thr_pairs.py` and `util/thr4_carries.py`; their finite costs include
@@ -501,9 +500,9 @@ CaDiCaL are external).
 * `uniform_bounds.py`: joint low thresholds and exact functions for arbitrary
   input counts, plus verified periodic block families. See
   [the proofs](util/uniform_bounds.md).
-* `thr4_carries.py`: $s = c_0 + 2S$, where $c_0$ is the parity and $S$ is the
+* `thr4_carries.py`: $`s = c_0 + 2S`$, where $`c_0`$ is the parity and $`S`$ is the
   number of carries of a chain of full adders, so
-  $\mathrm{THR}_4(x) = \mathrm{THR}_2(\text{carries})$ (about 3.5n in B2).
+  $`\mathrm{THR}_4(x) = \mathrm{THR}_2(\text{carries})`$ (about 3.5n in B2).
 * `sumtree.py`: SUM_n as a compressor tree built from the best known SUM_k
   blocks (k ≤ 16), chosen by a dynamic program over column heights; the other
   functions as SUM_n followed by an exactly synthesized function of the count

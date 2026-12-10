@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -71,9 +72,20 @@ def bounds():
     return '\n'.join(rows)
 
 
+def github_math(markdown):
+    """Protect inline TeX from Markdown's emphasis and backslash escapes."""
+    # GitHub's $`...`$ syntax also works next to parentheses, where $...$
+    # can be left unrendered. Keep display math and protected spans intact.
+    return re.sub(r'\$\$.*?\$\$|\$`.*?`\$|\$([^$]+)\$',
+                  lambda m: ('$`%s`$' % ' '.join(m[1].split())
+                             if m[1] is not None else m[0]),
+                  markdown, flags=re.DOTALL)
+
+
 def render():
-    return (HEAD.replace('{{TABLE}}', table()).replace('{{PLOTS}}', plots())
-            .replace('{{FORECASTS}}', forecasts()).replace('{{BOUNDS}}', bounds()))
+    return github_math(
+        HEAD.replace('{{TABLE}}', table()).replace('{{PLOTS}}', plots())
+        .replace('{{FORECASTS}}', forecasts()).replace('{{BOUNDS}}', bounds()))
 
 
 def plots():
