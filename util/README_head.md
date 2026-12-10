@@ -263,8 +263,16 @@ Notes.
   mixed with parity 0 / 1" (in any of the three bijective encodings) needs at
   least 6 B2 or 10 U2 gates per two inputs, and a three-wire (AND, OR, XOR)
   state needs 8 U2 gates per two inputs; neither beats the constructions.
-  The B2 lower bound $2n-O(1)$ is the known one stated by the repository
-  owner; over U2 the XOR output alone requires $3(n-1)$ gates [Sc76].
+  Over U2 the XOR output alone requires $3(n-1)$ gates [Sc76].
+* AOX over B2 needs at least $2n-2$ gates, already for the pair
+  (AND, XOR), by gate elimination [AOX]. Take a gate whose two inputs are
+  variables $x_i,x_j$. If both had out-degree 1, the circuit would see
+  $(x_i,x_j)$ only through one bit, but with all other inputs set to 1 the
+  weights 0, 1 and 2 of $(x_i,x_j)$ give three different (AND, XOR) values.
+  So one of them, say $x_i$, has out-degree at least 2. Substituting
+  $x_i=1$ makes both its successors degenerate, removing two gates, and
+  leaves AND and the negated XOR of the other $n-1$ inputs. Induction from
+  $n=1$ (zero gates) gives $2n-2$; the same holds for (OR, XOR) with $x_i=0$.
 * [KKY09] builds $\mathrm{MOD}_3$ from a chain of blocks, each adding 2 inputs
   to a 2-wire encoding of $s \bmod 3$ with 11 u2 gates (and 3 inputs with
   9 b2 gates). The stored transitions `MID1_-012_0121` and `MID1_0121_-012`
