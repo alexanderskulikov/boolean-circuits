@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -39,19 +40,17 @@ def forecasts():
     if not os.path.exists(p):
         return ''
     coef = json.load(open(p))
-    rows = ['| function | B2: n=64 | U2: n=64 | B2 MAE: AICc / new | U2 MAE: AICc / new |',
-            '|---|---:|---:|---:|---:|']
+    known = json.load(open(os.path.join(REPO, 'util', 'data', 'bounds.json')))['functions']
+    rows = ['| function | basis | lower | predicted | upper |',
+            '|---|---|---:|---:|---:|']
     for f in FUNCTIONS:
-        cells, errors = [], []
         for b in BASES:
             e = coef.get('%s %s' % (f, b))
-            if not e:
-                cells.append('–')
-                errors.append('–')
-            else:
-                cells.append(str(round(e['forecasts']['64']['size'])))
-                errors.append('%.2f / %.2f' % (e['aicc_backtest_mae'], e['backtest_mae']))
-        rows.append('| %s | %s |' % (f, ' | '.join(cells + errors)))
+            predicted = ('%.4f' % e['a']).rstrip('0').rstrip('.') if e else '–'
+            d = known[f][b]
+            rows.append('| %s | %s | %g | %s | %g |' %
+                        (f if b == BASES[0] else '', b.upper(),
+                         d['lower_coefficient'], predicted, d['upper_coefficient']))
     return '\n'.join(rows)
 
 
@@ -73,9 +72,20 @@ def bounds():
     return '\n'.join(rows)
 
 
+def github_math(markdown):
+    """Protect inline TeX from Markdown's emphasis and backslash escapes."""
+    # GitHub's $`...`$ syntax also works next to parentheses, where $...$
+    # can be left unrendered. Keep display math and protected spans intact.
+    return re.sub(r'\$\$.*?\$\$|\$`.*?`\$|\$([^$]+)\$',
+                  lambda m: ('$`%s`$' % ' '.join(m[1].split())
+                             if m[1] is not None else m[0]),
+                  markdown, flags=re.DOTALL)
+
+
 def render():
-    return (HEAD.replace('{{TABLE}}', table()).replace('{{PLOTS}}', plots())
-            .replace('{{FORECASTS}}', forecasts()).replace('{{BOUNDS}}', bounds()))
+    return github_math(
+        HEAD.replace('{{TABLE}}', table()).replace('{{PLOTS}}', plots())
+        .replace('{{FORECASTS}}', forecasts()).replace('{{BOUNDS}}', bounds()))
 
 
 def plots():

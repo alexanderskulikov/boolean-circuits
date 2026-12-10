@@ -1,0 +1,158 @@
+{
+  "proof": "util/mdfa_bounds.md",
+  "construction": "Known MDFA and Stockmeyer blocks; explicit column accounting",
+  "script_sha256": "ec7b4e9451e9d0c986556dc3a142e5bd6acc5dd74db8c001e59b2092b3854047",
+  "exact_bdd_input_range": [
+    2,
+    160
+  ],
+  "larger_checks": "sampled",
+  "literature_novelty_established": false,
+  "samples": [
+    {
+      "function": "sum",
+      "n": 7,
+      "size": 19,
+      "bound": 19,
+      "file": "sum_b2_n7_size19.bench",
+      "check": "bdd"
+    },
+    {
+      "function": "majority",
+      "n": 7,
+      "size": 17,
+      "bound": 17,
+      "file": "majority_b2_n7_size17.bench",
+      "check": "bdd"
+    },
+    {
+      "function": "sum",
+      "n": 15,
+      "size": 51,
+      "bound": 51,
+      "file": "sum_b2_n15_size51.bench",
+      "check": "bdd"
+    },
+    {
+      "function": "majority",
+      "n": 15,
+      "size": 48,
+      "bound": 48,
+      "file": "majority_b2_n15_size48.bench",
+      "check": "bdd"
+    },
+    {
+      "function": "sum",
+      "n": 31,
+      "size": 119,
+      "bound": 119,
+      "file": "sum_b2_n31_size119.bench",
+      "check": "bdd"
+    },
+    {
+      "function": "majority",
+      "n": 31,
+      "size": 115,
+      "bound": 115,
+      "file": "majority_b2_n31_size115.bench",
+      "check": "bdd"
+    },
+    {
+      "function": "sum",
+      "n": 63,
+      "size": 259,
+      "bound": 259,
+      "file": "sum_b2_n63_size259.bench",
+      "check": "bdd"
+    },
+    {
+      "function": "majority",
+      "n": 63,
+      "size": 254,
+      "bound": 254,
+      "file": "majority_b2_n63_size254.bench",
+      "check": "bdd"
+    },
+    {
+      "function": "sum",
+      "n": 127,
+      "size": 543,
+      "bound": 543,
+      "file": "sum_b2_n127_size543.bench",
+      "check": "bdd"
+    },
+    {
+      "function": "majority",
+      "n": 127,
+      "size": 537,
+      "bound": 537,
+      "file": "majority_b2_n127_size537.bench",
+      "check": "bdd"
+    },
+    {
+      "function": "sum",
+      "n": 255,
+      "size": 1115,
+      "bound": 1115,
+      "file": "sum_b2_n255_size1115.bench",
+      "check": "sampled"
+    },
+    {
+      "function": "majority",
+      "n": 255,
+      "size": 1108,
+      "bound": 1108,
+      "file": "majority_b2_n255_size1108.bench",
+      "check": "sampled"
+    },
+    {
+      "function": "sum",
+      "n": 511,
+      "size": 2263,
+      "bound": 2263,
+      "file": "sum_b2_n511_size2263.bench",
+      "check": "sampled"
+    },
+    {
+      "function": "majority",
+      "n": 511,
+      "size": 2255,
+      "bound": 2255,
+      "file": "majority_b2_n511_size2255.bench",
+      "check": "sampled"
+    },
+    {
+      "function": "sum",
+      "n": 1023,
+      "size": 4563,
+      "bound": 4563,
+      "file": "sum_b2_n1023_size4563.bench",
+      "check": "sampled"
+    },
+    {
+      "function": "majority",
+      "n": 1023,
+      "size": 4554,
+      "bound": 4554,
+      "file": "majority_b2_n1023_size4554.bench",
+      "check": "sampled"
+    },
+    {
+      "function": "sum",
+      "n": 4095,
+      "size": 18379,
+      "bound": 18379,
+      "file": "sum_b2_n4095_size18379.bench",
+      "check": "sampled"
+    },
+    {
+      "function": "majority",
+      "n": 4095,
+      "size": 18368,
+      "bound": 18368,
+      "file": "majority_b2_n4095_size18368.bench",
+      "check": "sampled"
+    }
+  ],
+  "improvements": []
+}

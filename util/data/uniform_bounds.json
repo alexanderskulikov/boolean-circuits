@@ -1,0 +1,372 @@
+{
+  "periodic": {
+    "mod3_u2": {
+      "library": "mod3_u2",
+      "sha256": "41afda1f1c9944a4279090955e051ecaf6616667d54a56aec481e205c256fafe",
+      "start": 7,
+      "period": 2,
+      "increment": 11,
+      "cycle": [
+        "MID1_-012_0121",
+        "MID1_0121_-012"
+      ],
+      "seeds": [
+        {
+          "n": 7,
+          "cost": 26,
+          "keys": [
+            "IN2_-021",
+            "MID3_-021_-012",
+            "OUT2_-012"
+          ],
+          "insert_at": 2
+        },
+        {
+          "n": 8,
+          "cost": 31,
+          "keys": [
+            "IN2_-021",
+            "MID4_-021_-012",
+            "OUT2_-012"
+          ],
+          "insert_at": 2
+        }
+      ],
+      "exhaustively_verified_blocks": [
+        "IN2_-021",
+        "MID1_-012_0121",
+        "MID1_0121_-012",
+        "MID3_-021_-012",
+        "MID4_-021_-012",
+        "OUT2_-012"
+      ]
+    },
+    "mod4_b2": {
+      "library": "mod4_b2",
+      "sha256": "c27bb294412b2333b29ee77d54332eb30adb6478ef01cc0027a6c530ea66c0c7",
+      "start": 5,
+      "period": 4,
+      "increment": 10,
+      "cycle": [
+        "MID2_0123_0231",
+        "MID2_0231_0123"
+      ],
+      "seeds": [
+        {
+          "n": 5,
+          "cost": 9,
+          "keys": [
+            "IN2_0123",
+            "MID2_0123_0231",
+            "OUT1_0231"
+          ],
+          "insert_at": 1
+        },
+        {
+          "n": 6,
+          "cost": 12,
+          "keys": [
+            "IN2_0123",
+            "MID2_0123_0231",
+            "OUT2_0231"
+          ],
+          "insert_at": 1
+        },
+        {
+          "n": 7,
+          "cost": 14,
+          "keys": [
+            "IN3_0231",
+            "MID2_0231_0123",
+            "OUT2_0123"
+          ],
+          "insert_at": 2
+        },
+        {
+          "n": 8,
+          "cost": 16,
+          "keys": [
+            "IN3_0231",
+            "MID2_0231_0123",
+            "MID2_0123_0231",
+            "OUT1_0231"
+          ],
+          "insert_at": 2
+        }
+      ],
+      "exhaustively_verified_blocks": [
+        "IN2_0123",
+        "IN3_0231",
+        "MID2_0123_0231",
+        "MID2_0231_0123",
+        "OUT1_0231",
+        "OUT2_0123",
+        "OUT2_0231"
+      ]
+    },
+    "mod4_u2": {
+      "library": "mod4_u2",
+      "sha256": "756caebd70f33e3f7b093ed91645b3c09bf34e658503c7208760836fcba45116",
+      "start": 7,
+      "period": 2,
+      "increment": 10,
+      "cycle": [
+        "MID2_0123_0123"
+      ],
+      "seeds": [
+        {
+          "n": 7,
+          "cost": 26,
+          "keys": [
+            "IN3_0123",
+            "MID2_0123_0123",
+            "OUT2_0123"
+          ],
+          "insert_at": 1
+        },
+        {
+          "n": 8,
+          "cost": 32,
+          "keys": [
+            "IN3_0123",
+            "MID1_0123_0231",
+            "MID2_0231_0231",
+            "OUT2_0231"
+          ],
+          "insert_at": 1
+        }
+      ],
+      "exhaustively_verified_blocks": [
+        "IN3_0123",
+        "MID1_0123_0231",
+        "MID2_0123_0123",
+        "MID2_0231_0231",
+        "OUT2_0123",
+        "OUT2_0231"
+      ]
+    }
+  },
+  "samples": [
+    {
+      "n": 63,
+      "thresholds": 3,
+      "size": 194,
+      "recurrence_bound": 195,
+      "file": "joint1to3_u2_n63_size194.bench"
+    },
+    {
+      "n": 64,
+      "thresholds": 3,
+      "size": 197,
+      "recurrence_bound": 198,
+      "file": "joint1to3_u2_n64_size197.bench"
+    },
+    {
+      "n": 65,
+      "thresholds": 3,
+      "size": 202,
+      "recurrence_bound": 203,
+      "file": "joint1to3_u2_n65_size202.bench"
+    },
+    {
+      "n": 127,
+      "thresholds": 3,
+      "size": 388,
+      "recurrence_bound": 389,
+      "file": "joint1to3_u2_n127_size388.bench"
+    },
+    {
+      "n": 128,
+      "thresholds": 3,
+      "size": 391,
+      "recurrence_bound": 392,
+      "file": "joint1to3_u2_n128_size391.bench"
+    },
+    {
+      "n": 255,
+      "thresholds": 3,
+      "size": 774,
+      "recurrence_bound": 775,
+      "file": "joint1to3_u2_n255_size774.bench"
+    },
+    {
+      "n": 256,
+      "thresholds": 3,
+      "size": 777,
+      "recurrence_bound": 778,
+      "file": "joint1to3_u2_n256_size777.bench"
+    },
+    {
+      "n": 1000,
+      "thresholds": 3,
+      "size": 3013,
+      "recurrence_bound": 3014,
+      "file": "joint1to3_u2_n1000_size3013.bench"
+    },
+    {
+      "n": 1024,
+      "thresholds": 3,
+      "size": 3085,
+      "recurrence_bound": 3086,
+      "file": "joint1to3_u2_n1024_size3085.bench"
+    },
+    {
+      "n": 4096,
+      "thresholds": 3,
+      "size": 12305,
+      "recurrence_bound": 12306,
+      "file": "joint1to3_u2_n4096_size12305.bench"
+    },
+    {
+      "n": 63,
+      "thresholds": 4,
+      "size": 300,
+      "recurrence_bound": 314,
+      "file": "joint1to4_u2_n63_size300.bench"
+    },
+    {
+      "n": 64,
+      "thresholds": 4,
+      "size": 304,
+      "recurrence_bound": 318,
+      "file": "joint1to4_u2_n64_size304.bench"
+    },
+    {
+      "n": 65,
+      "thresholds": 4,
+      "size": 311,
+      "recurrence_bound": 326,
+      "file": "joint1to4_u2_n65_size311.bench"
+    },
+    {
+      "n": 127,
+      "thresholds": 4,
+      "size": 586,
+      "recurrence_bound": 604,
+      "file": "joint1to4_u2_n127_size586.bench"
+    },
+    {
+      "n": 128,
+      "thresholds": 4,
+      "size": 590,
+      "recurrence_bound": 609,
+      "file": "joint1to4_u2_n128_size590.bench"
+    },
+    {
+      "n": 255,
+      "thresholds": 4,
+      "size": 1139,
+      "recurrence_bound": 1163,
+      "file": "joint1to4_u2_n255_size1139.bench"
+    },
+    {
+      "n": 256,
+      "thresholds": 4,
+      "size": 1143,
+      "recurrence_bound": 1167,
+      "file": "joint1to4_u2_n256_size1143.bench"
+    },
+    {
+      "n": 1000,
+      "thresholds": 4,
+      "size": 4252,
+      "recurrence_bound": 4288,
+      "file": "joint1to4_u2_n1000_size4252.bench"
+    },
+    {
+      "n": 1024,
+      "thresholds": 4,
+      "size": 4345,
+      "recurrence_bound": 4383,
+      "file": "joint1to4_u2_n1024_size4345.bench"
+    },
+    {
+      "n": 4096,
+      "thresholds": 4,
+      "size": 16876,
+      "recurrence_bound": 16932,
+      "file": "joint1to4_u2_n4096_size16876.bench"
+    }
+  ],
+  "improvements": [
+    {
+      "function": "exact2",
+      "basis": "u2",
+      "n": 30,
+      "old_size": 95,
+      "size": 93
+    },
+    {
+      "function": "exact2",
+      "basis": "u2",
+      "n": 31,
+      "old_size": 98,
+      "size": 96
+    },
+    {
+      "function": "exact2",
+      "basis": "u2",
+      "n": 32,
+      "old_size": 101,
+      "size": 99
+    },
+    {
+      "function": "exact2",
+      "basis": "u2",
+      "n": 50,
+      "old_size": 157,
+      "size": 155
+    },
+    {
+      "function": "exact2",
+      "basis": "b2",
+      "n": 31,
+      "old_size": 95,
+      "size": 94
+    },
+    {
+      "function": "exact2",
+      "basis": "b2",
+      "n": 32,
+      "old_size": 98,
+      "size": 97
+    },
+    {
+      "function": "exact2",
+      "basis": "b2",
+      "n": 50,
+      "old_size": 154,
+      "size": 153
+    }
+  ],
+  "proof": "util/uniform_bounds.md",
+  "low_predicate_exact_bdd_input_range": [
+    1,
+    80
+  ],
+  "large_checks": "sampled rows; not exhaustive",
+  "script_sha256": "ec002f7ab05ba240de4f1a5a03910cb513cb19689e08a5b053ee1f2dc87d616d",
+  "induction_base_checks": {
+    "grid_bound_2n_plus_6sqrt_n": [
+      1,
+      255
+    ],
+    "joint4_bound_4n_plus_20sqrt_n": [
+      1,
+      31
+    ]
+  },
+  "majority_comparators_exhaustively_checked": [
+    2,
+    1024
+  ],
+  "exact2_b2_bound": "3n+2*ceil(log2(n))-9 for n>=3; 1 at n=2",
+  "exact2_b2_full_bdd_checks": [
+    1,
+    80,
+    127,
+    128,
+    255,
+    256
+  ]
+}

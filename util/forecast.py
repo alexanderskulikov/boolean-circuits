@@ -22,7 +22,8 @@ import asymptotics as legacy
 
 
 # Candidate slopes for finite fits.  These are not assertions about C(f).
-# 3 for EXACT2 and 4 for EXACT3/U2 are pattern hypotheses, not proved bounds.
+# 3 for EXACT2 and 4 for EXACT3/U2 are now constructive upper coefficients
+# (uniform_bounds.md); none of these candidates asserts an optimal coefficient.
 SLOPES = {
     'majority': {'b2': [4.5], 'u2': [7]},
     'sum': {'b2': [4.5], 'u2': [7]},
@@ -66,6 +67,20 @@ class Model:
         terms += ['n mod %d' % q for q in self.periods]
         name = ', '.join(terms)
         return name if self.slope is None else name + ' (a fixed at %g)' % self.slope
+
+    def coefficient_terms(self, coefficients):
+        """Explicit coefficients in the same order as features(), for labels."""
+        values = iter(coefficients)
+        terms = [{'feature': 'n', 'coefficient': float(
+            next(values) if self.slope is None else self.slope)},
+                 {'feature': '1', 'coefficient': float(next(values))}]
+        for feature in self.terms + (('popcount(n)',) if self.pop else ()):
+            terms.append({'feature': feature, 'coefficient': float(next(values))})
+        for q in self.periods:
+            for r in range(1, q):
+                terms.append({'feature': 'residue', 'modulus': q, 'remainder': r,
+                              'coefficient': float(next(values))})
+        return terms
 
 
 def candidates(fname, basis):
@@ -181,7 +196,8 @@ def estimate(points, fname, basis):
     rows = [r for f in folds for r in f['predictions']]
     err = [abs(r['prediction'] - r['actual']) for r in rows]
     old_err = [abs(r['aicc_prediction'] - r['actual']) for r in rows]
-    return {'a': a, 'model': model.name(), 'low': min(slopes), 'high': max(slopes),
+    return {'a': a, 'model': model.name(), 'formula_terms': model.coefficient_terms(c),
+            'low': min(slopes), 'high': max(slopes),
             'uncertain': max(slopes) - min(slopes) > legacy.TOL,
             'coefficient_meaning': 'descriptive trend of stored upper bounds; not a complexity prediction',
             'fitted': fitted, 'forecasts': forecasts, 'validation_mae': score,

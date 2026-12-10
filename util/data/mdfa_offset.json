@@ -1,0 +1,179 @@
+{
+  "proof": "util/mdfa_offset.md",
+  "construction": "Known MDFA plus a two-gate offset terminal",
+  "script_sha256": "e31352255ec6e88bae4cb00c47fea63e63d14f55f513db0b977cdc788b459480",
+  "dependency_sha256": {
+    "mdfa_bounds.py": "ec7b4e9451e9d0c986556dc3a142e5bd6acc5dd74db8c001e59b2092b3854047"
+  },
+  "exact_bdd_input_range": [
+    2,
+    160
+  ],
+  "larger_checks": "sampled",
+  "literature_novelty_established": false,
+  "samples": [
+    {
+      "n": 7,
+      "size": 17,
+      "bound": 17,
+      "offset_bound": 17,
+      "previous_bound": 17,
+      "file": "majority_b2_n7_size17.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 15,
+      "size": 48,
+      "bound": 48,
+      "offset_bound": 48,
+      "previous_bound": 48,
+      "file": "majority_b2_n15_size48.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 16,
+      "size": 56,
+      "bound": 56,
+      "offset_bound": 56,
+      "previous_bound": 63,
+      "file": "majority_b2_n16_size56.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 24,
+      "size": 90,
+      "bound": 90,
+      "offset_bound": 90,
+      "previous_bound": 98,
+      "file": "majority_b2_n24_size90.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 31,
+      "size": 115,
+      "bound": 115,
+      "offset_bound": 115,
+      "previous_bound": 115,
+      "file": "majority_b2_n31_size115.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 32,
+      "size": 125,
+      "bound": 125,
+      "offset_bound": 125,
+      "previous_bound": 134,
+      "file": "majority_b2_n32_size125.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 48,
+      "size": 195,
+      "bound": 195,
+      "offset_bound": 195,
+      "previous_bound": 205,
+      "file": "majority_b2_n48_size195.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 63,
+      "size": 254,
+      "bound": 254,
+      "offset_bound": 254,
+      "previous_bound": 254,
+      "file": "majority_b2_n63_size254.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 64,
+      "size": 266,
+      "bound": 266,
+      "offset_bound": 266,
+      "previous_bound": 277,
+      "file": "majority_b2_n64_size266.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 127,
+      "size": 537,
+      "bound": 537,
+      "offset_bound": 537,
+      "previous_bound": 537,
+      "file": "majority_b2_n127_size537.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 128,
+      "size": 551,
+      "bound": 551,
+      "offset_bound": 551,
+      "previous_bound": 564,
+      "file": "majority_b2_n128_size551.bench",
+      "check": "bdd"
+    },
+    {
+      "n": 255,
+      "size": 1108,
+      "bound": 1108,
+      "offset_bound": 1108,
+      "previous_bound": 1108,
+      "file": "majority_b2_n255_size1108.bench",
+      "check": "sampled"
+    },
+    {
+      "n": 256,
+      "size": 1124,
+      "bound": 1124,
+      "offset_bound": 1124,
+      "previous_bound": 1139,
+      "file": "majority_b2_n256_size1124.bench",
+      "check": "sampled"
+    },
+    {
+      "n": 511,
+      "size": 2255,
+      "bound": 2255,
+      "offset_bound": 2255,
+      "previous_bound": 2255,
+      "file": "majority_b2_n511_size2255.bench",
+      "check": "sampled"
+    },
+    {
+      "n": 512,
+      "size": 2273,
+      "bound": 2273,
+      "offset_bound": 2273,
+      "previous_bound": 2290,
+      "file": "majority_b2_n512_size2273.bench",
+      "check": "sampled"
+    },
+    {
+      "n": 1023,
+      "size": 4554,
+      "bound": 4554,
+      "offset_bound": 4554,
+      "previous_bound": 4554,
+      "file": "majority_b2_n1023_size4554.bench",
+      "check": "sampled"
+    },
+    {
+      "n": 1024,
+      "size": 4574,
+      "bound": 4574,
+      "offset_bound": 4574,
+      "previous_bound": 4593,
+      "file": "majority_b2_n1024_size4574.bench",
+      "check": "sampled"
+    },
+    {
+      "n": 4095,
+      "size": 18368,
+      "bound": 18368,
+      "offset_bound": 18368,
+      "previous_bound": 18368,
+      "file": "majority_b2_n4095_size18368.bench",
+      "check": "sampled"
+    }
+  ],
+  "improvements": []
+}
