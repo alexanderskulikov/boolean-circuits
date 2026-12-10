@@ -294,6 +294,12 @@
   "optimal": true,
   "size": 7
  },
+ "threshold2 b2 5": {
+  "lower_bound": 10,
+  "optimal": true,
+  "proof": "util/b2_lower_bounds.md",
+  "size": 10
+ },
  "threshold2 u2 2": {
   "lower_bound": 1,
   "optimal": true,
@@ -308,6 +314,12 @@
   "lower_bound": 7,
   "optimal": true,
   "size": 7
+ },
+ "threshold2 u2 5": {
+  "lower_bound": 10,
+  "optimal": true,
+  "proof": "util/b2_lower_bounds.md",
+  "size": 10
  },
  "threshold3 b2 3": {
   "lower_bound": 2,
@@ -341,8 +353,9 @@
   "size": 3
  },
  "threshold4 b2 5": {
-  "lower_bound": 7,
-  "optimal": false,
+  "lower_bound": 10,
+  "optimal": true,
+  "proof": "util/b2_lower_bounds.md",
   "size": 10
  },
  "threshold4 b2 6": {
@@ -361,8 +374,9 @@
   "size": 3
  },
  "threshold4 u2 5": {
-  "lower_bound": 8,
-  "optimal": false,
+  "lower_bound": 10,
+  "optimal": true,
+  "proof": "util/b2_lower_bounds.md",
   "size": 10
  },
  "threshold4 u2 6": {

@@ -23,6 +23,7 @@ from threshold_lower_bounds import first_level, generated_circuit, input_degrees
 from xaig import AND, XAIG, read_bench
 
 
+# THR2 on five inputs (>= 10) is certified separately by b2_thr2_terminal.py.
 TERMINALS = (('exact2', 3, 3), ('threshold2', 4, 6), ('exact3', 4, 6),
              ('sort', 3, 5), ('sort', 4, 9))
 
@@ -45,7 +46,10 @@ def threshold_lower(n, k):
         return 0
     if k in (1, n):
         return n - 1
-    return 4 if n == 3 else 2 * n - 1
+    if n == 3:
+        return 4
+    # THR2 on five inputs costs 10 (b2_thr2_terminal.py); MAJ on five costs 9.
+    return 2 * n if n >= 6 or (n == 5 and k != 3) else 2 * n - 1
 
 
 def exact_lower(n, k):
@@ -226,13 +230,15 @@ def scalar_walk(c, kind, k):
     initial = c.n
     steps = []
     if kind == 'threshold':
-        values = []
-        n, threshold = c.n, k
-        while n > 4:
-            value = int(threshold == n - 1)
-            values.append(value)
-            threshold -= value
-            n -= 1
+        # Finish at T(5,2) or its dual T(5,4) (cost 10) when possible,
+        # otherwise at T(5,3) or a four-input threshold (as before).
+        n = c.n
+        if n >= 5 and k <= n - 3:
+            values = [1] * (k - 2) + [0] * (n - k - 3)
+        elif n >= 5 and k >= 4:
+            values = [1] * (k - 4) + [0] * (n - k - 1)
+        else:
+            values = [int(k == n - 1)] if n > 4 else []
     elif c.n > 4:
         target = 1 if k <= c.n - 3 else 3
         values = [1] * (k - target) + [0] * (c.n - 4 - k + target)

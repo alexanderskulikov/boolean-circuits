@@ -180,13 +180,20 @@ Notes.
   The costs for n=2,3 are 2,6; the leading coefficient remains 3.
 * Over B2, every symmetric function except constants, AND, OR, parity
   and their complements permits at least two gate deletions when an input
-  is fixed to either prescribed value. For interior thresholds, finish
-  at THR2 or THR3 on four inputs, both of cost 7. For interior exact
+  is fixed to either prescribed value. For interior exact
   weights with $n\ge5$, choose restrictions finishing at EXACT1 or EXACT3
-  on four inputs, also of cost 7. This proves $2n-1$ for both families
-  in the displayed domains [B2Lower]. The finite terminal lower bounds
-  have independently checked LRAT certificates. These are improvements
-  to constant terms; their leading coefficients remain 2.
+  on four inputs, both of cost 7. This proves $2n-1$ [B2Lower]; these
+  finite terminals have independently checked LRAT certificates.
+  For interior thresholds, finish at THR2 on five inputs or its dual
+  $[s\ge4]$: a SAT search shows that THR2 on five inputs needs 10 gates.
+  Gate elimination shows that a 9-gate circuit would have exactly 9 gates,
+  every input of fanout at most 2, and no successor that becomes constant
+  when a fanout-2 input is fixed to 0. With these constraints all 42 cubes
+  are UNSAT (Kissat, confirmed by CaDiCaL; no proof certificate yet).
+  This gives $2n$ for every interior threshold with $n\ge6$, and for
+  THR2 and THR4 already at $n=5$; MAJ on five inputs costs 9 [B2Lower].
+  These are improvements to constant terms; the leading coefficients
+  remain 2.
 * For MAJ/U2, combining Zwick's elimination lemma with a restriction to a
   prescribed value raises the lower coefficient from 2.5 to 3:
   $C_{U_2}(\mathrm{MAJ}_n)\ge3n-6-[n\text{ even}]$ for $n\ge3$.
@@ -273,6 +280,11 @@ Notes.
   $x_i=1$ makes both its successors degenerate, removing two gates, and
   leaves AND and the negated XOR of the other $n-1$ inputs. Induction from
   $n=1$ (zero gates) gives $2n-2$; the same holds for (OR, XOR) with $x_i=0$.
+  For AOX itself this gives $2n-1$ for $n\ge2$ [B2Lower]: if the AND output
+  is not the second successor of $x_i$, fix $x_i=0$, otherwise fix $x_i=1$.
+  Then the AND or OR output also becomes constant, so three gates
+  disappear, and $(\mathrm{OR},\mathrm{XOR})$ or
+  $(\mathrm{AND},\neg\mathrm{XOR})$ remains on $n-1$ inputs.
 * [KKY09] builds $\mathrm{MOD}_3$ from a chain of blocks, each adding 2 inputs
   to a 2-wire encoding of $s \bmod 3$ with 11 u2 gates (and 3 inputs with
   9 b2 gates). The stored transitions `MID1_-012_0121` and `MID1_0121_-012`
@@ -325,7 +337,7 @@ References.
 
 * [ThresholdLower] Lower-bound deductions for [majority, thresholds and exact weights over U2](util/threshold_lower_bounds.md), [verification script](util/threshold_lower_bounds.py), [BDD verification results](util/data/threshold_lower_bounds.json). These improve the repository's table; literature novelty is not claimed.
 
-* [B2Lower] [Constant-term improvements for SORT, thresholds and exact weights over B2](util/b2_lower_bounds.md), [certificate generation and BDD checks](util/b2_lower_bounds.py), [independent LRAT checker](util/check_lrat.py), [verification report](util/data/b2_lower_bounds.json). Leading coefficients are unchanged; literature novelty is not claimed.
+* [B2Lower] [Constant-term improvements for SORT, thresholds, exact weights and AOX over B2](util/b2_lower_bounds.md), [certificate generation and BDD checks](util/b2_lower_bounds.py), [THR2 five-input SAT terminal](util/b2_thr2_terminal.py) ([cube results](util/data/b2_thr2_terminal.json)), [independent LRAT checker](util/check_lrat.py), [verification report](util/data/b2_lower_bounds.json). Leading coefficients are unchanged; literature novelty is not claimed.
 
 The source-by-source audit, including secondary-source checks, is recorded
 in [util/data/bounds.json](util/data/bounds.json).

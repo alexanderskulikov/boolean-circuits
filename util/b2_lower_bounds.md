@@ -8,14 +8,19 @@ leading coefficients remain unchanged.**
 Write T(n,k)=[|x| >= k] and E(n,k)=[|x| = k]. The deductions are:
 
 * SORT: at least 3n-2 gates for n>=4 (and exactly 6 for n=3).
-* Every interior threshold T(n,k), 2<=k<=n-1: at least 2n-1 for n>=4.
+* Every interior threshold T(n,k), 2<=k<=n-1: at least 2n-1 for n>=4,
+  and at least **2n** for n>=6 and for n=5, k in {2,4}
+  (T(5,3) = MAJ on five inputs costs 9). This uses the new SAT terminal
+  C(T(5,2)) = 10 below.
+* AOX (AND, OR, XOR together): at least 2n-1 for n>=2.
 * Every interior exact weight E(n,k), 1<=k<=n-1: at least 2n-1 for n>=5.
   For n=4 the bounds are 7, 6, 7 for k=1,2,3 respectively;
   for n=3 the two interior exact weights cost 4.
 
-In particular, the B2 rows for THR2, THR3, THR4, EXACT2 and EXACT3
-can all use 2n-1 in their indicated domains. THR4 needs n>=5;
-EXACT2 needs n>=5, with its smaller cases stated separately.
+In particular, the B2 rows for EXACT2 and EXACT3 can use 2n-1 in their
+indicated domains (EXACT2 needs n>=5, with its smaller cases stated
+separately), and the rows for THR2, THR3 and THR4 can use 2n for
+n>=5, n>=6 and n>=5 respectively.
 
 ## Two deletions with a prescribed value
 
@@ -84,6 +89,22 @@ and costs at least two gates. At n=4 the remaining threshold is 2 or 3.
 These are dual under complementation of all inputs and the output,
 and both have complexity 7. Hence T(n,k)>=2(n-4)+7=2n-1.
 
+Better, finish at T(5,2) or at its dual T(5,4), both of complexity 10
+(next section), whenever 5<=n and k is not the middle threshold of five:
+
+* If k<=n-3, fix k-2 inputs to 1 and then n-k-3 inputs to 0,
+  finishing at T(5,2).
+* If k>=4, fix k-4 inputs to 1 and then n-k-1 inputs to 0,
+  finishing at T(5,4).
+
+For n>=6 every interior k satisfies one of the two conditions. Fixing
+the ones first and the zeros second keeps every intermediate threshold
+interior, so each of the n-5 steps deletes at least two gates and
+
+$$C_{B_2}(T(n,k))\ge 2(n-5)+10=2n\qquad(n\ge6,\ 2\le k\le n-1),$$
+
+and also for n=5, k in {2,4}. Only T(5,3), majority of five, costs 9.
+
 For exact weights with n>=5, one can finish at E(4,1) or E(4,3),
 both of complexity 7. Explicitly:
 
@@ -101,6 +122,71 @@ from E(5,2) is essential for the stronger uniform bound.
 
 The separate bound E(4,2)>=6 follows from E(3,2)>=4 and one prescribed
 zero restriction. Input complementation handles E(3,1) and E(4,1).
+
+## THR2 on five inputs costs 10
+
+Suppose a B2 circuit with at most 9 gates computes T(5,2); take a minimal
+one, of size s<=9. It has no degenerate gate and every gate is used.
+Fixing any input x to 0 makes all successors of x unary or constant;
+removing them leaves a circuit for T(4,2), which needs 7 gates. Hence:
+
+1. s=9, by the two-deletion lemma (s-2>=7).
+2. Every input has fanout at most 2 (otherwise s-3>=7).
+3. If x has fanout 2, with successors g and h, then neither becomes
+   constant under x=0. Say g did. If g had a successor other than h,
+   that successor would also degenerate, deleting three gates. Otherwise
+   g's only successor is h=h(x,g), and then h(0,const) is constant too.
+   It is not the output, since T(4,2) is not constant, so a successor of h
+   degenerates as well: again three deleted gates.
+
+In the normalized encoding (zero-preserving gates, free NOTs pushed to
+gate tables and outputs) condition 3 says f(0,1)=1 when x is the first
+input of the gate and f(1,0)=1 when it is the second; constancy under a
+restriction is unchanged by complementing the other input or the output.
+
+By symmetry the first gate is on x_1,x_2 and x_1 has fanout 2 (if only x_2
+has, swap them; the greedy lexicographic topological order still starts
+with this gate). [b2_thr2_terminal.py](b2_thr2_terminal.py) adds
+conditions 2 and 3 for every input to the default encoding below,
+and splits on the second successor of x_1: the gates 3,...,9 give seven
+cases, and when it is gate 2 the case is split further by that gate's
+pair (x_1,v) and truth table, 35 cases. Kissat 4.0.4 reports all 42
+cubes UNSAT (the slowest, gate 2, in about half an hour on one core) and
+CaDiCaL 1.9.5 (python-sat) confirms. So T(5,2) needs 10 gates, matching
+the stored 10-gate circuit. By duality T(5,4) also costs 10.
+
+A positive control checks that the added constraints are satisfiable and
+decode correctly on T(4,2) with 7 gates. These runs have no proof
+certificate yet; with a CaDiCaL binary, `--solver path/to/cadical`
+writes LRAT proofs and checks them with check_lrat.py.
+
+## AOX: one more gate from a constant extreme output
+
+Let n>=3 and let C be a minimal B2 circuit for AOX = (AND, OR, XOR) of
+x_1,...,x_n. Every output depends on all inputs, so it is neither an
+input nor a gate with two variable inputs. AND and OR are different gates,
+being neither equal nor complementary.
+
+Take a gate g with two variable inputs x and y. They cannot both have
+fanout 1: with the other inputs set to 1, the pair weights 0, 1, 2 give
+three different output vectors, while g carries one bit. Say x has
+fanout at least two, with successors g and h != g.
+
+If the AND output is not h, fix x=0; otherwise fix x=1, and then the OR
+output is not h. The gates g and h become unary or constant and are
+removed. The chosen extreme output (AND for x=0, OR for x=1) is now
+identically constant and is removed as well; it is neither g nor h.
+Thus three distinct gates disappear, and the rest computes (OR, XOR) or
+(AND, NOT XOR) on n-1>=2 inputs, which needs 2(n-1)-2 gates by the
+(AND, XOR) / (OR, XOR) gate-elimination bound in the README. Hence
+
+$$C_{B_2}(\mathrm{AOX}_n)\ge 3+2(n-1)-2=2n-1\qquad(n\ge2),$$
+
+where n=2 holds because AOX of two inputs costs 3. It is tight for n=2
+and one below the optimal sizes 6 and 8 for n=3,4. Constants alone
+cannot give much more: only one extreme output can be killed, and
+(OR, XOR) costs exactly 2m-2 (two chains). Reaching the conjectured
+2.5n needs a different restriction, such as identifying inputs.
 
 ## Certified finite terminals and encoding completeness
 
