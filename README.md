@@ -58,17 +58,17 @@ in [Plots](#plots) do not predict exact optimal complexities.
 |  | u2 | $`4n-O(1)`$ [Zw91] | $`(11n-26+[n\text{ odd}])/2`$ for $`n\ge7`$ [Uniform]; leading bound [KKY09] |
 | $`\mathrm{MOD_4}`$ | b2 | $`2.5n-O(1)`$ [St77] | $`\lfloor5n/2\rfloor-3-[4\mid n]`$ for $`n\ge5`$ [Uniform]; leading bound [St77] |
 |  | u2 | $`4n-O(1)`$ [Zw91] | $`5n-8-[n\text{ odd}]`$ for $`n\ge7`$ [Uniform]; leading bound [Zw91] |
-| $`\mathrm{SORT}`$ | b2 | $`3n-6`$ [KM65, LS73, Se26] | $`6n+\lfloor n/2\rfloor-3m-3p-e`$ for $`n\ge2`$ (bounded binary-to-unary decoder [Uniform]) |
+| $`\mathrm{SORT}`$ | b2 | $`3n-2`$ for $`n\ge4`$ [B2Lower] | $`6n+\lfloor n/2\rfloor-3m-3p-e`$ for $`n\ge2`$ (bounded binary-to-unary decoder [Uniform]) |
 |  | u2 | $`4n-6`$ for $`n\ge2`$ (vector gate elimination [Lower]) | $`9n-5m-4p`$ for $`n\ge2`$ (bounded binary-to-unary decoder [Uniform]) |
-| $`\mathrm{THR_2}`$ | b2 | $`2n-3`$ [KM65, Sc74] | $`2n+\sqrt{2n}+3\,2^{-1/3}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped [KPS26] construction |
-|  | u2 | $`2n-3`$, by basis inclusion | $`2n+\sqrt{2n}+3\,2^{-1/3}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped [KPS26] construction |
-| $`\mathrm{THR_3}`$ | b2 | $`2n-O(1)`$ [St77] | $`3n+o(n)`$ (in fact $`3n+O(\log n)`$) [Uniform]; explicitly $`3n-\ell-4+H(\ell)`$ for $`n\ge3`$, monotone; 0 at n=2 |
-|  | u2 | $`2n-1`$ for $`n\ge5`$ [ThresholdLower] | $`3n+o(n)`$ (in fact $`3n+O(\log n)`$) [Uniform]; explicitly $`3n-\ell-4+H(\ell)`$ for $`n\ge3`$, monotone; 0 at n=2 |
-| $`\mathrm{THR_4}`$ | b2 | $`2n-O(1)`$ [St77] | $`3.5n+\sqrt n+3\,2^{-2/3}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped joint multipartite circuit |
+| $`\mathrm{THR_2}`$ | b2 | $`2n-1`$ for $`n\ge4`$ [B2Lower] | $`2n+\sqrt{2n}+3\,2^{-1/3}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped [KPS26] construction |
+|  | u2 | $`2n-1`$ for $`n\ge4`$, by basis inclusion [B2Lower] | $`2n+\sqrt{2n}+3\,2^{-1/3}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped [KPS26] construction |
+| $`\mathrm{THR_3}`$ | b2 | $`2n-1`$ for $`n\ge4`$ [B2Lower] | $`3n+o(n)`$ (in fact $`3n+O(\log n)`$) [Uniform]; explicitly $`3n-\ell-4+H(\ell)`$ for $`n\ge3`$, monotone; 0 at n=2 |
+|  | u2 | $`2n-1`$ for $`n\ge4`$ [B2Lower, ThresholdLower] | $`3n+o(n)`$ (in fact $`3n+O(\log n)`$) [Uniform]; explicitly $`3n-\ell-4+H(\ell)`$ for $`n\ge3`$, monotone; 0 at n=2 |
+| $`\mathrm{THR_4}`$ | b2 | $`2n-1`$ for $`n\ge5`$ [B2Lower] | $`3.5n+\sqrt n+3\,2^{-2/3}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped joint multipartite circuit |
 |  | u2 | $`2n+1`$ for $`n\ge7`$ [ThresholdLower] | $`4n+(2+\sqrt2)\sqrt n+\frac{3}{2^{1/3}(2^{1/3}-1)}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped pairing and joint multipartite circuit; explicit integer bound $`\mathcal B_4(n)`$ [Uniform] |
-| $`\mathrm{EXACT_2}`$ | b2 | $`2n-3`$ for $`n\ge3`$ [Sc74] | $`3n+o(n)`$ (in fact $`3n+O(\log n)`$) [Uniform]; explicitly $`\min\{3n+2\ell-9,\ 3n-\ell-3+H(\ell)\}`$ for $`n\ge3`$; 1 at n=2 |
+| $`\mathrm{EXACT_2}`$ | b2 | $`2n-1`$ for $`n\ge5`$ [B2Lower] | $`3n+o(n)`$ (in fact $`3n+O(\log n)`$) [Uniform]; explicitly $`\min\{3n+2\ell-9,\ 3n-\ell-3+H(\ell)\}`$ for $`n\ge3`$; 1 at n=2 |
 |  | u2 | $`2n+1`$ for $`n\ge4`$ [ThresholdLower] | $`3n+o(n)`$ (in fact $`3n+O(\log n)`$) [Uniform]; explicitly $`\min\{3n+2\ell-7,\ 3n-\ell-3+H(\ell)\}`$ for $`n\ge3`$; 1 at n=2 |
-| $`\mathrm{EXACT_3}`$ | b2 | $`2n-3`$ for $`n\ge4`$ [Sc74] | $`3.5n+\sqrt n+3\,2^{-2/3}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped joint multipartite circuit |
+| $`\mathrm{EXACT_3}`$ | b2 | $`2n-1`$ for $`n\ge4`$ [B2Lower] | $`3.5n+\sqrt n+3\,2^{-2/3}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped joint multipartite circuit |
 |  | u2 | $`2n+3`$ for $`n\ge6`$ [ThresholdLower] | $`4n+(2+\sqrt2)\sqrt n+\frac{3}{2^{1/3}(2^{1/3}-1)}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped pairing and joint multipartite circuit; explicit integer bound $`\mathcal B_4(n)+1`$ [Uniform] |
 
 These bounds determine the leading coefficient of optimal complexity for
@@ -177,10 +177,11 @@ Notes.
   [uniform_collision_four.py](util/uniform_collision_four.py).
   The comparison concerns upper recurrences, with no optimality or
   literature novelty claim.
-* The B2 EXACT lower bounds exclude the AND-function cases: EXACT2 uses
-  $`n\ge3`$ and EXACT3 uses $`n\ge4`$. In particular, EXACT3 on three inputs
-  costs 2, contradicting an unqualified $`2n-3`$ lower bound.
-* The B2 lower bound for $`\mathrm{SORT}`$ combines $`2n - 3`$ for each output
+* The B2 EXACT lower bounds exclude the AND-function cases: EXACT2 on two
+  inputs costs 1 and EXACT3 on three inputs costs 2. The displayed stronger
+  bound $`2n-1`$ for EXACT2 starts at $`n\ge5`$; its costs at n=3,4 are 4,6.
+  For EXACT3 the bound already holds at n=4 [B2Lower].
+* The earlier B2 lower bound $`3n-6`$ for $`\mathrm{SORT}`$ combines $`2n - 3`$ for each output
   except the minimum and the maximum [KM65] with
   $`C(f_1, \dots, f_k) \ge \min_i C(f_i) + k - 1`$ [LS73], as done in [Se26].
   Over U2, the entire sorted output distinguishes every input weight.
@@ -192,6 +193,20 @@ Notes.
   lower coefficient from 3 to 4. An independent reduction from sparse
   sorted outputs to a square-wave function gives $`4n-O(\sqrt n)`$
   directly from [Zw91]. Neither argument strengthens the B2 coefficient.
+  Over B2, a separate restriction argument deletes at least three gates
+  per input: two successors of a first-level input and, when needed,
+  an extreme output that becomes constant. With the certified four-input
+  terminal cost 10, this gives $`3n-2`$ for every $`n\ge4`$ [B2Lower].
+  The costs for n=2,3 are 2,6; the leading coefficient remains 3.
+* Over B2, every symmetric function except constants, AND, OR, parity
+  and their complements permits at least two gate deletions when an input
+  is fixed to either prescribed value. For interior thresholds, finish
+  at THR2 or THR3 on four inputs, both of cost 7. For interior exact
+  weights with $`n\ge5`$, choose restrictions finishing at EXACT1 or EXACT3
+  on four inputs, also of cost 7. This proves $`2n-1`$ for both families
+  in the displayed domains [B2Lower]. The finite terminal lower bounds
+  have independently checked LRAT certificates. These are improvements
+  to constant terms; their leading coefficients remain 2.
 * For MAJ/U2, combining Zwick's elimination lemma with a restriction to a
   prescribed value raises the lower coefficient from 2.5 to 3:
   $`C_{U_2}(\mathrm{MAJ}_n)\ge3n-6-[n\text{ even}]`$ for $`n\ge3`$.
@@ -268,7 +283,7 @@ Notes.
   leading lower coefficient above 2.5 in B2 or 4 in U2 for a **single-output**
   symmetric function; multi-output operators SUM and SORT are separate.
 * Exact values for small $`n`$ are the **bold** entries of [Sizes](#sizes)
-  (SAT-based exact synthesis). The repeatable numeric and SAT audit is
+  (SAT-based exact synthesis or matching lower bounds [B2Lower]). The repeatable numeric and SAT audit is
   [util/audit_readme.py](util/audit_readme.py); its latest results are in
   [util/data/readme_audit.json](util/data/readme_audit.json).
 
@@ -300,6 +315,8 @@ References.
 * [Lower] Lower-bound deductions: [vector gate elimination and independent square-wave reduction](util/lower_bounds.md), [transformation checks](util/lower_bounds.py), [BDD verification results](util/data/lower_bounds.json). These improve the repository's table; literature novelty is not claimed.
 
 * [ThresholdLower] Lower-bound deductions for [majority, thresholds and exact weights over U2](util/threshold_lower_bounds.md), [verification script](util/threshold_lower_bounds.py), [BDD verification results](util/data/threshold_lower_bounds.json). These improve the repository's table; literature novelty is not claimed.
+
+* [B2Lower] [Constant-term improvements for SORT, thresholds and exact weights over B2](util/b2_lower_bounds.md), [certificate generation and BDD checks](util/b2_lower_bounds.py), [independent LRAT checker](util/check_lrat.py), [verification report](util/data/b2_lower_bounds.json). Leading coefficients are unchanged; literature novelty is not claimed.
 
 The source-by-source audit, including secondary-source checks, is recorded
 in [util/data/bounds.json](util/data/bounds.json).
@@ -431,16 +448,16 @@ with the specification.
 
 ## Sizes
 
-Each cell is `b2 / u2`.  **Bold**: proven optimal by exact SAT-based
-synthesis (all smaller sizes are UNSAT).
+Each cell is `b2 / u2`. **Bold**: proven optimal by exact SAT-based
+synthesis or by a matching proved lower bound [B2Lower].
 
 | n | majority | mod3 | mod4 | sort | sum | threshold2 | threshold3 | threshold4 | exact2 | exact3 |
 |---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | 2 | **1** / **1** | **1** / **1** | **1** / **1** | **2** / **2** | **2** / **3** | **1** / **1** | – / – | – / – | **1** / **1** | – / – |
 | 3 | **4** / **4** | **3** / **5** | **2** / **2** | **6** / **6** | **5** / **7** | **4** / **4** | **2** / **2** | – / – | **4** / **6** | **2** / **2** |
-| 4 | **7** / **7** | **7** / 10 | **5** / **7** | 10 / **10** | 9 / 13 | **7** / **7** | **7** / **7** | **3** / **3** | **6** / 9 | **7** / 9 |
-| 5 | 9 / 10 | 10 / 15 | 9 / 14 | 15 / 18 | 11 / 17 | 10 / 10 | 9 / 10 | 10 / 10 | 9 / 14 | 9 / 14 |
-| 6 | 13 / 15 | 12 / 21 | 12 / 20 | 21 / 24 | 16 / 24 | 13 / 13 | 13 / 15 | 13 / 15 | 13 / 17 | 11 / 19 |
+| 4 | **7** / **7** | **7** / 10 | **5** / **7** | **10** / **10** | 9 / 13 | **7** / **7** | **7** / **7** | **3** / **3** | **6** / 9 | **7** / 9 |
+| 5 | **9** / 10 | 10 / 15 | 9 / 14 | 15 / 18 | 11 / 17 | 10 / 10 | **9** / 10 | 10 / 10 | **9** / 14 | **9** / 14 |
+| 6 | 13 / 15 | 12 / 21 | 12 / 20 | 21 / 24 | 16 / 24 | 13 / 13 | 13 / 15 | 13 / 15 | 13 / 17 | **11** / 19 |
 | 7 | 16 / 20 | 16 / 26 | 14 / 26 | 27 / 32 | 19 / 28 | 16 / 16 | 17 / 18 | 16 / 20 | 17 / 20 | 16 / 24 |
 | 8 | 21 / 25 | 19 / 31 | 16 / 32 | 33 / 38 | 25 / 37 | 19 / 19 | 21 / 21 | 21 / 25 | 20 / 23 | 20 / 29 |
 | 9 | 23 / 30 | 21 / 37 | 19 / 36 | 37 / 46 | 27 / 41 | 21 / 21 | 24 / 24 | 24 / 30 | 23 / 28 | 24 / 34 |

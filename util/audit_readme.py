@@ -16,6 +16,9 @@ from exact import SAT, UNSAT, check_rows, synth, symmetric_rows
 from make_readme import render
 from lower_bounds import sort_lower, sum_lower
 from threshold_lower_bounds import exact_lower, majority_lower, threshold_lower
+from b2_lower_bounds import (exact_lower as b2_exact_lower,
+                             threshold_lower as b2_threshold_lower,
+                             sort_lower as b2_sort_lower)
 from mdfa_bounds import sum_bound as mdfa_sum_bound
 from mdfa_terminals import majority_bound as mdfa_majority_bound
 from uniform_sort import sort_bound
@@ -73,7 +76,7 @@ def main():
     report['uniform_bounds'] = {'proof': 'util/uniform_bounds.md',
                                 'periodic_families_rechecked': list(uniform['periodic'])}
     additional=[]
-    for stem in ('uniform_multipartite','partial_sum','mdfa_bounds','mdfa_offset','mdfa_terminals','uniform_sort','uniform_collision','uniform_collision_four','multipartite_expansion','uniform_collision_prefix','lower_bounds','threshold_lower_bounds'):
+    for stem in ('uniform_multipartite','partial_sum','mdfa_bounds','mdfa_offset','mdfa_terminals','uniform_sort','uniform_collision','uniform_collision_four','multipartite_expansion','uniform_collision_prefix','lower_bounds','threshold_lower_bounds','b2_lower_bounds'):
         evidence=json.loads((root/'util/data'/('%s.json' % stem)).read_text())
         assert evidence['script_sha256']==hashlib.sha256(
             (root/'util'/('%s.py' % stem)).read_bytes()).hexdigest()
@@ -127,18 +130,20 @@ def main():
                     print('small SAT', fname, basis, n, result['all_unsat'], flush=True)
     for n in NS:
         for b in BASES:
-            assert best_size('sort', b, n) >= (sort_lower(n) if b == 'u2' else 3 * n - 6)
-            assert best_size('threshold2', b, n) >= 2 * n - 3
+            assert best_size('sort', b, n) >= (sort_lower(n) if b == 'u2' else b2_sort_lower(n))
+            assert best_size('threshold2', b, n) >= b2_threshold_lower(n, 2)
             if n >= 3:
-                assert best_size('exact2', b, n) >= 2 * n - 3
+                assert best_size('exact2', b, n) >= b2_exact_lower(n, 2)
             assert best_size('exact2', b, n) <= (exact2_b2_bound(n) if b=='b2' else exact2_bound(n))
             if n >= 4:
-                assert best_size('exact3', b, n) >= 2 * n - 3
+                assert best_size('exact3', b, n) >= b2_exact_lower(n, 3)
             report['finite_bound_checks'] += 2 + (n >= 3) + (n >= 4)
         assert best_size('sum', 'b2', n) <= mdfa_sum_bound(n)
         assert best_size('sum', 'u2', n) >= sum_lower(n)
         report['finite_bound_checks'] += 1
         assert best_size('majority', 'u2', n) >= majority_lower(n)
+        report['finite_bound_checks'] += 1
+        assert best_size('majority', 'b2', n) >= b2_threshold_lower(n, n // 2 + 1)
         report['finite_bound_checks'] += 1
         for fname in ('threshold2', 'threshold3', 'threshold4', 'exact2', 'exact3'):
             bp = best_path(fname, 'u2', n)
@@ -147,6 +152,10 @@ def main():
             lower = exact_lower(n, int(fname[-1])) if fname.startswith('exact') else threshold_lower(n, int(fname[-1]))
             assert bp[0] >= lower, (fname, n, bp[0], lower)
             report['finite_bound_checks'] += 1
+            if fname.startswith('threshold'):
+                bp = best_path(fname, 'b2', n)
+                assert bp[0] >= b2_threshold_lower(n, int(fname[-1]))
+                report['finite_bound_checks'] += 1
         m, p, k = n.bit_length(), n.bit_count(), n//2 + 1
         z = (k & -k).bit_length() - 1
         assert best_size('majority', 'b2', n) <= mdfa_majority_bound(n)

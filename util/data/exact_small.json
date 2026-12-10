@@ -14,6 +14,12 @@
   "optimal": true,
   "size": 6
  },
+ "exact2 b2 5": {
+  "lower_bound": 9,
+  "optimal": true,
+  "proof": "util/b2_lower_bounds.md",
+  "size": 9
+ },
  "exact2 u2 2": {
   "lower_bound": 1,
   "optimal": true,
@@ -39,6 +45,18 @@
   "optimal": true,
   "size": 7
  },
+ "exact3 b2 5": {
+  "lower_bound": 9,
+  "optimal": true,
+  "proof": "util/b2_lower_bounds.md",
+  "size": 9
+ },
+ "exact3 b2 6": {
+  "lower_bound": 11,
+  "optimal": true,
+  "proof": "util/b2_lower_bounds.md",
+  "size": 11
+ },
  "exact3 u2 3": {
   "lower_bound": 2,
   "optimal": true,
@@ -63,6 +81,12 @@
   "lower_bound": 7,
   "optimal": true,
   "size": 7
+ },
+ "majority b2 5": {
+  "lower_bound": 9,
+  "optimal": true,
+  "proof": "util/b2_lower_bounds.md",
+  "size": 9
  },
  "majority u2 2": {
   "lower_bound": 1,
@@ -180,8 +204,9 @@
   "size": 6
  },
  "sort b2 4": {
-  "lower_bound": 9,
-  "optimal": false,
+  "lower_bound": 10,
+  "optimal": true,
+  "proof": "util/b2_lower_bounds.md",
   "size": 10
  },
  "sort u2 2": {
@@ -268,6 +293,12 @@
   "lower_bound": 7,
   "optimal": true,
   "size": 7
+ },
+ "threshold3 b2 5": {
+  "lower_bound": 9,
+  "optimal": true,
+  "proof": "util/b2_lower_bounds.md",
+  "size": 9
  },
  "threshold3 u2 3": {
   "lower_bound": 2,

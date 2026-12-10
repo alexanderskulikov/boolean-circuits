@@ -156,10 +156,11 @@ Notes.
   [uniform_collision_four.py](util/uniform_collision_four.py).
   The comparison concerns upper recurrences, with no optimality or
   literature novelty claim.
-* The B2 EXACT lower bounds exclude the AND-function cases: EXACT2 uses
-  $n\ge3$ and EXACT3 uses $n\ge4$. In particular, EXACT3 on three inputs
-  costs 2, contradicting an unqualified $2n-3$ lower bound.
-* The B2 lower bound for $\mathrm{SORT}$ combines $2n - 3$ for each output
+* The B2 EXACT lower bounds exclude the AND-function cases: EXACT2 on two
+  inputs costs 1 and EXACT3 on three inputs costs 2. The displayed stronger
+  bound $2n-1$ for EXACT2 starts at $n\ge5$; its costs at n=3,4 are 4,6.
+  For EXACT3 the bound already holds at n=4 [B2Lower].
+* The earlier B2 lower bound $3n-6$ for $\mathrm{SORT}$ combines $2n - 3$ for each output
   except the minimum and the maximum [KM65] with
   $C(f_1, \dots, f_k) \ge \min_i C(f_i) + k - 1$ [LS73], as done in [Se26].
   Over U2, the entire sorted output distinguishes every input weight.
@@ -171,6 +172,20 @@ Notes.
   lower coefficient from 3 to 4. An independent reduction from sparse
   sorted outputs to a square-wave function gives $4n-O(\sqrt n)$
   directly from [Zw91]. Neither argument strengthens the B2 coefficient.
+  Over B2, a separate restriction argument deletes at least three gates
+  per input: two successors of a first-level input and, when needed,
+  an extreme output that becomes constant. With the certified four-input
+  terminal cost 10, this gives $3n-2$ for every $n\ge4$ [B2Lower].
+  The costs for n=2,3 are 2,6; the leading coefficient remains 3.
+* Over B2, every symmetric function except constants, AND, OR, parity
+  and their complements permits at least two gate deletions when an input
+  is fixed to either prescribed value. For interior thresholds, finish
+  at THR2 or THR3 on four inputs, both of cost 7. For interior exact
+  weights with $n\ge5$, choose restrictions finishing at EXACT1 or EXACT3
+  on four inputs, also of cost 7. This proves $2n-1$ for both families
+  in the displayed domains [B2Lower]. The finite terminal lower bounds
+  have independently checked LRAT certificates. These are improvements
+  to constant terms; their leading coefficients remain 2.
 * For MAJ/U2, combining Zwick's elimination lemma with a restriction to a
   prescribed value raises the lower coefficient from 2.5 to 3:
   $C_{U_2}(\mathrm{MAJ}_n)\ge3n-6-[n\text{ even}]$ for $n\ge3$.
@@ -248,7 +263,7 @@ Notes.
   leading lower coefficient above 2.5 in B2 or 4 in U2 for a **single-output**
   symmetric function; multi-output operators SUM and SORT are separate.
 * Exact values for small $n$ are the **bold** entries of [Sizes](#sizes)
-  (SAT-based exact synthesis). The repeatable numeric and SAT audit is
+  (SAT-based exact synthesis or matching lower bounds [B2Lower]). The repeatable numeric and SAT audit is
   [util/audit_readme.py](util/audit_readme.py); its latest results are in
   [util/data/readme_audit.json](util/data/readme_audit.json).
 
@@ -280,6 +295,8 @@ References.
 * [Lower] Lower-bound deductions: [vector gate elimination and independent square-wave reduction](util/lower_bounds.md), [transformation checks](util/lower_bounds.py), [BDD verification results](util/data/lower_bounds.json). These improve the repository's table; literature novelty is not claimed.
 
 * [ThresholdLower] Lower-bound deductions for [majority, thresholds and exact weights over U2](util/threshold_lower_bounds.md), [verification script](util/threshold_lower_bounds.py), [BDD verification results](util/data/threshold_lower_bounds.json). These improve the repository's table; literature novelty is not claimed.
+
+* [B2Lower] [Constant-term improvements for SORT, thresholds and exact weights over B2](util/b2_lower_bounds.md), [certificate generation and BDD checks](util/b2_lower_bounds.py), [independent LRAT checker](util/check_lrat.py), [verification report](util/data/b2_lower_bounds.json). Leading coefficients are unchanged; literature novelty is not claimed.
 
 The source-by-source audit, including secondary-source checks, is recorded
 in [util/data/bounds.json](util/data/bounds.json).
@@ -379,8 +396,8 @@ with the specification.
 
 ## Sizes
 
-Each cell is `b2 / u2`.  **Bold**: proven optimal by exact SAT-based
-synthesis (all smaller sizes are UNSAT).
+Each cell is `b2 / u2`. **Bold**: proven optimal by exact SAT-based
+synthesis or by a matching proved lower bound [B2Lower].
 
 {{TABLE}}
 
