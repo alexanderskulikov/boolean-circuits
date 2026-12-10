@@ -229,7 +229,7 @@ def main():
 import numpy as np  # noqa: E402
 
 FAMILIES = ['majority', 'mod3', 'mod4', 'sort', 'sum', 'threshold2', 'threshold3',
-            'threshold4', 'exact2', 'exact3']
+            'threshold4', 'exact2', 'exact3', 'aox']
 
 
 def samples(a, per_weight=48, seed=1):
@@ -277,11 +277,14 @@ def cones(c, live):
     return cone
 
 
-def class_ids(table, a, b):
+def class_ids(tables, a, b):
+    """tables: one table (single output) or a list of tables (several)."""
+    if not isinstance(tables[0], list):
+        tables = [tables]
     sig = {}
     ids = []
     for wa in range(a + 1):
-        key = tuple(table[wa + j] for j in range(b + 1))
+        key = tuple(t[wa + j] for t in tables for j in range(b + 1))
         ids.append(sig.setdefault(key, len(sig)))
     return np.array(ids), len(sig)
 
@@ -302,7 +305,7 @@ def run_cut(args):
     f, basis, n, bmax, kmax, timeout = args
     if is_trivial(f, n):
         return []
-    table = spec(f, n)[0]
+    tables = spec(f, n)
     best_here = best_size(f, basis, n)
     if best_here is None:
         return []
@@ -311,7 +314,7 @@ def run_cut(args):
         a = n - b
         if a < 2:
             continue
-        cid, ncls = class_ids(table, a, b)
+        cid, ncls = class_ids(tables, a, b)
         if ncls == 1:
             continue
         X = samples(a)
@@ -373,7 +376,7 @@ def run_cut(args):
                             wa = int(np.argmax(cid == cl))
                             for xb in itertools.product((0, 1), repeat=b):
                                 inp = tuple((kv >> i) & 1 for i in range(k)) + xb
-                                rows[inp] = (table[wa + sum(xb)],)
+                                rows[inp] = tuple(t[wa + sum(xb)] for t in tables)
                         limit = best_here - 1 - cost
                         rk = (k + b, tuple(sorted(rows.items())), basis)
                         hit = _R_CACHE.get(rk)
@@ -382,7 +385,7 @@ def run_cut(args):
                         if hit is not None and hit[0] is not None:
                             R = hit[0] if hit[0].size() <= limit else None
                         else:
-                            _, R, _ = minimize(k + b, 1, list(rows.items()), basis,
+                            _, R, _ = minimize(k + b, len(tables), list(rows.items()), basis,
                                                start=limit, lo=lo_r, timeout=timeout)
                             _R_CACHE[rk] = (R, limit)
                         if R is None or R.size() > limit:

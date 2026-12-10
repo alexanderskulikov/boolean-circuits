@@ -58,10 +58,10 @@ def bounds():
     data = json.load(open(os.path.join(REPO, 'util', 'data', 'bounds.json')))['functions']
     labels = {'majority': 'MAJ', 'sum': 'SUM', 'sort': 'SORT', 'mod3': 'MOD_3',
               'mod4': 'MOD_4', 'threshold2': 'THR_2', 'threshold3': 'THR_3',
-              'threshold4': 'THR_4', 'exact2': 'EXACT_2', 'exact3': 'EXACT_3'}
+              'threshold4': 'THR_4', 'exact2': 'EXACT_2', 'exact3': 'EXACT_3', 'aox': 'AOX'}
     rows = ['| function | basis | lower bound | upper bound |', '|---|---|---|---|']
     for f in ('sum', 'majority', 'mod3', 'mod4', 'sort',
-              'threshold2', 'threshold3', 'threshold4', 'exact2', 'exact3'):
+              'threshold2', 'threshold3', 'threshold4', 'exact2', 'exact3', 'aox'):
         for b in BASES:
             label = '$\\mathrm{%s}$' % labels[f] if b == 'b2' else ''
             d = data[f][b]

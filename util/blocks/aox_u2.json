@@ -1,0 +1,1 @@
+{"IN2_0123": {"size": 3, "proven": true, "c": {"n": 2, "nodes": [["AND", 3, 5], ["AND", 2, 4], ["AND", 7, 9]], "outputs": [7, 10]}}, "IN2_0132": {"size": 3, "proven": true, "c": {"n": 2, "nodes": [["AND", 2, 4], ["AND", 3, 5], ["AND", 7, 9]], "outputs": [6, 10]}}, "IN2_0231": {"size": 2, "proven": true, "c": {"n": 2, "nodes": [["AND", 2, 4], ["AND", 3, 5]], "outputs": [6, 9]}}}

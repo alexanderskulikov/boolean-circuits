@@ -7,7 +7,7 @@
     "check_lrat.py": "f760e8044fc9f9cd75ee76537fb6408a3d236b8f87cef730b4e6b8545bee2e34",
     "lower_bounds.py": "3e863535d9cc7d185e1ec11a16d2783b1c8d60d2f1d5be3cbee118ab4342e70a",
     "threshold_lower_bounds.py": "a566fa57c630349f6be78ada965b5cedfb92a417b5e388bf86b81f238d4aa7fb",
-    "spec.py": "c4440c2c1b7b611a609df785ea6e06a38bf05cc532eb2590589c2b6eeb0eab78",
+    "spec.py": "c3a5dc4dcac3666342a4efc023946e91dad1c802a98d30adfa74c094ce2d3e91",
     "verify.py": "732306dfee40b07ac8b33d593c95b32b15f6fffa66e7ea2c8bb7dfa75b366a6c",
     "xaig.py": "02b6601a82b43fcb5b5e40e76cc4121448ddb5ae34f928e0b111d0d24074e201"
   },

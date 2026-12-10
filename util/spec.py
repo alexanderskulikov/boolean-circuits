@@ -4,7 +4,7 @@ A symmetric function of n inputs is given by, for each output, its value on
 inputs with exactly c ones, c = 0..n.
 """
 
-FUNCTIONS = ['majority', 'mod3', 'mod4', 'sort', 'sum', 'threshold2', 'threshold3', 'threshold4', 'exact2', 'exact3']
+FUNCTIONS = ['majority', 'mod3', 'mod4', 'sort', 'sum', 'threshold2', 'threshold3', 'threshold4', 'exact2', 'exact3', 'aox']
 BASES = ['b2', 'u2']
 NMAX = 63
 NS = list(range(2, NMAX + 1))
@@ -33,6 +33,9 @@ def spec(fname, n):
     if fname.startswith('exact'):
         k = int(fname[len('exact'):])
         return [[int(c == k) for c in cs]]
+    if fname == 'aox':
+        # AND, OR and XOR of all inputs
+        return [[int(c == n) for c in cs], [int(c >= 1) for c in cs], [c % 2 for c in cs]]
     raise ValueError(fname)
 
 
@@ -41,6 +44,8 @@ def output_names(fname, n):
         return ['s%d' % j for j in range(num_sum_bits(n))]
     if fname == 'sort':
         return ['y%d' % i for i in range(1, n + 1)]
+    if fname == 'aox':
+        return ['y_and', 'y_or', 'y_xor']
     return ['y']
 
 
