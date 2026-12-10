@@ -4869,3 +4869,7 @@
 2026-12-10 13:18:14 aox u2 n=62 - -> 243  [uniform construction (util/aox.py)]
 2026-12-10 13:18:14 aox b2 n=63 - -> 156  [uniform construction (util/aox.py)]
 2026-12-10 13:18:14 aox u2 n=63 - -> 248  [uniform construction (util/aox.py)]
+2026-12-10 15:17:06 threshold4 u2 n=16 67 -> 65  [piecewise-residual (cut): pivot = 3 wires of exact3 u2 n=15, residual = 1 fresh inputs, exact reconstructor (4 gates)]
+2026-12-10 15:25:54 threshold4 u2 n=19 81 -> 80  [piecewise-residual (cut): pivot = 3 wires of exact3 u2 n=18, residual = 1 fresh inputs, exact reconstructor (5 gates)]
+2026-12-10 15:26:59 threshold4 u2 n=20 87 -> 85  [piecewise-residual (cut): pivot = 3 wires of exact3 u2 n=19, residual = 1 fresh inputs, exact reconstructor (5 gates)]
+2026-12-10 15:28:15 threshold4 u2 n=21 92 -> 90  [piecewise-residual (cut): pivot = 2 wires of exact3 u2 n=21 with 0 inputs fixed to 1, 1 to 0, residual = 1 fresh inputs, exact reconstructor (2 gates)]

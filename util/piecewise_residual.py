@@ -30,6 +30,7 @@ from xaig import XAIG, xor_to_and  # noqa: E402
 from spec import spec, is_trivial, num_sum_bits, NMAX  # noqa: E402
 from store import best_circuit, best_size, save  # noqa: E402
 from exact import minimize  # noqa: E402
+from verify import check  # noqa: E402
 
 SINGLE = ['majority', 'mod3', 'mod4', 'threshold2', 'threshold3', 'threshold4', 'exact2', 'exact3']
 
@@ -232,8 +233,8 @@ FAMILIES = ['majority', 'mod3', 'mod4', 'sort', 'sum', 'threshold2', 'threshold3
             'threshold4', 'exact2', 'exact3', 'aox']
 
 
-def samples(a, per_weight=48, seed=1):
-    if a <= 14:
+def samples(a, per_weight=160, seed=1):
+    if a <= 16:
         idx = np.arange(1 << a, dtype=np.int64)
         X = ((idx[:, None] >> np.arange(a)) & 1).astype(np.uint8)
         return X
@@ -290,6 +291,7 @@ def class_ids(tables, a, b):
 
 
 TOP = 40
+RMAX = 7  # largest reconstructor tried in cut mode
 
 
 def support_masks(c, live):
@@ -301,8 +303,31 @@ def support_masks(c, live):
     return m
 
 
+def sources(basis, a, shift):
+    out = []
+    for gb in ([basis] if basis == 'u2' else ['b2', 'u2']):
+        for sh in range(0, shift + 1):
+            if a + sh > NMAX:
+                continue
+            for ones in range(0, sh + 1):
+                out.append((gb, sh, ones))
+    return out
+
+
+def shifted(g, gb, a, sh, ones):
+    """Stored circuit of g on a + sh inputs with `ones` inputs fixed to 1 and
+    the other sh - ones to 0 (the pivot is shifted by `ones`)."""
+    c = best_circuit(g, gb, a + sh)
+    if c is None or sh == 0:
+        return c
+    d = XAIG(a)
+    d.outputs = d.compose(c, d.inputs() + [1] * ones + [0] * (sh - ones))
+    d.output_names = None
+    return d.cleanup()
+
+
 def run_cut(args):
-    f, basis, n, bmax, kmax, timeout = args
+    f, basis, n, bmax, kmax, timeout, shift = args
     if is_trivial(f, n):
         return []
     tables = spec(f, n)
@@ -323,8 +348,8 @@ def run_cut(args):
         for g in FAMILIES:
             if is_trivial(g, a) and g not in ('sum', 'sort'):
                 continue
-            for gb in ([basis] if basis == 'u2' else ['b2', 'u2']):
-                src = best_circuit(g, gb, a)
+            for gb, sh, ones in sources(basis, a, shift):
+                src = shifted(g, gb, a, sh, ones)
                 if src is None:
                     continue
                 val, live = simulate(src, X)
@@ -386,7 +411,7 @@ def run_cut(args):
                             R = hit[0] if hit[0].size() <= limit else None
                         else:
                             _, R, _ = minimize(k + b, len(tables), list(rows.items()), basis,
-                                               start=limit, lo=lo_r, timeout=timeout)
+                                               start=min(limit, RMAX), lo=lo_r, timeout=timeout)
                             _R_CACHE[rk] = (R, limit)
                         if R is None or R.size() > limit:
                             continue
@@ -403,9 +428,13 @@ def run_cut(args):
                             continue
                         if d.size() >= best_here:
                             continue
+                        if not check(d, f, n)[0]:
+                            continue
                         d = polish(d, basis)
-                        desc = ('piecewise-residual (cut): pivot = %d wires of %s %s n=%d, residual = %d '
-                                'fresh inputs, exact reconstructor (%d gates)' % (k, g, gb, a, b, R.size()))
+                        desc = ('piecewise-residual (cut): pivot = %d wires of %s %s n=%d%s, residual = %d '
+                                'fresh inputs, exact reconstructor (%d gates)'
+                                % (k, g, gb, a + sh, (' with %d inputs fixed to 1, %d to 0' % (ones, sh - ones)) if sh else '',
+                                   b, R.size()))
                         if save(d, f, basis, n, desc):
                             found.append((f, basis, n, best_here, d.size(), desc))
                             best_here = d.size()
@@ -423,9 +452,10 @@ def main_cut():
     ap.add_argument('--bmax', type=int, default=2)
     ap.add_argument('--kmax', type=int, default=3)
     ap.add_argument('--timeout', type=int, default=10)
+    ap.add_argument('--shift', type=int, default=0)
     ap.add_argument('--jobs', type=int, default=4)
     a = ap.parse_args()
-    jobs = [(f, b, n, a.bmax, a.kmax, a.timeout)
+    jobs = [(f, b, n, a.bmax, a.kmax, a.timeout, a.shift)
             for n in parse_ns(a.ns) for f in a.funcs.split(',') for b in a.bases.split(',')]
     with mp.Pool(a.jobs) as pool:
         for res in pool.imap_unordered(run_cut, jobs):
