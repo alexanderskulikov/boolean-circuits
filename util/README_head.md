@@ -1,8 +1,8 @@
 # Small circuits for symmetric Boolean functions
 
-This repository collects efficient (small) Boolean circuits for ten
+This repository collects efficient (small) Boolean circuits for eleven
 symmetric functions — majority, MOD3, MOD4, sorting, summation, three
-threshold and two exact functions — for every $n = 2, \dots, 63$ inputs, over
+threshold and two exact functions, and AOX (AND, OR and XOR together) — for every $n = 2, \dots, 63$ inputs, over
 two bases:
 
 * **b2**: all binary Boolean functions (B2); NOT gates are free.
@@ -14,7 +14,7 @@ not counted).
 
 ## Functions
 
-All ten functions are symmetric: they depend only on the number of ones
+All eleven functions are symmetric: they depend only on the number of ones
 in the input,
 
 $$s = x_1 + x_2 + \dotsb + x_n .$$
@@ -31,6 +31,7 @@ $$s = x_1 + x_2 + \dotsb + x_n .$$
 | $\mathrm{THR}_4$ | `threshold4` | 1 | $[s \ge 4]$ |
 | $\mathrm{EXACT}_2$ | `exact2` | 1 | $[s = 2]$ |
 | $\mathrm{EXACT}_3$ | `exact3` | 1 | $[s = 3]$ |
+| $\mathrm{AOX}$ | `aox` | 3 | $y_{\mathrm{and}} = [s = n]$, $y_{\mathrm{or}} = [s \ge 1]$, $y_{\mathrm{xor}} = s \bmod 2$ |
 
 MAJ, SORT and SUM are defined as in [arXiv:2412.14933](https://arxiv.org/abs/2412.14933);
 $\mathrm{MOD}_3$ is $\mathrm{MOD}_n^{3,0}$ of [arXiv:2102.12579](https://arxiv.org/abs/2102.12579).
@@ -247,6 +248,23 @@ Notes.
   construction and its reported leading coefficients unchanged.
   The summable-error proof and consequences for EXACT2/3 and THR3/4 are in
   [multipartite_expansion.md](util/multipartite_expansion.md).
+* AOX over B2: with $q_i=x_i\oplus x_{i+1}$ ($n-1$ gates), the AND of all
+  $\neg q_i$ ($n-2$ gates) is the predicate "all inputs are equal"; one more
+  gate each gives AND (with $x_1$) and OR (with $\neg x_1$), and
+  $\mathrm{XOR}=q_1\oplus q_3\oplus\dotsb$ (with $x_n$ for odd $n$) reuses
+  every other $q_i$, $\lceil n/2\rceil-1$ gates. In total
+  $\lfloor5n/2\rfloor-2+[n\text{ odd}]$ [AOX], an all-n version of the
+  pairing sketch (XORs of pairs, an AND tree for equality, $n/2$ more XORs).
+  Over U2, a pair costs three gates, $a\land b$, $a\lor b$ and
+  $(a\lor b)\land\neg(a\land b)$, giving its AND, OR and XOR; two (AND, OR,
+  XOR) triples merge with $1+1+3$ gates, so $4n-5+[n\text{ odd}]$ [AOX].
+  Exact synthesis shows these sizes are optimal for $n\le4$ in B2 and
+  $n\le3$ in U2. A chain whose two-wire state records "all zero / all one /
+  mixed with parity 0 / 1" (in any of the three bijective encodings) needs at
+  least 6 B2 or 10 U2 gates per two inputs, and a three-wire (AND, OR, XOR)
+  state needs 8 U2 gates per two inputs; neither beats the constructions.
+  The B2 lower bound $2n-O(1)$ is the known one stated by the repository
+  owner; over U2 the XOR output alone requires $3(n-1)$ gates [Sc76].
 * [KKY09] builds $\mathrm{MOD}_3$ from a chain of blocks, each adding 2 inputs
   to a 2-wire encoding of $s \bmod 3$ with 11 u2 gates (and 3 inputs with
   9 b2 gates). The stored transitions `MID1_-012_0121` and `MID1_0121_-012`
@@ -283,12 +301,15 @@ References.
 * [LS73] E. A. Lamagna, J. E. Savage. On the logical complexity of symmetric switching functions in monotone and complete bases. Tech. report, Brown University, 1973.
 * [LY22] J. Li, T. Yang. 3.1n − o(n) circuit lower bounds for explicit functions. *STOC 2022*. [ECCC TR21-023](https://eccc.weizmann.ac.il/report/2021/023/)
 * [Sc74] C. P. Schnorr. Zwei lineare untere Schranken für die Komplexität Boolescher Funktionen. *Computing* 13:155–171, 1974.
+* [Sc76] C. P. Schnorr. The combinational complexity of equivalence. *Theoret. Comput. Sci.* 1(4):289–295, 1976.
 * [Se20] I. S. Sergeev. On the complexity of monotone circuits for threshold symmetric Boolean functions. *Diskret. Mat.* 32(1):81–109, 2020; *Discrete Math. Appl.* 31(5):345–366, 2021. [doi:10.4213/dm1547](https://doi.org/10.4213/dm1547)
 * [Se26] I. S. Sergeev. Complexity of basic Boolean operators for digital circuit design. 2026. [arXiv:2603.24319](https://arxiv.org/abs/2603.24319)
 * [St77] L. J. Stockmeyer. On the combinational complexity of certain symmetric Boolean functions. *Math. Systems Theory* 10:323–336, 1977. [doi:10.1007/BF01683282](https://doi.org/10.1007/BF01683282)
 * [Zw91] U. Zwick. A 4n lower bound on the combinational complexity of certain symmetric Boolean functions over the basis of unate dyadic Boolean functions. *SIAM J. Comput.* 20(3):499–505, 1991. [doi:10.1137/0220032](https://doi.org/10.1137/0220032)
 
 * [Uniform] Uniform constructions and proofs: [util/uniform_bounds.md](util/uniform_bounds.md), [generator](util/uniform_bounds.py), [checked block certificates](util/data/uniform_bounds.json); [sharper multipartite remainders](util/uniform_multipartite.md), [generator](util/uniform_multipartite.py), [checks](util/data/uniform_multipartite.json); [partial sums and majority](util/partial_sum.md), [generator](util/partial_sum.py), [checks](util/data/partial_sum.json); [MDFA popcount and unused-output savings](util/mdfa_bounds.md), [generator](util/mdfa_bounds.py), [checks](util/data/mdfa_bounds.json); [MDFA carry-only offsets](util/mdfa_offset.md), [generator](util/mdfa_offset.py), [checks](util/data/mdfa_offset.json); [refined carry and threshold terminals](util/mdfa_terminals.md), [generator](util/mdfa_terminals.py), [checks](util/data/mdfa_terminals.json). Literature novelty is not claimed.
+
+* [AOX] AOX constructions and searches: [util/aox.py](util/aox.py), [util/aox_chain.py](util/aox_chain.py). Literature novelty is not claimed.
 
 * [Repo] Constructive deductions and exact verification: [util/consequences.py](util/consequences.py), [results](util/data/consequences_20261209.json). Literature novelty is not claimed.
 
@@ -338,7 +359,7 @@ These are retrospective backtests, not guarantees of future accuracy.
 They describe similar constructions and search effort; new constructions
 may change the sequence. A prediction at a new $n$ is not itself a verified
 upper bound.
-The new method improves average error across the 20 sequences but does not
+The new method improves average error across the 22 sequences but does not
 win on every sequence. Both methods' mean absolute errors in gates,
 predictions at 64, 80 and 96,
 all held-out predictions, and sensitivity ranges across competitive models
@@ -357,8 +378,11 @@ Several sequences have exact descriptions **on the observed range**:
 | MOD3 / U2 | $(11n-26+[n\text{ odd}])/2$ | $7\le n\le63$ |
 | MOD4 / B2 | $\lfloor5n/2\rfloor-3-[4\mid n]$ | $5\le n\le63$ |
 | MOD4 / U2 | $5n-8-[n\text{ odd}]$ | $7\le n\le63$ |
+| AOX / B2 | $\lfloor5n/2\rfloor-2+[n\text{ odd}]$ | $2\le n\le63$ |
+| AOX / U2 | $4n-5+[n\text{ odd}]$ | $2\le n\le63$ |
 
-The SUM formula is a constructive upper bound for every $n$; it does not
+Both AOX formulas are the constructions of [Known bounds](#known-bounds), so they
+hold for every $n\ge2$. The SUM formula is a constructive upper bound for every $n$; it does not
 prove that coefficient 7 is optimal. The MOD3/B2 formula has a proof as an
 upper bound and Knuth's conjecture as an equality. The MOD3/U2 and both
 MOD4 formulas are constructive upper bounds over
@@ -427,6 +451,8 @@ CaDiCaL are external).
 * `uniform_bounds.py`: joint low thresholds and exact functions for arbitrary
   input counts, plus verified periodic block families. See
   [the proofs](util/uniform_bounds.md).
+* `aox.py`, `aox_chain.py`: the AOX constructions of [Known bounds](#known-bounds)
+  and chains of exact blocks with a two-wire state (Z, U, M0, M1).
 * `thr4_carries.py`: $s = c_0 + 2S$, where $c_0$ is the parity and $S$ is the
   number of carries of a chain of full adders, so
   $\mathrm{THR}_4(x) = \mathrm{THR}_2(\text{carries})$ (about 3.5n in B2).

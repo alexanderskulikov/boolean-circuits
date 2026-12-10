@@ -28,7 +28,9 @@ CADICAL = os.environ.get('CADICAL', os.path.expanduser('~/github/cadical/build/c
 
 def _solve(clauses, nvars, timeout, solver):
     """Returns the set of true variables, False if UNSAT, None if unknown."""
-    if solver == 'ext' and os.path.exists(CADICAL):
+    if solver == 'ext' and not os.path.exists(CADICAL):
+        solver = 'glucose4'  # no external binary; python-sat's CaDiCaL cannot be interrupted
+    if solver == 'ext':
         import subprocess
         import tempfile
         with tempfile.NamedTemporaryFile('w', suffix='.cnf', delete=False) as f:
