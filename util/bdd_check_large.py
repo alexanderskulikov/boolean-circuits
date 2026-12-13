@@ -4,9 +4,9 @@ Usage: python bdd_check_large.py sum_b2_n127_size543.bench ...
 Works for n > 63 where verify.check_bdd (dd) runs out of memory, provided the circuit
 keeps the inputs local (e.g. per-column adder chains).
 Own minimal BDD: nodes stored in arrays, unique table dict, ITE-free apply with memo."""
+import argparse
 import sys
 sys.setrecursionlimit(100000)
-sys.path.insert(0,'/home/user/boolean-circuits/util')
 from xaig import read_bench, AND
 class B:
     def __init__(s,n):
@@ -59,5 +59,17 @@ def check(path):
             row=[bd.mk(i,row[cnt],row[cnt+1]) for cnt in range(i)]
         if get(l)!=row[0]: return False,'output %d differs'%j
     return True,'ok (%d BDD nodes)'%len(bd.var)
-if __name__=='__main__':
-    for p in sys.argv[1:]: print(p,check(p),flush=True)
+def main():
+    parser = argparse.ArgumentParser(description='Verify SUM_n BENCH circuits exactly.')
+    parser.add_argument('paths', nargs='+', help='BENCH files to check')
+    args = parser.parse_args()
+    failed = False
+    for path in args.paths:
+        result = check(path)
+        print(path, result, flush=True)
+        failed |= not result[0]
+    return int(failed)
+
+
+if __name__ == '__main__':
+    sys.exit(main())
