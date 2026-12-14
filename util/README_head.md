@@ -438,6 +438,7 @@ with the specification.
 
 Each cell is `b2 / u2`. **Bold**: proven optimal by exact SAT-based
 synthesis or by a matching proved lower bound [B2Lower].
+The MOD3/B2 entries for residue 0 at n = 5 and n = 6 are exact by Knuth [Kn15] (answer to exercise 480, §7.2.2.2 of Vol. 4B; see also [KPS22]).
 
 {{TABLE}}
 

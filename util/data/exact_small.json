@@ -143,6 +143,18 @@
   "optimal": true,
   "size": 7
  },
+ "mod3 b2 5": {
+  "lower_bound": 10,
+  "optimal": true,
+  "reference": "Knuth, TAOCP Vol. 4B, §7.2.2.2, answer to exercise 480",
+  "size": 10
+ },
+ "mod3 b2 6": {
+  "lower_bound": 12,
+  "optimal": true,
+  "reference": "Knuth, TAOCP Vol. 4B, §7.2.2.2, answer to exercise 480",
+  "size": 12
+ },
  "mod3 u2 2": {
   "lower_bound": 1,
   "optimal": true,
