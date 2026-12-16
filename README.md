@@ -304,7 +304,10 @@ Notes.
   sizes for $`7 \le n \le 63`$ are listed below.
 * Knuth [Kn15] conjectured that $`C(\mathrm{MOD}_n^{3,r}) = 3n - 5 - [(n + r) \equiv 0 \pmod 3]`$
   for $`n \ge 3`$ and every $`r`$; the circuits here match it for $`r = 0`$ and
-  $`3 \le n \le 63`$.
+  $`3 \le n \le 63`$. For $`r \ne 0`$ the conjectured value is exact at $`n = 6`$
+  ($`r = 1, 2`$: 13 gates) and at $`n = 7`$ for $`r = 2`$ (15 gates) [CV26]; these
+  lower bounds rest on LRAT-checked SAT proofs joined in Lean 4 and are not
+  peer reviewed.
 * For comparison, known lower bounds for general explicit functions include $`3.1n - o(n)`$ over b2 [LY22] (before that, $`(3 + 1/86)n - o(n)`$
   [FGHK16]) and $`5n - o(n)`$ over u2 [IM02] (before that, $`4.5n - o(n)`$
   [LR01]). These functions are not symmetric. The listed bounds give no
@@ -317,6 +320,7 @@ Notes.
 
 References.
 
+* [CV26] Claude (Anthropic), with Ko Vial. size(MOD3^1_6) = size(MOD3^2_6) = 13 over B2. Lean 4 proof and reproduction package, 2026. [github.com/wevial/mod3-6-circuit-size](https://github.com/wevial/mod3-6-circuit-size)
 * [DKKY10] E. Demenkov, A. Kojevnikov, A. S. Kulikov, G. Yaroslavtsev. New upper bounds on the Boolean circuit complexity of symmetric functions. *Inf. Process. Lett.* 110(7):264–267, 2010. [doi:10.1016/j.ipl.2010.01.007](https://doi.org/10.1016/j.ipl.2010.01.007)
 * [Du84] P. E. Dunne. *Techniques for the analysis of monotone Boolean networks.* PhD thesis, University of Warwick, 1984.
 * [FGHK16] M. G. Find, A. Golovnev, E. A. Hirsch, A. S. Kulikov. A better-than-3n lower bound for the circuit complexity of an explicit function. *FOCS 2016*, 89–98. [doi:10.1109/FOCS.2016.19](https://doi.org/10.1109/FOCS.2016.19)
