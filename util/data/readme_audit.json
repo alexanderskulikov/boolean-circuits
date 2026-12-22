@@ -1,6 +1,6 @@
 {
   "stored_sizes_checked": 1356,
-  "bold_functional_checks": 57,
+  "bold_functional_checks": 59,
   "finite_bound_checks": 1165,
   "patterns": [
     {
@@ -682,6 +682,7 @@
       "util/mdfa_bounds.md",
       "util/mdfa_offset.md",
       "util/mdfa_terminals.md",
+      "util/sum_columns.md",
       "util/uniform_sort.md",
       "util/uniform_collision.md",
       "util/uniform_collision_four.md",
@@ -695,10 +696,10 @@
   "forecast_evaluation": {
     "target": "continuation of stored upper bounds, not optimal complexity",
     "heldout_predictions": 880,
-    "new_mae": 0.8298304362626687,
-    "aicc_mae": 1.0161049411759426,
-    "sequences_improved": 8,
-    "sequences_worse": 7
+    "new_mae": 0.818843257152633,
+    "aicc_mae": 1.037873608492145,
+    "sequences_improved": 9,
+    "sequences_worse": 6
   },
   "small_sat_scope": "Solver outcome replay, not independently checked proof certificates."
 }

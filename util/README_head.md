@@ -63,7 +63,9 @@ Notes.
   counts the trailing zero bits of its comparison threshold, and
   $v=\nu_2(n)$ counts the trailing zero bits of n itself.
   In the B2 SUM and MAJ bounds, $e=1$ when the first two binary digits
-  of n are 10, and $e=0$ otherwise.
+  of n are 10, and $e=0$ otherwise. In the B2 SUM and SORT bounds,
+  $d_{10}\ge e$ is the number of occurrences of the digits 10 in the
+  binary representation of n (for example, $d_{10}=3$ for $n=42=101010_2$).
   [GKL25] proves $4.5n - 2m$ more generally, for adding $n$ bits of arbitrary
   weights into $m$ **nonconstant** output bits; identically zero positions
   are excluded.  [DKKY10] proves $4.5n + o(n)$ for every
@@ -71,6 +73,14 @@ Notes.
   [KKY09]).
   For equally weighted inputs, counting the known MDFA/Stockmeyer blocks
   more closely gives $4n+\lfloor n/2\rfloor-2m-2p-e$ for SUM [Uniform].
+  A column with an odd number of at least three tokens and no ordinary bit
+  can be opened with a one-gate Stockmeyer block (z=0) instead of being
+  closed with a four-gate one; its first MDFA then costs 8 rather than 6
+  gates, a net saving of one. Such columns correspond to the occurrences of
+  10 in the binary form of n below the leading pair, which gives
+  $4n+\lfloor n/2\rfloor-2m-2p-d_{10}$ [Uniform]. This equals every stored
+  SUM/B2 size for $2\le n\le63$ and $n=127$, and improved 21 of them
+  (see [sum_columns.md](util/sum_columns.md)).
   Omitting its unused low outputs gives the MAJ/B2 bound
   $4n+\lfloor n/2\rfloor-m-2p-2z-e-1$ for $n\ge3$.
   A carry-only MDFA offset construction also gives
@@ -117,7 +127,7 @@ Notes.
   OR the highest word bit into every lower bit for the lower thresholds;
   AND it into the relevant lower bits for the upper thresholds and
   recurse. Together with SUM this proves the displayed SORT bounds
-  $6n+\lfloor n/2\rfloor-3m-3p-e$ over B2 and $9n-5m-4p$ over U2,
+  $6n+\lfloor n/2\rfloor-3m-3p-d_{10}$ over B2 and $9n-5m-4p$ over U2,
   for every $n\ge2$. The leading coefficients 6.5 and 9 are unchanged;
   the former positive square-root remainder is replaced by logarithmic
   savings. The induction, generator and exact verification are in
@@ -319,7 +329,7 @@ References.
 * [St77] L. J. Stockmeyer. On the combinational complexity of certain symmetric Boolean functions. *Math. Systems Theory* 10:323–336, 1977. [doi:10.1007/BF01683282](https://doi.org/10.1007/BF01683282)
 * [Zw91] U. Zwick. A 4n lower bound on the combinational complexity of certain symmetric Boolean functions over the basis of unate dyadic Boolean functions. *SIAM J. Comput.* 20(3):499–505, 1991. [doi:10.1137/0220032](https://doi.org/10.1137/0220032)
 
-* [Uniform] Uniform constructions and proofs: [util/uniform_bounds.md](util/uniform_bounds.md), [generator](util/uniform_bounds.py), [checked block certificates](util/data/uniform_bounds.json); [sharper multipartite remainders](util/uniform_multipartite.md), [generator](util/uniform_multipartite.py), [checks](util/data/uniform_multipartite.json); [partial sums and majority](util/partial_sum.md), [generator](util/partial_sum.py), [checks](util/data/partial_sum.json); [MDFA popcount and unused-output savings](util/mdfa_bounds.md), [generator](util/mdfa_bounds.py), [checks](util/data/mdfa_bounds.json); [MDFA carry-only offsets](util/mdfa_offset.md), [generator](util/mdfa_offset.py), [checks](util/data/mdfa_offset.json); [refined carry and threshold terminals](util/mdfa_terminals.md), [generator](util/mdfa_terminals.py), [checks](util/data/mdfa_terminals.json). Literature novelty is not claimed.
+* [Uniform] Uniform constructions and proofs: [util/uniform_bounds.md](util/uniform_bounds.md), [generator](util/uniform_bounds.py), [checked block certificates](util/data/uniform_bounds.json); [sharper multipartite remainders](util/uniform_multipartite.md), [generator](util/uniform_multipartite.py), [checks](util/data/uniform_multipartite.json); [partial sums and majority](util/partial_sum.md), [generator](util/partial_sum.py), [checks](util/data/partial_sum.json); [MDFA popcount and unused-output savings](util/mdfa_bounds.md), [generator](util/mdfa_bounds.py), [checks](util/data/mdfa_bounds.json); [MDFA carry-only offsets](util/mdfa_offset.md), [generator](util/mdfa_offset.py), [checks](util/data/mdfa_offset.json); [refined carry and threshold terminals](util/mdfa_terminals.md), [generator](util/mdfa_terminals.py), [checks](util/data/mdfa_terminals.json); [Stockmeyer-opened MDFA columns for SUM](util/sum_columns.md), [generator](util/sum_columns.py), [checks](util/data/sum_columns.json). Literature novelty is not claimed.
 
 * [AOX] AOX constructions and searches: [util/aox.py](util/aox.py), [util/aox_chain.py](util/aox_chain.py). Literature novelty is not claimed.
 

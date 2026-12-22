@@ -22,7 +22,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import b2_lower_bounds as b2l  # noqa: E402
 import threshold_lower_bounds as u2l  # noqa: E402
-from mdfa_bounds import leading_ten, sum_bound  # noqa: E402
+from mdfa_bounds import leading_ten  # noqa: E402
+from sum_columns import sum_bound  # noqa: E402
 from mdfa_terminals import majority_bound as majority_b2_bound  # noqa: E402
 from uniform_bounds import exact2_b2_bound, exact2_bound  # noqa: E402
 from uniform_collision import family_bound  # noqa: E402

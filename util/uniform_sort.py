@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 from exact import check_rows
-from mdfa_bounds import build_sum as mdfa_sum,sum_bound
+from sum_columns import build_sum as mdfa_sum,sum_bound
 from partial_sum import high_sum,high_sum_bound
 from spec import spec
 from store import REPO,best_circuit,best_size,save
@@ -73,10 +73,10 @@ def main():
     previous=json.loads(target.read_text()).get('improvements',[]) if target.exists() else []
     report=dict(proof='util/uniform_sort.md',literature_novelty_established=False,
         decoder='2n-m-popcount(n),m=bit_length(n),domain0..n',
-        b2='6n+floor(n/2)-3m-3popcount(n)-e',u2='9n-5m-4popcount(n)',
+        b2='6n+floor(n/2)-3m-3popcount(n)-d10',u2='9n-5m-4popcount(n)',
         script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         dependency_sha256={name:hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
-                           for name in ('mdfa_bounds.py','partial_sum.py')},
+                           for name in ('sum_columns.py','partial_sum.py')},
         samples=[],decoder_checks=[],improvements=[])
     for n in list(range(1,257))+[511,512,1023,1024]:
         decoder=build_decoder(n)

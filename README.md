@@ -51,7 +51,7 @@ in [Plots](#plots) do not predict exact optimal complexities.
 
 | function | basis | lower bound | upper bound |
 |---|---|---|---|
-| $`\mathrm{SUM}`$ | b2 | $`2.5n+\Omega(\log n)`$ [St77, Se26] | $`4n+\lfloor n/2\rfloor-2m-2p-e`$ (MDFA column accounting [Uniform]) |
+| $`\mathrm{SUM}`$ | b2 | $`2.5n+\Omega(\log n)`$ [St77, Se26] | $`4n+\lfloor n/2\rfloor-2m-2p-d_{10}`$ (MDFA columns, odd columns opened by Stockmeyer [Uniform]) |
 |  | u2 | $`4n-5`$ for $`n\ge2`$ (vector gate elimination [Lower]) | $`7n-4m-3p`$ (FA/HA construction) |
 | $`\mathrm{MAJ}`$ | b2 | $`2.5n-O(1)`$ [St77] | $`4n+\lfloor n/2\rfloor-2m-3p-v+1+[p=1]-2e`$ (refined MDFA terminals [Uniform]) |
 |  | u2 | $`3n-6-[n\text{ even}]`$ for $`n\ge3`$ [ThresholdLower] | $`7n-3m-7p-3v+3`$ (carry-only offset construction [Uniform]) |
@@ -59,7 +59,7 @@ in [Plots](#plots) do not predict exact optimal complexities.
 |  | u2 | $`4n-O(1)`$ [Zw91] | $`(11n-26+[n\text{ odd}])/2`$ for $`n\ge7`$ [Uniform]; leading bound [KKY09] |
 | $`\mathrm{MOD_4}`$ | b2 | $`2.5n-O(1)`$ [St77] | $`\lfloor5n/2\rfloor-3-[4\mid n]`$ for $`n\ge5`$ [Uniform]; leading bound [St77] |
 |  | u2 | $`4n-O(1)`$ [Zw91] | $`5n-8-[n\text{ odd}]`$ for $`n\ge7`$ [Uniform]; leading bound [Zw91] |
-| $`\mathrm{SORT}`$ | b2 | $`3n-2`$ for $`n\ge4`$ [B2Lower] | $`6n+\lfloor n/2\rfloor-3m-3p-e`$ for $`n\ge2`$ (bounded binary-to-unary decoder [Uniform]) |
+| $`\mathrm{SORT}`$ | b2 | $`3n-2`$ for $`n\ge4`$ [B2Lower] | $`6n+\lfloor n/2\rfloor-3m-3p-d_{10}`$ for $`n\ge2`$ (bounded binary-to-unary decoder [Uniform]) |
 |  | u2 | $`4n-6`$ for $`n\ge2`$ (vector gate elimination [Lower]) | $`9n-5m-4p`$ for $`n\ge2`$ (bounded binary-to-unary decoder [Uniform]) |
 | $`\mathrm{THR_2}`$ | b2 | $`2n-1`$ for $`n\ge4`$ [B2Lower] | $`2n+\sqrt{2n}+3\,2^{-1/3}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped [KPS26] construction |
 |  | u2 | $`2n-1`$ for $`n\ge4`$, by basis inclusion [B2Lower] | $`2n+\sqrt{2n}+3\,2^{-1/3}n^{1/3}+O(n^{5/18})`$ [Uniform], bootstrapped [KPS26] construction |
@@ -86,7 +86,9 @@ Notes.
   counts the trailing zero bits of its comparison threshold, and
   $`v=\nu_2(n)`$ counts the trailing zero bits of n itself.
   In the B2 SUM and MAJ bounds, $`e=1`$ when the first two binary digits
-  of n are 10, and $`e=0`$ otherwise.
+  of n are 10, and $`e=0`$ otherwise. In the B2 SUM and SORT bounds,
+  $`d_{10}\ge e`$ is the number of occurrences of the digits 10 in the
+  binary representation of n (for example, $`d_{10}=3`$ for $`n=42=101010_2`$).
   [GKL25] proves $`4.5n - 2m`$ more generally, for adding $`n`$ bits of arbitrary
   weights into $`m`$ **nonconstant** output bits; identically zero positions
   are excluded.  [DKKY10] proves $`4.5n + o(n)`$ for every
@@ -94,6 +96,14 @@ Notes.
   [KKY09]).
   For equally weighted inputs, counting the known MDFA/Stockmeyer blocks
   more closely gives $`4n+\lfloor n/2\rfloor-2m-2p-e`$ for SUM [Uniform].
+  A column with an odd number of at least three tokens and no ordinary bit
+  can be opened with a one-gate Stockmeyer block (z=0) instead of being
+  closed with a four-gate one; its first MDFA then costs 8 rather than 6
+  gates, a net saving of one. Such columns correspond to the occurrences of
+  10 in the binary form of n below the leading pair, which gives
+  $`4n+\lfloor n/2\rfloor-2m-2p-d_{10}`$ [Uniform]. This equals every stored
+  SUM/B2 size for $`2\le n\le63`$ and $`n=127`$, and improved 21 of them
+  (see [sum_columns.md](util/sum_columns.md)).
   Omitting its unused low outputs gives the MAJ/B2 bound
   $`4n+\lfloor n/2\rfloor-m-2p-2z-e-1`$ for $`n\ge3`$.
   A carry-only MDFA offset construction also gives
@@ -140,7 +150,7 @@ Notes.
   OR the highest word bit into every lower bit for the lower thresholds;
   AND it into the relevant lower bits for the upper thresholds and
   recurse. Together with SUM this proves the displayed SORT bounds
-  $`6n+\lfloor n/2\rfloor-3m-3p-e`$ over B2 and $`9n-5m-4p`$ over U2,
+  $`6n+\lfloor n/2\rfloor-3m-3p-d_{10}`$ over B2 and $`9n-5m-4p`$ over U2,
   for every $`n\ge2`$. The leading coefficients 6.5 and 9 are unchanged;
   the former positive square-root remainder is replaced by logarithmic
   savings. The induction, generator and exact verification are in
@@ -341,7 +351,7 @@ References.
 * [St77] L. J. Stockmeyer. On the combinational complexity of certain symmetric Boolean functions. *Math. Systems Theory* 10:323–336, 1977. [doi:10.1007/BF01683282](https://doi.org/10.1007/BF01683282)
 * [Zw91] U. Zwick. A 4n lower bound on the combinational complexity of certain symmetric Boolean functions over the basis of unate dyadic Boolean functions. *SIAM J. Comput.* 20(3):499–505, 1991. [doi:10.1137/0220032](https://doi.org/10.1137/0220032)
 
-* [Uniform] Uniform constructions and proofs: [util/uniform_bounds.md](util/uniform_bounds.md), [generator](util/uniform_bounds.py), [checked block certificates](util/data/uniform_bounds.json); [sharper multipartite remainders](util/uniform_multipartite.md), [generator](util/uniform_multipartite.py), [checks](util/data/uniform_multipartite.json); [partial sums and majority](util/partial_sum.md), [generator](util/partial_sum.py), [checks](util/data/partial_sum.json); [MDFA popcount and unused-output savings](util/mdfa_bounds.md), [generator](util/mdfa_bounds.py), [checks](util/data/mdfa_bounds.json); [MDFA carry-only offsets](util/mdfa_offset.md), [generator](util/mdfa_offset.py), [checks](util/data/mdfa_offset.json); [refined carry and threshold terminals](util/mdfa_terminals.md), [generator](util/mdfa_terminals.py), [checks](util/data/mdfa_terminals.json). Literature novelty is not claimed.
+* [Uniform] Uniform constructions and proofs: [util/uniform_bounds.md](util/uniform_bounds.md), [generator](util/uniform_bounds.py), [checked block certificates](util/data/uniform_bounds.json); [sharper multipartite remainders](util/uniform_multipartite.md), [generator](util/uniform_multipartite.py), [checks](util/data/uniform_multipartite.json); [partial sums and majority](util/partial_sum.md), [generator](util/partial_sum.py), [checks](util/data/partial_sum.json); [MDFA popcount and unused-output savings](util/mdfa_bounds.md), [generator](util/mdfa_bounds.py), [checks](util/data/mdfa_bounds.json); [MDFA carry-only offsets](util/mdfa_offset.md), [generator](util/mdfa_offset.py), [checks](util/data/mdfa_offset.json); [refined carry and threshold terminals](util/mdfa_terminals.md), [generator](util/mdfa_terminals.py), [checks](util/data/mdfa_terminals.json); [Stockmeyer-opened MDFA columns for SUM](util/sum_columns.md), [generator](util/sum_columns.py), [checks](util/data/sum_columns.json). Literature novelty is not claimed.
 
 * [AOX] AOX constructions and searches: [util/aox.py](util/aox.py), [util/aox_chain.py](util/aox_chain.py). Literature novelty is not claimed.
 
@@ -522,47 +532,47 @@ The MOD3/B2 entries for residue 0 at n = 5 and n = 6 are exact by Knuth [Kn15] (
 | 18 | 61 / 86 | 48 / 86 | 42 / 82 | 93 / 122 | 65 / 100 | 44 / 45 | 54 / 55 | 62 / 75 | 54 / 57 | 59 / 79 | 43 / 67 |
 | 19 | 64 / 93 | 52 / 92 | 44 / 86 | 98 / 127 | 68 / 104 | 46 / 47 | 57 / 58 | 65 / 80 | 57 / 60 | 64 / 84 | 46 / 72 |
 | 20 | 71 / 100 | 55 / 97 | 46 / 92 | 107 / 143 | 74 / 114 | 49 / 49 | 61 / 61 | 70 / 85 | 61 / 63 | 66 / 89 | 48 / 75 |
-| 21 | 73 / 108 | 57 / 103 | 49 / 96 | 111 / 148 | 77 / 118 | 51 / 51 | 64 / 64 | 73 / 90 | 64 / 66 | 70 / 94 | 51 / 80 |
+| 21 | 73 / 108 | 57 / 103 | 49 / 96 | 110 / 148 | 76 / 118 | 51 / 51 | 64 / 64 | 73 / 90 | 64 / 66 | 70 / 94 | 51 / 80 |
 | 22 | 77 / 112 | 61 / 108 | 52 / 102 | 117 / 157 | 81 / 125 | 54 / 54 | 67 / 67 | 75 / 95 | 67 / 69 | 73 / 99 | 53 / 83 |
 | 23 | 80 / 116 | 64 / 114 | 54 / 106 | 121 / 162 | 84 / 129 | 56 / 57 | 70 / 70 | 81 / 100 | 70 / 72 | 78 / 106 | 56 / 88 |
 | 24 | 89 / 126 | 66 / 119 | 56 / 112 | 134 / 178 | 93 / 142 | 58 / 59 | 73 / 73 | 85 / 106 | 73 / 75 | 81 / 109 | 58 / 91 |
 | 25 | 92 / 137 | 70 / 125 | 59 / 116 | 137 / 183 | 95 / 146 | 60 / 61 | 76 / 76 | 88 / 110 | 76 / 78 | 86 / 114 | 61 / 96 |
 | 26 | 97 / 140 | 73 / 130 | 62 / 122 | 143 / 192 | 99 / 153 | 63 / 63 | 79 / 79 | 93 / 115 | 79 / 81 | 89 / 121 | 63 / 99 |
 | 27 | 99 / 145 | 75 / 136 | 64 / 126 | 147 / 197 | 102 / 157 | 65 / 65 | 82 / 82 | 96 / 120 | 82 / 84 | 94 / 126 | 66 / 104 |
-| 28 | 106 / 152 | 79 / 141 | 66 / 132 | 158 / 212 | 110 / 167 | 68 / 68 | 85 / 85 | 100 / 125 | 85 / 87 | 98 / 131 | 68 / 107 |
-| 29 | 108 / 160 | 82 / 147 | 69 / 136 | 161 / 217 | 112 / 171 | 70 / 71 | 88 / 88 | 103 / 130 | 88 / 90 | 101 / 134 | 71 / 112 |
+| 28 | 105 / 152 | 79 / 141 | 66 / 132 | 157 / 212 | 109 / 167 | 68 / 68 | 85 / 85 | 100 / 125 | 85 / 87 | 98 / 131 | 68 / 107 |
+| 29 | 108 / 160 | 82 / 147 | 69 / 136 | 160 / 217 | 111 / 171 | 70 / 71 | 88 / 88 | 103 / 130 | 88 / 90 | 101 / 134 | 71 / 112 |
 | 30 | 112 / 164 | 84 / 152 | 72 / 142 | 167 / 225 | 116 / 178 | 72 / 73 | 91 / 91 | 108 / 135 | 91 / 93 | 106 / 141 | 73 / 115 |
 | 31 | 115 / 168 | 88 / 158 | 74 / 146 | 171 / 231 | 119 / 182 | 74 / 75 | 94 / 94 | 111 / 139 | 94 / 96 | 108 / 144 | 76 / 120 |
 | 32 | 124 / 179 | 91 / 163 | 76 / 152 | 186 / 247 | 129 / 197 | 76 / 77 | 97 / 97 | 115 / 144 | 97 / 99 | 110 / 148 | 78 / 123 |
 | 33 | 127 / 192 | 93 / 169 | 79 / 156 | 189 / 252 | 131 / 201 | 79 / 79 | 100 / 100 | 118 / 148 | 101 / 104 | 115 / 153 | 81 / 128 |
 | 34 | 133 / 197 | 97 / 174 | 82 / 162 | 195 / 261 | 135 / 208 | 82 / 82 | 105 / 105 | 123 / 154 | 105 / 107 | 117 / 157 | 83 / 131 |
 | 35 | 134 / 200 | 100 / 180 | 84 / 166 | 199 / 267 | 138 / 212 | 84 / 85 | 108 / 108 | 126 / 159 | 108 / 110 | 122 / 164 | 86 / 136 |
-| 36 | 141 / 208 | 102 / 185 | 86 / 172 | 209 / 279 | 145 / 222 | 86 / 87 | 111 / 111 | 130 / 164 | 111 / 113 | 125 / 168 | 88 / 139 |
-| 37 | 142 / 215 | 106 / 191 | 89 / 176 | 212 / 285 | 147 / 226 | 88 / 89 | 114 / 114 | 133 / 168 | 113 / 116 | 130 / 173 | 91 / 144 |
+| 36 | 141 / 208 | 102 / 185 | 86 / 172 | 208 / 279 | 144 / 222 | 86 / 87 | 111 / 111 | 130 / 164 | 111 / 113 | 125 / 168 | 88 / 139 |
+| 37 | 142 / 215 | 106 / 191 | 89 / 176 | 211 / 285 | 146 / 226 | 88 / 89 | 114 / 114 | 133 / 168 | 113 / 116 | 130 / 173 | 91 / 144 |
 | 38 | 146 / 216 | 109 / 196 | 92 / 182 | 218 / 293 | 151 / 233 | 90 / 91 | 117 / 117 | 137 / 173 | 117 / 119 | 132 / 177 | 93 / 147 |
 | 39 | 149 / 223 | 111 / 202 | 94 / 186 | 222 / 298 | 154 / 237 | 92 / 93 | 120 / 120 | 140 / 177 | 120 / 122 | 137 / 182 | 96 / 152 |
-| 40 | 157 / 234 | 115 / 207 | 96 / 192 | 235 / 320 | 163 / 250 | 94 / 95 | 123 / 123 | 145 / 182 | 123 / 125 | 143 / 186 | 98 / 155 |
-| 41 | 161 / 244 | 118 / 213 | 99 / 196 | 238 / 325 | 165 / 254 | 96 / 98 | 126 / 126 | 148 / 186 | 126 / 128 | 145 / 191 | 101 / 160 |
-| 42 | 165 / 248 | 120 / 218 | 102 / 202 | 244 / 334 | 169 / 261 | 99 / 101 | 129 / 129 | 152 / 191 | 129 / 131 | 147 / 195 | 103 / 163 |
-| 43 | 168 / 251 | 124 / 224 | 104 / 206 | 248 / 339 | 172 / 265 | 102 / 103 | 131 / 132 | 155 / 195 | 132 / 134 | 152 / 200 | 106 / 168 |
-| 44 | 174 / 259 | 127 / 229 | 106 / 212 | 258 / 352 | 179 / 275 | 104 / 105 | 135 / 135 | 160 / 201 | 135 / 137 | 156 / 205 | 108 / 171 |
-| 45 | 176 / 266 | 129 / 235 | 109 / 216 | 261 / 358 | 181 / 279 | 106 / 107 | 138 / 138 | 163 / 206 | 138 / 140 | 160 / 211 | 111 / 176 |
+| 40 | 157 / 234 | 115 / 207 | 96 / 192 | 234 / 320 | 162 / 250 | 94 / 95 | 123 / 123 | 145 / 182 | 123 / 125 | 143 / 186 | 98 / 155 |
+| 41 | 161 / 244 | 118 / 213 | 99 / 196 | 237 / 325 | 164 / 254 | 96 / 98 | 126 / 126 | 148 / 186 | 126 / 128 | 145 / 191 | 101 / 160 |
+| 42 | 165 / 248 | 120 / 218 | 102 / 202 | 243 / 334 | 168 / 261 | 99 / 101 | 129 / 129 | 152 / 191 | 129 / 131 | 147 / 195 | 103 / 163 |
+| 43 | 168 / 251 | 124 / 224 | 104 / 206 | 247 / 339 | 171 / 265 | 102 / 103 | 131 / 132 | 155 / 195 | 132 / 134 | 152 / 200 | 106 / 168 |
+| 44 | 174 / 259 | 127 / 229 | 106 / 212 | 257 / 352 | 178 / 275 | 104 / 105 | 135 / 135 | 160 / 201 | 135 / 137 | 156 / 205 | 108 / 171 |
+| 45 | 176 / 266 | 129 / 235 | 109 / 216 | 260 / 358 | 180 / 279 | 106 / 107 | 138 / 138 | 163 / 206 | 138 / 140 | 160 / 211 | 111 / 176 |
 | 46 | 180 / 270 | 133 / 240 | 112 / 222 | 267 / 365 | 185 / 286 | 108 / 109 | 141 / 141 | 167 / 211 | 141 / 143 | 162 / 215 | 113 / 179 |
 | 47 | 183 / 274 | 136 / 246 | 114 / 226 | 271 / 371 | 188 / 290 | 110 / 111 | 144 / 144 | 170 / 215 | 144 / 146 | 167 / 219 | 116 / 184 |
-| 48 | 195 / 288 | 138 / 251 | 116 / 232 | 287 / 390 | 199 / 306 | 112 / 113 | 147 / 147 | 174 / 220 | 147 / 149 | 172 / 223 | 118 / 187 |
+| 48 | 194 / 288 | 138 / 251 | 116 / 232 | 287 / 390 | 199 / 306 | 112 / 113 | 147 / 147 | 174 / 220 | 147 / 149 | 172 / 223 | 118 / 187 |
 | 49 | 200 / 302 | 142 / 257 | 119 / 236 | 290 / 396 | 201 / 310 | 114 / 116 | 150 / 150 | 177 / 224 | 150 / 152 | 176 / 228 | 121 / 192 |
-| 50 | 203 / 307 | 145 / 262 | 122 / 242 | 297 / 406 | 206 / 317 | 116 / 119 | 153 / 153 | 181 / 229 | 153 / 155 | 178 / 233 | 123 / 195 |
-| 51 | 205 / 311 | 147 / 268 | 124 / 246 | 301 / 410 | 209 / 321 | 119 / 121 | 156 / 156 | 184 / 233 | 156 / 158 | 183 / 238 | 126 / 200 |
-| 52 | 212 / 318 | 151 / 273 | 126 / 252 | 311 / 422 | 216 / 331 | 122 / 123 | 159 / 159 | 189 / 238 | 159 / 161 | 186 / 242 | 128 / 203 |
-| 53 | 215 / 323 | 154 / 279 | 129 / 256 | 313 / 427 | 217 / 335 | 124 / 125 | 162 / 162 | 192 / 242 | 162 / 164 | 190 / 247 | 131 / 208 |
+| 50 | 203 / 307 | 145 / 262 | 122 / 242 | 296 / 406 | 205 / 317 | 116 / 119 | 153 / 153 | 181 / 229 | 153 / 155 | 178 / 233 | 123 / 195 |
+| 51 | 205 / 311 | 147 / 268 | 124 / 246 | 300 / 410 | 208 / 321 | 119 / 121 | 156 / 156 | 184 / 233 | 156 / 158 | 183 / 238 | 126 / 200 |
+| 52 | 212 / 318 | 151 / 273 | 126 / 252 | 309 / 422 | 214 / 331 | 122 / 123 | 159 / 159 | 189 / 238 | 159 / 161 | 186 / 242 | 128 / 203 |
+| 53 | 215 / 323 | 154 / 279 | 129 / 256 | 312 / 427 | 216 / 335 | 124 / 125 | 162 / 162 | 192 / 242 | 162 / 164 | 190 / 247 | 131 / 208 |
 | 54 | 219 / 328 | 156 / 284 | 132 / 262 | 319 / 435 | 221 / 342 | 126 / 127 | 165 / 165 | 196 / 247 | 165 / 167 | 193 / 252 | 133 / 211 |
 | 55 | 221 / 331 | 160 / 290 | 134 / 266 | 323 / 440 | 224 / 346 | 128 / 129 | 168 / 168 | 199 / 251 | 168 / 170 | 197 / 256 | 136 / 216 |
-| 56 | 228 / 343 | 163 / 295 | 136 / 272 | 337 / 460 | 234 / 359 | 130 / 131 | 171 / 171 | 204 / 258 | 171 / 173 | 203 / 262 | 138 / 219 |
-| 57 | 232 / 353 | 165 / 301 | 139 / 276 | 340 / 465 | 236 / 363 | 132 / 133 | 174 / 174 | 207 / 262 | 174 / 176 | 206 / 267 | 141 / 224 |
-| 58 | 237 / 357 | 169 / 306 | 142 / 282 | 346 / 473 | 240 / 370 | 134 / 136 | 177 / 177 | 211 / 267 | 177 / 179 | 210 / 271 | 143 / 227 |
-| 59 | 239 / 361 | 172 / 312 | 144 / 286 | 350 / 478 | 243 / 374 | 136 / 139 | 180 / 180 | 214 / 271 | 180 / 182 | 212 / 274 | 146 / 232 |
-| 60 | 245 / 367 | 174 / 317 | 146 / 292 | 360 / 491 | 250 / 384 | 138 / 141 | 183 / 183 | 218 / 276 | 183 / 185 | 215 / 278 | 148 / 235 |
-| 61 | 248 / 375 | 178 / 323 | 149 / 296 | 363 / 496 | 252 / 388 | 141 / 143 | 186 / 186 | 221 / 280 | 186 / 188 | 221 / 283 | 151 / 240 |
+| 56 | 228 / 343 | 163 / 295 | 136 / 272 | 336 / 460 | 233 / 359 | 130 / 131 | 171 / 171 | 204 / 258 | 171 / 173 | 203 / 262 | 138 / 219 |
+| 57 | 232 / 353 | 165 / 301 | 139 / 276 | 339 / 465 | 235 / 363 | 132 / 133 | 174 / 174 | 207 / 262 | 174 / 176 | 206 / 267 | 141 / 224 |
+| 58 | 237 / 357 | 169 / 306 | 142 / 282 | 345 / 473 | 239 / 370 | 134 / 136 | 177 / 177 | 211 / 267 | 177 / 179 | 210 / 271 | 143 / 227 |
+| 59 | 239 / 361 | 172 / 312 | 144 / 286 | 349 / 478 | 242 / 374 | 136 / 139 | 180 / 180 | 214 / 271 | 180 / 182 | 212 / 274 | 146 / 232 |
+| 60 | 244 / 367 | 174 / 317 | 146 / 292 | 359 / 491 | 249 / 384 | 138 / 141 | 183 / 183 | 218 / 276 | 183 / 185 | 215 / 278 | 148 / 235 |
+| 61 | 248 / 375 | 178 / 323 | 149 / 296 | 362 / 496 | 251 / 388 | 141 / 143 | 186 / 186 | 221 / 280 | 186 / 188 | 221 / 283 | 151 / 240 |
 | 62 | 251 / 379 | 181 / 328 | 152 / 302 | 369 / 505 | 256 / 395 | 144 / 145 | 189 / 189 | 225 / 284 | 189 / 191 | 222 / 287 | 153 / 243 |
 | 63 | 254 / 382 | 183 / 334 | 154 / 306 | 373 / 510 | 259 / 399 | 146 / 147 | 192 / 192 | 228 / 289 | 192 / 194 | 227 / 291 | 156 / 248 |
 
