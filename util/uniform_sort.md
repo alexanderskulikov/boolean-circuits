@@ -1,11 +1,12 @@
 # Sorting with a bounded binary-to-unary decoder
 
-Put m=bit_length(n)=ceil(log2(n+1)), p=popcount(n), and let e indicate
-that the first two binary digits of n are10. For every n>=2,
+Put m=bit_length(n)=ceil(log2(n+1)), p=popcount(n), let e indicate
+that the first two binary digits of n are10, and let d10>=e be the number
+of occurrences of the digits 10 in binary n. For every n>=2,
 
 $$
 \begin{aligned}
-C_{B2}(\mathrm{SORT}_n)&\le6n+\lfloor n/2\rfloor-3m-3p-e,\\
+C_{B2}(\mathrm{SORT}_n)&\le6n+\lfloor n/2\rfloor-3m-3p-d_{10},\\
 C_{U2}(\mathrm{SORT}_n)&\le9n-5m-4p.
 \end{aligned}
 $$
@@ -68,8 +69,10 @@ the upper recursive branch.
 
 ## Composing with known summation circuits
 
-The MDFA construction in [mdfa_bounds.md](mdfa_bounds.md) computes SUM_n
-within4n+floor(n/2)-2m-2p-e B2 gates. Adding D(n) proves the B2 sorting
+The MDFA construction of [sum_columns.md](sum_columns.md) (the MDFA
+columns of [mdfa_bounds.md](mdfa_bounds.md), with odd columns opened by
+a Stockmeyer block) computes SUM_n within 4n+floor(n/2)-2m-2p-d10 B2
+gates, where d10 counts the occurrences of 10 in binary n. Adding D(n) proves the B2 sorting
 bound above. Full and half adders compute SUM_n within7n-4m-3p U2 gates,
 as proved in [partial_sum.md](partial_sum.md). Adding the same AND/OR
 decoder proves the U2 bound. Reverse the threshold output list to match
@@ -77,7 +80,7 @@ the repository's ascending sorted-output convention.
 
 The formerly observed finite-range inequality SORT/B2<=6.5n-11 now also
 holds for all n>=2. At n=2 use the two-gate comparator. For n>=3,
-3m+3p+e>=12: if p>=2, m>=2; otherwise n is a power of two at least4,
+3m+3p+d10>=3m+3p+e>=12: if p>=2, m>=2; otherwise n is a power of two at least4,
 so m>=3 and e=1. Our bound is therefore at most floor(6.5n)-12 there.
 This consequence uses integer inequalities and an explicit base case,
 not an extrapolation from the database.

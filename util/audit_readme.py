@@ -19,7 +19,7 @@ from threshold_lower_bounds import exact_lower, majority_lower, threshold_lower
 from b2_lower_bounds import (exact_lower as b2_exact_lower,
                              threshold_lower as b2_threshold_lower,
                              sort_lower as b2_sort_lower)
-from mdfa_bounds import sum_bound as mdfa_sum_bound
+from sum_columns import sum_bound as mdfa_sum_bound
 from mdfa_terminals import majority_bound as mdfa_majority_bound
 from uniform_sort import sort_bound
 from partial_sum import majority_bound
@@ -78,7 +78,7 @@ def main():
     report['uniform_bounds'] = {'proof': 'util/uniform_bounds.md',
                                 'periodic_families_rechecked': list(uniform['periodic'])}
     additional=[]
-    for stem in ('uniform_multipartite','partial_sum','mdfa_bounds','mdfa_offset','mdfa_terminals','uniform_sort','uniform_collision','uniform_collision_four','multipartite_expansion','uniform_collision_prefix','lower_bounds','threshold_lower_bounds','b2_lower_bounds'):
+    for stem in ('uniform_multipartite','partial_sum','mdfa_bounds','mdfa_offset','mdfa_terminals','sum_columns','uniform_sort','uniform_collision','uniform_collision_four','multipartite_expansion','uniform_collision_prefix','lower_bounds','threshold_lower_bounds','b2_lower_bounds'):
         evidence=json.loads((root/'util/data'/('%s.json' % stem)).read_text())
         assert evidence['script_sha256']==hashlib.sha256(
             (root/'util'/('%s.py' % stem)).read_bytes()).hexdigest()

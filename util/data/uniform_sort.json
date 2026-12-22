@@ -31,9 +31,9 @@
     {
       "basis": "b2",
       "n": 50,
-      "size": 297,
+      "size": 296,
       "bound": 298,
-      "file": "sort_b2_n50_size297.bench",
+      "file": "sort_b2_n50_size296.bench",
       "check": "bdd",
       "construction": "stored verified SUM + bounded binary-to-unary decoder"
     },
@@ -1775,8 +1775,8 @@
     {
       "basis": "b2",
       "n": 21,
-      "old_size": 112,
-      "size": 111
+      "old_size": 111,
+      "size": 110
     },
     {
       "basis": "b2",
@@ -1804,9 +1804,15 @@
     },
     {
       "basis": "b2",
+      "n": 28,
+      "old_size": 158,
+      "size": 157
+    },
+    {
+      "basis": "b2",
       "n": 29,
-      "old_size": 162,
-      "size": 161
+      "old_size": 161,
+      "size": 160
     },
     {
       "basis": "b2",
@@ -1835,14 +1841,14 @@
     {
       "basis": "b2",
       "n": 36,
-      "old_size": 212,
-      "size": 209
+      "old_size": 209,
+      "size": 208
     },
     {
       "basis": "b2",
       "n": 37,
-      "old_size": 218,
-      "size": 212
+      "old_size": 212,
+      "size": 211
     },
     {
       "basis": "b2",
@@ -1859,38 +1865,38 @@
     {
       "basis": "b2",
       "n": 40,
-      "old_size": 241,
-      "size": 235
+      "old_size": 235,
+      "size": 234
     },
     {
       "basis": "b2",
       "n": 41,
-      "old_size": 244,
-      "size": 238
+      "old_size": 238,
+      "size": 237
     },
     {
       "basis": "b2",
       "n": 42,
-      "old_size": 250,
-      "size": 244
+      "old_size": 244,
+      "size": 243
     },
     {
       "basis": "b2",
       "n": 43,
-      "old_size": 255,
-      "size": 248
+      "old_size": 248,
+      "size": 247
     },
     {
       "basis": "b2",
       "n": 44,
-      "old_size": 262,
-      "size": 258
+      "old_size": 258,
+      "size": 257
     },
     {
       "basis": "b2",
       "n": 45,
-      "old_size": 267,
-      "size": 261
+      "old_size": 261,
+      "size": 260
     },
     {
       "basis": "b2",
@@ -1919,26 +1925,26 @@
     {
       "basis": "b2",
       "n": 50,
-      "old_size": 307,
-      "size": 297
+      "old_size": 297,
+      "size": 296
     },
     {
       "basis": "b2",
       "n": 51,
-      "old_size": 311,
-      "size": 301
+      "old_size": 301,
+      "size": 300
     },
     {
       "basis": "b2",
       "n": 52,
-      "old_size": 319,
-      "size": 311
+      "old_size": 311,
+      "size": 309
     },
     {
       "basis": "b2",
       "n": 53,
-      "old_size": 321,
-      "size": 313
+      "old_size": 313,
+      "size": 312
     },
     {
       "basis": "b2",
@@ -1955,38 +1961,38 @@
     {
       "basis": "b2",
       "n": 56,
-      "old_size": 341,
-      "size": 337
+      "old_size": 337,
+      "size": 336
     },
     {
       "basis": "b2",
       "n": 57,
-      "old_size": 344,
-      "size": 340
+      "old_size": 340,
+      "size": 339
     },
     {
       "basis": "b2",
       "n": 58,
-      "old_size": 349,
-      "size": 346
+      "old_size": 346,
+      "size": 345
     },
     {
       "basis": "b2",
       "n": 59,
-      "old_size": 353,
-      "size": 350
+      "old_size": 350,
+      "size": 349
     },
     {
       "basis": "b2",
       "n": 60,
-      "old_size": 361,
-      "size": 360
+      "old_size": 360,
+      "size": 359
     },
     {
       "basis": "b2",
       "n": 61,
-      "old_size": 364,
-      "size": 363
+      "old_size": 363,
+      "size": 362
     }
   ]
 }
