@@ -2,11 +2,11 @@
   "proof": "util/uniform_sort.md",
   "literature_novelty_established": false,
   "decoder": "2n-m-popcount(n),m=bit_length(n),domain0..n",
-  "b2": "6n+floor(n/2)-3m-3popcount(n)-e",
+  "b2": "6n+floor(n/2)-3m-3popcount(n)-d10",
   "u2": "9n-5m-4popcount(n)",
-  "script_sha256": "90fd886f0ff35a8837f80a26978f548578fb50b7b5fc7beab053afcf4d53b4c4",
+  "script_sha256": "d75ec8f186f4748c629bc2b425eb15fa3fbb09399a22997d9110fce72c82da00",
   "dependency_sha256": {
-    "mdfa_bounds.py": "ec7b4e9451e9d0c986556dc3a142e5bd6acc5dd74db8c001e59b2092b3854047",
+    "sum_columns.py": "e30c388559a3146889e785f8bb5d7bc43cb66f1cdd69ffc86851e6e8b5f1552b",
     "partial_sum.py": "22549b98bc73da76f31926dc9c26ff58d273a080f53ba5777ceab4c4dd775dac"
   },
   "samples": [
@@ -32,10 +32,10 @@
       "basis": "b2",
       "n": 50,
       "size": 296,
-      "bound": 298,
+      "bound": 296,
       "file": "sort_b2_n50_size296.bench",
       "check": "bdd",
-      "construction": "stored verified SUM + bounded binary-to-unary decoder"
+      "construction": "uniform SUM family + bounded binary-to-unary decoder"
     },
     {
       "basis": "b2",
@@ -94,9 +94,9 @@
     {
       "basis": "b2",
       "n": 1000,
-      "size": 6452,
-      "bound": 6452,
-      "file": "sort_b2_n1000_size6452.bench",
+      "size": 6450,
+      "bound": 6450,
+      "file": "sort_b2_n1000_size6450.bench",
       "check": "sampled",
       "construction": "uniform SUM family + bounded binary-to-unary decoder"
     },
@@ -1771,228 +1771,5 @@
       "every_valid_word_checked": true
     }
   ],
-  "improvements": [
-    {
-      "basis": "b2",
-      "n": 21,
-      "old_size": 111,
-      "size": 110
-    },
-    {
-      "basis": "b2",
-      "n": 23,
-      "old_size": 122,
-      "size": 121
-    },
-    {
-      "basis": "b2",
-      "n": 25,
-      "old_size": 138,
-      "size": 137
-    },
-    {
-      "basis": "b2",
-      "n": 26,
-      "old_size": 146,
-      "size": 143
-    },
-    {
-      "basis": "b2",
-      "n": 27,
-      "old_size": 149,
-      "size": 147
-    },
-    {
-      "basis": "b2",
-      "n": 28,
-      "old_size": 158,
-      "size": 157
-    },
-    {
-      "basis": "b2",
-      "n": 29,
-      "old_size": 161,
-      "size": 160
-    },
-    {
-      "basis": "b2",
-      "n": 32,
-      "old_size": 189,
-      "size": 186
-    },
-    {
-      "basis": "b2",
-      "n": 33,
-      "old_size": 193,
-      "size": 189
-    },
-    {
-      "basis": "b2",
-      "n": 34,
-      "old_size": 203,
-      "size": 195
-    },
-    {
-      "basis": "b2",
-      "n": 35,
-      "old_size": 206,
-      "size": 199
-    },
-    {
-      "basis": "b2",
-      "n": 36,
-      "old_size": 209,
-      "size": 208
-    },
-    {
-      "basis": "b2",
-      "n": 37,
-      "old_size": 212,
-      "size": 211
-    },
-    {
-      "basis": "b2",
-      "n": 38,
-      "old_size": 221,
-      "size": 218
-    },
-    {
-      "basis": "b2",
-      "n": 39,
-      "old_size": 228,
-      "size": 222
-    },
-    {
-      "basis": "b2",
-      "n": 40,
-      "old_size": 235,
-      "size": 234
-    },
-    {
-      "basis": "b2",
-      "n": 41,
-      "old_size": 238,
-      "size": 237
-    },
-    {
-      "basis": "b2",
-      "n": 42,
-      "old_size": 244,
-      "size": 243
-    },
-    {
-      "basis": "b2",
-      "n": 43,
-      "old_size": 248,
-      "size": 247
-    },
-    {
-      "basis": "b2",
-      "n": 44,
-      "old_size": 258,
-      "size": 257
-    },
-    {
-      "basis": "b2",
-      "n": 45,
-      "old_size": 261,
-      "size": 260
-    },
-    {
-      "basis": "b2",
-      "n": 46,
-      "old_size": 271,
-      "size": 267
-    },
-    {
-      "basis": "b2",
-      "n": 47,
-      "old_size": 275,
-      "size": 271
-    },
-    {
-      "basis": "b2",
-      "n": 48,
-      "old_size": 298,
-      "size": 287
-    },
-    {
-      "basis": "b2",
-      "n": 49,
-      "old_size": 301,
-      "size": 290
-    },
-    {
-      "basis": "b2",
-      "n": 50,
-      "old_size": 297,
-      "size": 296
-    },
-    {
-      "basis": "b2",
-      "n": 51,
-      "old_size": 301,
-      "size": 300
-    },
-    {
-      "basis": "b2",
-      "n": 52,
-      "old_size": 311,
-      "size": 309
-    },
-    {
-      "basis": "b2",
-      "n": 53,
-      "old_size": 313,
-      "size": 312
-    },
-    {
-      "basis": "b2",
-      "n": 54,
-      "old_size": 326,
-      "size": 319
-    },
-    {
-      "basis": "b2",
-      "n": 55,
-      "old_size": 330,
-      "size": 323
-    },
-    {
-      "basis": "b2",
-      "n": 56,
-      "old_size": 337,
-      "size": 336
-    },
-    {
-      "basis": "b2",
-      "n": 57,
-      "old_size": 340,
-      "size": 339
-    },
-    {
-      "basis": "b2",
-      "n": 58,
-      "old_size": 346,
-      "size": 345
-    },
-    {
-      "basis": "b2",
-      "n": 59,
-      "old_size": 350,
-      "size": 349
-    },
-    {
-      "basis": "b2",
-      "n": 60,
-      "old_size": 360,
-      "size": 359
-    },
-    {
-      "basis": "b2",
-      "n": 61,
-      "old_size": 363,
-      "size": 362
-    }
-  ]
+  "improvements": []
 }
