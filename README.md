@@ -318,6 +318,16 @@ Notes.
   ($`r = 1, 2`$: 13 gates) and at $`n = 7`$ for $`r = 2`$ (15 gates) [CV26]; these
   lower bounds rest on LRAT-checked SAT proofs joined in Lean 4 and are not
   peer reviewed.
+* The last weight-one block of the stored $`\mathrm{SUM}_{63}`$/B2 circuit adds one bit and
+  three encoded pairs, and outputs one sum bit, one carry bit and one encoded
+  carry pair, in 12 gates (the cost of an MDFA plus a Stockmeyer block). As a
+  relation, where any outputs with the right total are allowed, 12 is optimal:
+  no B2 circuit with at most 11 gates satisfies it [WC26]. This rests on 1,983
+  SAT instances whose proofs were checked when they were produced. Most proofs
+  were not kept; 13 retained size-11 proofs (10 kept from the original runs,
+  3 from later replays) were checked again, and the package includes their
+  verification records and one size-zero proof. The work is not peer reviewed
+  and gives no lower bound for $`\mathrm{SUM}`$ itself.
 * For comparison, known lower bounds for general explicit functions include $`3.1n - o(n)`$ over b2 [LY22] (before that, $`(3 + 1/86)n - o(n)`$
   [FGHK16]) and $`5n - o(n)`$ over u2 [IM02] (before that, $`4.5n - o(n)`$
   [LR01]). These functions are not symmetric. The listed bounds give no
@@ -349,6 +359,7 @@ References.
 * [Se20] I. S. Sergeev. On the complexity of monotone circuits for threshold symmetric Boolean functions. *Diskret. Mat.* 32(1):81–109, 2020; *Discrete Math. Appl.* 31(5):345–366, 2021. [doi:10.4213/dm1547](https://doi.org/10.4213/dm1547)
 * [Se26] I. S. Sergeev. Complexity of basic Boolean operators for digital circuit design. 2026. [arXiv:2603.24319](https://arxiv.org/abs/2603.24319)
 * [St77] L. J. Stockmeyer. On the combinational complexity of certain symmetric Boolean functions. *Math. Systems Theory* 10:323–336, 1977. [doi:10.1007/BF01683282](https://doi.org/10.1007/BF01683282)
+* [WC26] Zachary Wilson (Prompt Solutions LLC), with Claude and a local open-weights model. A 12-gate lower bound for a block of the SUM_63 circuit over B2. Reproduction package, 2026. [github.com/kazooie64/circuit-lower-bounds](https://github.com/kazooie64/circuit-lower-bounds)
 * [Zw91] U. Zwick. A 4n lower bound on the combinational complexity of certain symmetric Boolean functions over the basis of unate dyadic Boolean functions. *SIAM J. Comput.* 20(3):499–505, 1991. [doi:10.1137/0220032](https://doi.org/10.1137/0220032)
 
 * [Uniform] Uniform constructions and proofs: [util/uniform_bounds.md](util/uniform_bounds.md), [generator](util/uniform_bounds.py), [checked block certificates](util/data/uniform_bounds.json); [sharper multipartite remainders](util/uniform_multipartite.md), [generator](util/uniform_multipartite.py), [checks](util/data/uniform_multipartite.json); [partial sums and majority](util/partial_sum.md), [generator](util/partial_sum.py), [checks](util/data/partial_sum.json); [MDFA popcount and unused-output savings](util/mdfa_bounds.md), [generator](util/mdfa_bounds.py), [checks](util/data/mdfa_bounds.json); [MDFA carry-only offsets](util/mdfa_offset.md), [generator](util/mdfa_offset.py), [checks](util/data/mdfa_offset.json); [refined carry and threshold terminals](util/mdfa_terminals.md), [generator](util/mdfa_terminals.py), [checks](util/data/mdfa_terminals.json); [Stockmeyer-opened MDFA columns for SUM](util/sum_columns.md), [generator](util/sum_columns.py), [checks](util/data/sum_columns.json). Literature novelty is not claimed.
