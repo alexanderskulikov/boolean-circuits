@@ -5122,3 +5122,6 @@
 2026-12-22 09:41:30 majority b2 n=28 106 -> 105  [best SUM_29 (b2) with 1 inputs fixed to 1, 0 to 0, + exact final function]
 2026-12-22 09:42:58 majority b2 n=48 195 -> 194  [best SUM_57 (b2) with 7 inputs fixed to 1, 2 to 0, + exact final function]
 2026-12-22 09:43:18 majority b2 n=60 245 -> 244  [best SUM_61 (b2) with 1 inputs fixed to 1, 0 to 0, + exact final function]
+2026-12-25 19:25:37 sort u2 n=35 267 -> 266  [eslim (T=120, seed=676090)]
+2026-12-25 19:33:14 majority u2 n=54 328 -> 327  [eslim (T=120, seed=811259)]
+2026-12-25 19:34:42 majority u2 n=40 234 -> 233  [eslim (T=120, seed=198616)]
