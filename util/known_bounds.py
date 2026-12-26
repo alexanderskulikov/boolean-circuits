@@ -7,10 +7,12 @@ c*n - O(1), an explicit weaker bound with a known constant is used:
 * MAJ/B2: Stockmeyer's THR_k bound in the weaker of its two quoted forms
   (Se26 table), 2n + min{k, n-k} - 5 with k = floor(n/2) + 1.
 * SUM/B2: its top output is THR_k for k = 2^(m-1), so the same bound applies.
-* MOD3/B2, MOD4/B2: Schnorr's 2n - 3 (St77's 2.5n - O(1) has no explicit
-  constant in our sources).
 * MOD3/U2, MOD4/U2: Zwick 1991, Theorem 3.3, C >= 4(n - m) - 1 with
   m = max{k+1, l}; MOD3 is in MN_{2,3} (4n - 13), MOD4 in MN_{3,3} (4n - 17).
+
+MOD3/B2 and MOD4/B2 use the exact sizes 3n - 5 - [3 | n] for n >= 3 [KCKG26]
+and floor(5n/2) - 3 - [4 | n] for n >= 5 [Ko26]; for smaller n, Schnorr's
+2n - 3.
 
 Every B2 lower bound is also a U2 lower bound; every U2 upper bound is a
 B2 upper bound. Each function takes the best applicable value.
@@ -47,6 +49,10 @@ def lower_b2(f, n):
     if f == 'majority':
         k = n // 2 + 1
         return max(b2l.threshold_lower(n, k), stockmeyer_threshold(n, k))
+    if f == 'mod3' and n >= 3:
+        return 3 * n - 5 - int(n % 3 == 0)  # exact [KCKG26]
+    if f == 'mod4' and n >= 5:
+        return 5 * n // 2 - 3 - int(n % 4 == 0)  # exact [Ko26]
     if f in ('mod3', 'mod4'):
         # Schnorr's exceptions include NOR: MOD3 at n=2, MOD4 at n=3.
         return 2 * n - 3 if n >= int(f[-1]) else n - 1

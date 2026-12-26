@@ -128,20 +128,260 @@
   "optimal": true,
   "size": 7
  },
+ "mod3 b2 10": {
+  "lower_bound": 25,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 25
+ },
+ "mod3 b2 11": {
+  "lower_bound": 28,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 28
+ },
+ "mod3 b2 12": {
+  "lower_bound": 30,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 30
+ },
+ "mod3 b2 13": {
+  "lower_bound": 34,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 34
+ },
+ "mod3 b2 14": {
+  "lower_bound": 37,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 37
+ },
+ "mod3 b2 15": {
+  "lower_bound": 39,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 39
+ },
+ "mod3 b2 16": {
+  "lower_bound": 43,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 43
+ },
+ "mod3 b2 17": {
+  "lower_bound": 46,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 46
+ },
+ "mod3 b2 18": {
+  "lower_bound": 48,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 48
+ },
+ "mod3 b2 19": {
+  "lower_bound": 52,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 52
+ },
  "mod3 b2 2": {
   "lower_bound": 1,
   "optimal": true,
   "size": 1
+ },
+ "mod3 b2 20": {
+  "lower_bound": 55,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 55
+ },
+ "mod3 b2 21": {
+  "lower_bound": 57,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 57
+ },
+ "mod3 b2 22": {
+  "lower_bound": 61,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 61
+ },
+ "mod3 b2 23": {
+  "lower_bound": 64,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 64
+ },
+ "mod3 b2 24": {
+  "lower_bound": 66,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 66
+ },
+ "mod3 b2 25": {
+  "lower_bound": 70,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 70
+ },
+ "mod3 b2 26": {
+  "lower_bound": 73,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 73
+ },
+ "mod3 b2 27": {
+  "lower_bound": 75,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 75
+ },
+ "mod3 b2 28": {
+  "lower_bound": 79,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 79
+ },
+ "mod3 b2 29": {
+  "lower_bound": 82,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 82
  },
  "mod3 b2 3": {
   "lower_bound": 3,
   "optimal": true,
   "size": 3
  },
+ "mod3 b2 30": {
+  "lower_bound": 84,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 84
+ },
+ "mod3 b2 31": {
+  "lower_bound": 88,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 88
+ },
+ "mod3 b2 32": {
+  "lower_bound": 91,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 91
+ },
+ "mod3 b2 33": {
+  "lower_bound": 93,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 93
+ },
+ "mod3 b2 34": {
+  "lower_bound": 97,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 97
+ },
+ "mod3 b2 35": {
+  "lower_bound": 100,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 100
+ },
+ "mod3 b2 36": {
+  "lower_bound": 102,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 102
+ },
+ "mod3 b2 37": {
+  "lower_bound": 106,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 106
+ },
+ "mod3 b2 38": {
+  "lower_bound": 109,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 109
+ },
+ "mod3 b2 39": {
+  "lower_bound": 111,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 111
+ },
  "mod3 b2 4": {
   "lower_bound": 7,
   "optimal": true,
   "size": 7
+ },
+ "mod3 b2 40": {
+  "lower_bound": 115,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 115
+ },
+ "mod3 b2 41": {
+  "lower_bound": 118,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 118
+ },
+ "mod3 b2 42": {
+  "lower_bound": 120,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 120
+ },
+ "mod3 b2 43": {
+  "lower_bound": 124,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 124
+ },
+ "mod3 b2 44": {
+  "lower_bound": 127,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 127
+ },
+ "mod3 b2 45": {
+  "lower_bound": 129,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 129
+ },
+ "mod3 b2 46": {
+  "lower_bound": 133,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 133
+ },
+ "mod3 b2 47": {
+  "lower_bound": 136,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 136
+ },
+ "mod3 b2 48": {
+  "lower_bound": 138,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 138
+ },
+ "mod3 b2 49": {
+  "lower_bound": 142,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 142
  },
  "mod3 b2 5": {
   "lower_bound": 10,
@@ -149,11 +389,113 @@
   "reference": "Knuth, TAOCP Vol. 4B, §7.2.2.2, answer to exercise 480",
   "size": 10
  },
+ "mod3 b2 50": {
+  "lower_bound": 145,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 145
+ },
+ "mod3 b2 51": {
+  "lower_bound": 147,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 147
+ },
+ "mod3 b2 52": {
+  "lower_bound": 151,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 151
+ },
+ "mod3 b2 53": {
+  "lower_bound": 154,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 154
+ },
+ "mod3 b2 54": {
+  "lower_bound": 156,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 156
+ },
+ "mod3 b2 55": {
+  "lower_bound": 160,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 160
+ },
+ "mod3 b2 56": {
+  "lower_bound": 163,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 163
+ },
+ "mod3 b2 57": {
+  "lower_bound": 165,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 165
+ },
+ "mod3 b2 58": {
+  "lower_bound": 169,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 169
+ },
+ "mod3 b2 59": {
+  "lower_bound": 172,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 172
+ },
  "mod3 b2 6": {
   "lower_bound": 12,
   "optimal": true,
   "reference": "Knuth, TAOCP Vol. 4B, §7.2.2.2, answer to exercise 480",
   "size": 12
+ },
+ "mod3 b2 60": {
+  "lower_bound": 174,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 174
+ },
+ "mod3 b2 61": {
+  "lower_bound": 178,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 178
+ },
+ "mod3 b2 62": {
+  "lower_bound": 181,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 181
+ },
+ "mod3 b2 63": {
+  "lower_bound": 183,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 183
+ },
+ "mod3 b2 7": {
+  "lower_bound": 16,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 16
+ },
+ "mod3 b2 8": {
+  "lower_bound": 19,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 19
+ },
+ "mod3 b2 9": {
+  "lower_bound": 21,
+  "optimal": true,
+  "reference": "Kojevnikov, Chukhin, Kulikov, Golovnev 2026 [KCKG26], Lean 4 theorem KnuthConjecture.knuth",
+  "size": 21
  },
  "mod3 u2 2": {
   "lower_bound": 1,
@@ -170,35 +512,374 @@
   "optimal": false,
   "size": null
  },
+ "mod4 b2 10": {
+  "lower_bound": 22,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 22
+ },
+ "mod4 b2 11": {
+  "lower_bound": 24,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 24
+ },
+ "mod4 b2 12": {
+  "lower_bound": 26,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 26
+ },
+ "mod4 b2 13": {
+  "lower_bound": 29,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 29
+ },
+ "mod4 b2 14": {
+  "lower_bound": 32,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 32
+ },
+ "mod4 b2 15": {
+  "lower_bound": 34,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 34
+ },
+ "mod4 b2 16": {
+  "lower_bound": 36,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 36
+ },
+ "mod4 b2 17": {
+  "lower_bound": 39,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 39
+ },
+ "mod4 b2 18": {
+  "lower_bound": 42,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 42
+ },
+ "mod4 b2 19": {
+  "lower_bound": 44,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 44
+ },
  "mod4 b2 2": {
   "lower_bound": 1,
   "optimal": true,
   "size": 1
+ },
+ "mod4 b2 20": {
+  "lower_bound": 46,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 46
+ },
+ "mod4 b2 21": {
+  "lower_bound": 49,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 49
+ },
+ "mod4 b2 22": {
+  "lower_bound": 52,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 52
+ },
+ "mod4 b2 23": {
+  "lower_bound": 54,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 54
+ },
+ "mod4 b2 24": {
+  "lower_bound": 56,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 56
+ },
+ "mod4 b2 25": {
+  "lower_bound": 59,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 59
+ },
+ "mod4 b2 26": {
+  "lower_bound": 62,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 62
+ },
+ "mod4 b2 27": {
+  "lower_bound": 64,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 64
+ },
+ "mod4 b2 28": {
+  "lower_bound": 66,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 66
+ },
+ "mod4 b2 29": {
+  "lower_bound": 69,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 69
  },
  "mod4 b2 3": {
   "lower_bound": 2,
   "optimal": true,
   "size": 2
  },
+ "mod4 b2 30": {
+  "lower_bound": 72,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 72
+ },
+ "mod4 b2 31": {
+  "lower_bound": 74,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 74
+ },
+ "mod4 b2 32": {
+  "lower_bound": 76,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 76
+ },
+ "mod4 b2 33": {
+  "lower_bound": 79,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 79
+ },
+ "mod4 b2 34": {
+  "lower_bound": 82,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 82
+ },
+ "mod4 b2 35": {
+  "lower_bound": 84,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 84
+ },
+ "mod4 b2 36": {
+  "lower_bound": 86,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 86
+ },
+ "mod4 b2 37": {
+  "lower_bound": 89,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 89
+ },
+ "mod4 b2 38": {
+  "lower_bound": 92,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 92
+ },
+ "mod4 b2 39": {
+  "lower_bound": 94,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 94
+ },
  "mod4 b2 4": {
   "lower_bound": 5,
   "optimal": true,
   "size": 5
  },
+ "mod4 b2 40": {
+  "lower_bound": 96,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 96
+ },
+ "mod4 b2 41": {
+  "lower_bound": 99,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 99
+ },
+ "mod4 b2 42": {
+  "lower_bound": 102,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 102
+ },
+ "mod4 b2 43": {
+  "lower_bound": 104,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 104
+ },
+ "mod4 b2 44": {
+  "lower_bound": 106,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 106
+ },
+ "mod4 b2 45": {
+  "lower_bound": 109,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 109
+ },
+ "mod4 b2 46": {
+  "lower_bound": 112,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 112
+ },
+ "mod4 b2 47": {
+  "lower_bound": 114,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 114
+ },
+ "mod4 b2 48": {
+  "lower_bound": 116,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 116
+ },
+ "mod4 b2 49": {
+  "lower_bound": 119,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 119
+ },
  "mod4 b2 5": {
-  "lower_bound": 7,
-  "optimal": false,
-  "size": 10
+  "lower_bound": 9,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 9
+ },
+ "mod4 b2 50": {
+  "lower_bound": 122,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 122
+ },
+ "mod4 b2 51": {
+  "lower_bound": 124,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 124
+ },
+ "mod4 b2 52": {
+  "lower_bound": 126,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 126
+ },
+ "mod4 b2 53": {
+  "lower_bound": 129,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 129
+ },
+ "mod4 b2 54": {
+  "lower_bound": 132,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 132
+ },
+ "mod4 b2 55": {
+  "lower_bound": 134,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 134
+ },
+ "mod4 b2 56": {
+  "lower_bound": 136,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 136
+ },
+ "mod4 b2 57": {
+  "lower_bound": 139,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 139
+ },
+ "mod4 b2 58": {
+  "lower_bound": 142,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 142
+ },
+ "mod4 b2 59": {
+  "lower_bound": 144,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 144
  },
  "mod4 b2 6": {
-  "lower_bound": 8,
-  "optimal": false,
+  "lower_bound": 12,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
   "size": 12
  },
+ "mod4 b2 60": {
+  "lower_bound": 146,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 146
+ },
+ "mod4 b2 61": {
+  "lower_bound": 149,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 149
+ },
+ "mod4 b2 62": {
+  "lower_bound": 152,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 152
+ },
+ "mod4 b2 63": {
+  "lower_bound": 154,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 154
+ },
  "mod4 b2 7": {
-  "lower_bound": 7,
-  "optimal": false,
+  "lower_bound": 14,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
   "size": 14
+ },
+ "mod4 b2 8": {
+  "lower_bound": 16,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 16
+ },
+ "mod4 b2 9": {
+  "lower_bound": 19,
+  "optimal": true,
+  "reference": "Kojevnikov 2026 [Ko26], Lean 4 theorem Mod4B2.main_theorem",
+  "size": 19
  },
  "mod4 u2 2": {
   "lower_bound": 1,

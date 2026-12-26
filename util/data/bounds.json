@@ -31,9 +31,9 @@
     },
     "mod3": {
       "b2": {
-        "lower": "$2.5n-O(1)$ [St77]",
-        "upper": "$3n-5-[3\\mid n]$ for $n\\ge3$ [KPS22]; conjectured exact [Kn15]",
-        "lower_coefficient": 2.5,
+        "lower": "$3n-5-[3\\mid n]$ for $n\\ge3$ [KCKG26], conjectured by [Kn15]",
+        "upper": "$3n-5-[3\\mid n]$ for $n\\ge3$ [KPS22]",
+        "lower_coefficient": 3,
         "upper_coefficient": 3
       },
       "u2": {
@@ -45,7 +45,7 @@
     },
     "mod4": {
       "b2": {
-        "lower": "$2.5n-O(1)$ [St77]",
+        "lower": "$\\lfloor5n/2\\rfloor-3-[4\\mid n]$ for $n\\ge5$ [Ko26]; leading bound [St77]",
         "upper": "$\\lfloor5n/2\\rfloor-3-[4\\mid n]$ for $n\\ge5$ [Uniform]; leading bound [St77]",
         "lower_coefficient": 2.5,
         "upper_coefficient": 2.5
@@ -160,6 +160,8 @@
     "GKL25": "Primary text, Theorem 1 and Section 2.1: m excludes identically zero output bits.",
     "Zw91": "Author's primary draft, Theorem 3.3 and Section 4. The paper does not establish a general 7n+o(n) upper bound.",
     "KPS22": "Local primary TeX source, MOD3 theorem and fixed-threshold theorem.",
+    "KCKG26": "Primary preprint (doi:10.5281/zenodo.25577356) and its Lean 4 formalization, theorem KnuthConjecture.knuth at release v0.1.0 of github.com/aristk/knuth-conjecture: exact MOD3 size 3n-5-[n+r=0 mod 3] over B2 for n>=3 and every residue r. Added by coauthor A. Kojevnikov; not peer reviewed and not re-checked in this audit.",
+    "Ko26": "Primary preprint (doi:10.5281/zenodo.25651784) and its Lean 4 formalization, theorem Mod4B2.main_theorem at release v0.1.0 of github.com/aristk/mod4b2: exact MOD4 size floor(5n/2)-3-[n=2r mod 4] over B2 for n>=5 and every residue r. Added by the author; not peer reviewed and not re-checked in this audit.",
     "Se26": "Primary arXiv HTML: SUM lower bound and multi-output inequality (8); unary decoding and SORT. The monotone THR2 lower bound must not be transferred to B2/U2.",
     "Se20": "Publisher abstract via Crossref DOI 10.4213/dm1547. Full article unavailable in this audit; threshold statements also quoted in Se26 and KPS22.",
     "KPS26": "Primary arXiv HTML, Theorem 6: monotone THR2 upper bound.",

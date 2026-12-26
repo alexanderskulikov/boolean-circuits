@@ -55,9 +55,9 @@ in [Plots](#plots) do not predict exact optimal complexities.
 |  | u2 | $`4n-5`$ for $`n\ge2`$ (vector gate elimination [Lower]) | $`7n-4m-3p`$ (FA/HA construction) |
 | $`\mathrm{MAJ}`$ | b2 | $`2.5n-O(1)`$ [St77] | $`4n+\lfloor n/2\rfloor-2m-3p-v+1+[p=1]-2e`$ (refined MDFA terminals [Uniform]) |
 |  | u2 | $`3n-6-[n\text{ even}]`$ for $`n\ge3`$ [ThresholdLower] | $`7n-3m-7p-3v+3`$ (carry-only offset construction [Uniform]) |
-| $`\mathrm{MOD_3}`$ | b2 | $`2.5n-O(1)`$ [St77] | $`3n-5-[3\mid n]`$ for $`n\ge3`$ [KPS22]; conjectured exact [Kn15] |
+| $`\mathrm{MOD_3}`$ | b2 | $`3n-5-[3\mid n]`$ for $`n\ge3`$ [KCKG26], conjectured by [Kn15] | $`3n-5-[3\mid n]`$ for $`n\ge3`$ [KPS22] |
 |  | u2 | $`4n-O(1)`$ [Zw91] | $`(11n-26+[n\text{ odd}])/2`$ for $`n\ge7`$ [Uniform]; leading bound [KKY09] |
-| $`\mathrm{MOD_4}`$ | b2 | $`2.5n-O(1)`$ [St77] | $`\lfloor5n/2\rfloor-3-[4\mid n]`$ for $`n\ge5`$ [Uniform]; leading bound [St77] |
+| $`\mathrm{MOD_4}`$ | b2 | $`\lfloor5n/2\rfloor-3-[4\mid n]`$ for $`n\ge5`$ [Ko26]; leading bound [St77] | $`\lfloor5n/2\rfloor-3-[4\mid n]`$ for $`n\ge5`$ [Uniform]; leading bound [St77] |
 |  | u2 | $`4n-O(1)`$ [Zw91] | $`5n-8-[n\text{ odd}]`$ for $`n\ge7`$ [Uniform]; leading bound [Zw91] |
 | $`\mathrm{SORT}`$ | b2 | $`3n-2`$ for $`n\ge4`$ [B2Lower] | $`6n+\lfloor n/2\rfloor-3m-3p-d_{10}`$ for $`n\ge2`$ (bounded binary-to-unary decoder [Uniform]) |
 |  | u2 | $`4n-6`$ for $`n\ge2`$ (vector gate elimination [Lower]) | $`9n-5m-4p`$ for $`n\ge2`$ (bounded binary-to-unary decoder [Uniform]) |
@@ -74,8 +74,9 @@ in [Plots](#plots) do not predict exact optimal complexities.
 | $`\mathrm{AOX}`$ | b2 | $`2n-2`$ for $`n\ge1`$ (gate elimination on AND and XOR [AOX]) | $`\lfloor5n/2\rfloor-2+[n\text{ odd}]`$ for $`n\ge2`$ (adjacent XORs [AOX]) |
 |  | u2 | $`3n-3`$ [Sc76], from the XOR output | $`4n-5+[n\text{ odd}]`$ for $`n\ge2`$ (pairs and (AND, OR, XOR) triples [AOX]) |
 
-These bounds determine the leading coefficient of optimal complexity for
-THR2 in both bases (2) and MOD4 in B2 (2.5). In the other rows a gap remains.
+These bounds determine the optimal complexity of MOD3 and MOD4 in B2
+exactly, for $`n\ge3`$ and $`n\ge5`$ [KCKG26, Ko26], and its leading coefficient
+for THR2 in both bases (2). In the other rows a gap remains.
 An empirical fit to stored circuits cannot close such a gap or supply a
 lower bound, even if it matches every observed size exactly.
 
@@ -313,11 +314,17 @@ Notes.
   `util/chain.py` searches such chains with optimized ends; their observed
   sizes for $`7 \le n \le 63`$ are listed below.
 * Knuth [Kn15] conjectured that $`C(\mathrm{MOD}_n^{3,r}) = 3n - 5 - [(n + r) \equiv 0 \pmod 3]`$
-  for $`n \ge 3`$ and every $`r`$; the circuits here match it for $`r = 0`$ and
-  $`3 \le n \le 63`$. For $`r \ne 0`$ the conjectured value is exact at $`n = 6`$
-  ($`r = 1, 2`$: 13 gates) and at $`n = 7`$ for $`r = 2`$ (15 gates) [CV26]; these
-  lower bounds rest on LRAT-checked SAT proofs joined in Lean 4 and are not
-  peer reviewed.
+  for $`n \ge 3`$ and every $`r`$. [KCKG26] proves it for every $`n \ge 3`$ and
+  every $`r`$, so the circuits here, which match it for $`r = 0`$ and
+  $`3 \le n \le 63`$, are optimal. Earlier, for $`r \ne 0`$ the conjectured value
+  was shown exact at $`n = 6`$ ($`r = 1, 2`$: 13 gates) and at $`n = 7`$ for
+  $`r = 2`$ (15 gates) [CV26]; these lower bounds rest on LRAT-checked SAT
+  proofs joined in Lean 4 and are not peer reviewed.
+* [Ko26] proves $`C(\mathrm{MOD}_n^{4,r}) = \lfloor 5n/2 \rfloor - 3 - [n \equiv 2r \pmod 4]`$
+  for $`n \ge 5`$ and every $`r`$. For $`r = 0`$ this is the [Uniform] upper bound
+  above, so the stored MOD4/B2 circuits for $`5 \le n \le 63`$ are optimal.
+  Both [KCKG26] and [Ko26] are formalized in Lean 4 and use no SAT solver or
+  circuit enumeration; the preprints are not peer reviewed.
 * The last weight-one block of the stored $`\mathrm{SUM}_{63}`$/B2 circuit adds one bit and
   three encoded pairs, and outputs one sum bit, one carry bit and one encoded
   carry pair, in 12 gates (the cost of an MDFA plus a Stockmeyer block). As a
@@ -330,11 +337,13 @@ Notes.
   and gives no lower bound for $`\mathrm{SUM}`$ itself.
 * For comparison, known lower bounds for general explicit functions include $`3.1n - o(n)`$ over b2 [LY22] (before that, $`(3 + 1/86)n - o(n)`$
   [FGHK16]) and $`5n - o(n)`$ over u2 [IM02] (before that, $`4.5n - o(n)`$
-  [LR01]). These functions are not symmetric. The listed bounds give no
-  leading lower coefficient above 2.5 in B2 or 4 in U2 for a **single-output**
+  [LR01]). These functions are not symmetric. Apart from MOD3 in B2
+  (coefficient 3 [KCKG26]), the listed bounds give no leading lower
+  coefficient above 2.5 in B2 or 4 in U2 for a **single-output**
   symmetric function; multi-output operators SUM and SORT are separate.
-* Exact values for small $`n`$ are the **bold** entries of [Sizes](#sizes)
-  (SAT-based exact synthesis or matching lower bounds [B2Lower]). The repeatable numeric and SAT audit is
+* Exact values are the **bold** entries of [Sizes](#sizes) (SAT-based exact
+  synthesis for small $`n`$, or matching lower bounds [B2Lower], [Kn15],
+  [KCKG26], [Ko26]). The repeatable numeric and SAT audit is
   [util/audit_readme.py](util/audit_readme.py); its latest results are in
   [util/data/readme_audit.json](util/data/readme_audit.json).
 
@@ -347,8 +356,10 @@ References.
 * [GKL25] M. Goncharov, A. S. Kulikov, G. Levtsov. Smaller circuits for bit addition. 2025. [arXiv:2509.13966](https://arxiv.org/abs/2509.13966)
 * [IM02] K. Iwama, H. Morizumi. An explicit lower bound of 5n − o(n) for Boolean circuits. *MFCS 2002*, LNCS 2420, 353–364.
 * [KM65] B. M. Kloss, V. A. Malyshev. Complexity bounds for some classes of functions. *Vestnik Moskov. Univ. Ser. 1 Mat. Mekh.* (4):44–51, 1965 (in Russian).
+* [KCKG26] A. Kojevnikov, N. Chukhin, A. S. Kulikov, A. Golovnev. Knuth's conjecture on the gate complexity of MOD 3. Preprint, version 0.1.0, 2026. [doi:10.5281/zenodo.25577356](https://doi.org/10.5281/zenodo.25577356), [hexagon:2612.06711](https://hexagonmath.org/2612.06711v1). Lean 4 proof: [github.com/aristk/knuth-conjecture](https://github.com/aristk/knuth-conjecture)
 * [KKY09] A. Kojevnikov, A. S. Kulikov, G. Yaroslavtsev. Finding efficient circuits using SAT-solvers. *SAT 2009*, LNCS 5584, 32–44. [doi:10.1007/978-3-642-02777-2_5](https://doi.org/10.1007/978-3-642-02777-2_5)
 * [Kn15] D. E. Knuth. *The Art of Computer Programming, Vol. 4, Fascicle 6: Satisfiability.* Addison-Wesley, 2015.
+* [Ko26] A. Kojevnikov. The exact circuit size of modulo-four predicates. Preprint, version 0.1.0, 2026. [doi:10.5281/zenodo.25651784](https://doi.org/10.5281/zenodo.25651784). Lean 4 proof: [github.com/aristk/mod4b2](https://github.com/aristk/mod4b2)
 * [KPS22] A. S. Kulikov, D. Pechenev, N. Slezkin. SAT-based circuit local improvement. *MFCS 2022*, LIPIcs 241, 67:1–67:15. [arXiv:2102.12579](https://arxiv.org/abs/2102.12579)
 * [KPS26] A. Krapivin, B. Przybocki, B. Subercaseaux. Near-Optimal Encodings of Cardinality Constraints. 2026. [arXiv:2603.28954](https://arxiv.org/abs/2603.28954), Theorem 6.
 * [LR01] O. Lachish, R. Raz. Explicit lower bound of 4.5n − o(n) for Boolean circuits. *STOC 2001*, 399–408.
@@ -392,9 +403,10 @@ points are the explicit lower and upper bounds from
 [util/known_bounds.py](util/known_bounds.py). Where only $`cn-O(1)`$ is
 known, the plots use a weaker bound with an explicit constant: for MAJ/B2
 and SUM/B2 (its top output is $`\mathrm{THR}_{2^{m-1}}`$) Stockmeyer's
-$`2n+\min\{k,n-k\}-5`$ as quoted in [Se26]; for MOD3/B2 and MOD4/B2 the
-bound $`2n-3`$ [Sc74]; for MOD3/U2 and MOD4/U2 Theorem 3.3 of [Zw91],
-$`4n-13`$ and $`4n-17`$. Asymptotic upper bounds are drawn by their integer
+$`2n+\min\{k,n-k\}-5`$ as quoted in [Se26]; for MOD3/U2 and MOD4/U2 Theorem 3.3 of [Zw91],
+$`4n-13`$ and $`4n-17`$. For MOD3/B2 and MOD4/B2 the lower points are the
+exact sizes for $`n\ge3`$ and $`n\ge5`$ [KCKG26, Ko26], and Schnorr's $`2n-3`$
+[Sc74] below that. Asymptotic upper bounds are drawn by their integer
 recurrences. Every B2 lower bound is drawn for U2 too, and every U2 upper
 bound for B2, whichever is better. Neither an exact fit nor an
 estimated coefficient establishes an exact complexity or its asymptotic
@@ -434,7 +446,7 @@ redraws plots and recomputes these data.
 |---|---|---:|---:|---:|
 | majority | B2 | 2.5 | 4.5 | 4.5 |
 |  | U2 | 3 | 7 | 7 |
-| mod3 | B2 | 2.5 | 3 | 3 |
+| mod3 | B2 | 3 | 3 | 3 |
 |  | U2 | 4 | 5.5 | 5.5 |
 | mod4 | B2 | 2.5 | 2.5 | 2.5 |
 |  | U2 | 4 | 5 | 5 |
@@ -470,11 +482,12 @@ Several sequences have exact descriptions **on the observed range**:
 Both AOX formulas are the constructions of [Known bounds](#known-bounds), so they
 hold for every $`n\ge2`$. The SUM formula is a constructive upper bound for every $`n`$; it does not
 prove that coefficient 7 is optimal. The MOD3/B2 formula has a proof as an
-upper bound and Knuth's conjecture as an equality. The MOD3/U2 and both
+upper bound [KPS22] and is optimal for $`n\ge3`$ [KCKG26]. The MOD3/U2 and both
 MOD4 formulas are constructive upper bounds over
 the entire corresponding range $`n\ge7`$ or $`n\ge5`$: [Uniform] verifies a
 short initial chain in each residue and an insertable cycle, proving the
-extension to every larger $`n`$. This does not prove optimality.
+extension to every larger $`n`$. This does not prove optimality; for MOD4/B2
+optimality for $`n\ge5`$ is proved in [Ko26].
 
 The former finite-range pattern MAJ/B2 $`\le4.5n-2m-4`$ now has a proof
 for every $`n\ge2`$ from the refined MDFA terminals above, with the stronger
@@ -521,71 +534,72 @@ with the specification.
 Each cell is `b2 / u2`. **Bold**: proven optimal by exact SAT-based
 synthesis or by a matching proved lower bound [B2Lower].
 The MOD3/B2 entries for residue 0 at n = 5 and n = 6 are exact by Knuth [Kn15] (answer to exercise 480, §7.2.2.2 of Vol. 4B; see also [KPS22]).
+All MOD3/B2 entries for n ≥ 3 and all MOD4/B2 entries for n ≥ 5 are exact by [KCKG26] and [Ko26].
 
 | n | majority | mod3 | mod4 | sort | sum | threshold2 | threshold3 | threshold4 | exact2 | exact3 | aox |
 |---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | 2 | **1** / **1** | **1** / **1** | **1** / **1** | **2** / **2** | **2** / **3** | **1** / **1** | – / – | – / – | **1** / **1** | – / – | **3** / **3** |
 | 3 | **4** / **4** | **3** / **5** | **2** / **2** | **6** / **6** | **5** / **7** | **4** / **4** | **2** / **2** | – / – | **4** / **6** | **2** / **2** | **6** / **8** |
 | 4 | **7** / **7** | **7** / 10 | **5** / **7** | **10** / **10** | 9 / 13 | **7** / **7** | **7** / **7** | **3** / **3** | **6** / 9 | **7** / 9 | **8** / 11 |
-| 5 | **9** / 10 | **10** / 15 | 9 / 14 | 15 / 18 | 11 / 17 | 10 / 10 | **9** / 10 | 10 / 10 | **9** / 14 | **9** / 14 | 11 / 16 |
-| 6 | 13 / 15 | **12** / 21 | 12 / 20 | 21 / 24 | 16 / 24 | 13 / 13 | 13 / 15 | 13 / 15 | 13 / 17 | **11** / 19 | 13 / 19 |
-| 7 | 16 / 20 | 16 / 26 | 14 / 26 | 27 / 32 | 19 / 28 | 16 / 16 | 17 / 18 | 16 / 20 | 17 / 20 | 16 / 24 | 16 / 24 |
-| 8 | 21 / 25 | 19 / 31 | 16 / 32 | 33 / 38 | 25 / 37 | 19 / 19 | 21 / 21 | 21 / 25 | 20 / 23 | 20 / 29 | 18 / 27 |
-| 9 | 23 / 30 | 21 / 37 | 19 / 36 | 37 / 46 | 27 / 41 | 21 / 21 | 24 / 24 | 24 / 30 | 23 / 28 | 24 / 34 | 21 / 32 |
-| 10 | 28 / 35 | 25 / 42 | 22 / 42 | 43 / 58 | 31 / 48 | 24 / 24 | 28 / 29 | 29 / 35 | 28 / 31 | 27 / 39 | 23 / 35 |
-| 11 | 31 / 42 | 28 / 48 | 24 / 46 | 49 / 63 | 34 / 52 | 27 / 27 | 31 / 32 | 32 / 40 | 30 / 34 | 32 / 44 | 26 / 40 |
-| 12 | 38 / 49 | 30 / 53 | 26 / 52 | 56 / 73 | 41 / 62 | 29 / 29 | 34 / 35 | 37 / 45 | 34 / 37 | 35 / 49 | 28 / 43 |
-| 13 | 39 / 54 | 34 / 59 | 29 / 56 | 62 / 78 | 43 / 66 | 32 / 32 | 38 / 38 | 39 / 50 | 38 / 40 | 40 / 54 | 31 / 48 |
-| 14 | 44 / 61 | 37 / 64 | 32 / 62 | 65 / 90 | 48 / 73 | 34 / 35 | 41 / 41 | 44 / 55 | 41 / 43 | 44 / 59 | 33 / 51 |
-| 15 | 47 / 66 | 39 / 70 | 34 / 66 | 73 / 95 | 51 / 77 | 37 / 37 | 44 / 44 | 47 / 60 | 44 / 46 | 48 / 64 | 36 / 56 |
-| 16 | 55 / 74 | 43 / 75 | 36 / 72 | 79 / 108 | 59 / 89 | 39 / 39 | 47 / 47 | 52 / 65 | 47 / 49 | 51 / 69 | 38 / 59 |
-| 17 | 57 / 84 | 46 / 81 | 39 / 76 | 88 / 113 | 61 / 93 | 42 / 42 | 50 / 50 | 54 / 70 | 51 / 54 | 55 / 74 | 41 / 64 |
-| 18 | 61 / 86 | 48 / 86 | 42 / 82 | 93 / 122 | 65 / 100 | 44 / 45 | 54 / 55 | 62 / 75 | 54 / 57 | 59 / 79 | 43 / 67 |
-| 19 | 64 / 93 | 52 / 92 | 44 / 86 | 98 / 127 | 68 / 104 | 46 / 47 | 57 / 58 | 65 / 80 | 57 / 60 | 64 / 84 | 46 / 72 |
-| 20 | 71 / 100 | 55 / 97 | 46 / 92 | 107 / 143 | 74 / 114 | 49 / 49 | 61 / 61 | 70 / 85 | 61 / 63 | 66 / 89 | 48 / 75 |
-| 21 | 73 / 108 | 57 / 103 | 49 / 96 | 110 / 148 | 76 / 118 | 51 / 51 | 64 / 64 | 73 / 90 | 64 / 66 | 70 / 94 | 51 / 80 |
-| 22 | 77 / 112 | 61 / 108 | 52 / 102 | 117 / 157 | 81 / 125 | 54 / 54 | 67 / 67 | 75 / 95 | 67 / 69 | 73 / 99 | 53 / 83 |
-| 23 | 80 / 116 | 64 / 114 | 54 / 106 | 121 / 162 | 84 / 129 | 56 / 57 | 70 / 70 | 81 / 100 | 70 / 72 | 78 / 106 | 56 / 88 |
-| 24 | 89 / 126 | 66 / 119 | 56 / 112 | 134 / 178 | 93 / 142 | 58 / 59 | 73 / 73 | 85 / 106 | 73 / 75 | 81 / 109 | 58 / 91 |
-| 25 | 92 / 137 | 70 / 125 | 59 / 116 | 137 / 183 | 95 / 146 | 60 / 61 | 76 / 76 | 88 / 110 | 76 / 78 | 86 / 114 | 61 / 96 |
-| 26 | 97 / 140 | 73 / 130 | 62 / 122 | 143 / 192 | 99 / 153 | 63 / 63 | 79 / 79 | 93 / 115 | 79 / 81 | 89 / 121 | 63 / 99 |
-| 27 | 99 / 145 | 75 / 136 | 64 / 126 | 147 / 197 | 102 / 157 | 65 / 65 | 82 / 82 | 96 / 120 | 82 / 84 | 94 / 126 | 66 / 104 |
-| 28 | 105 / 152 | 79 / 141 | 66 / 132 | 157 / 212 | 109 / 167 | 68 / 68 | 85 / 85 | 100 / 125 | 85 / 87 | 98 / 131 | 68 / 107 |
-| 29 | 108 / 160 | 82 / 147 | 69 / 136 | 160 / 217 | 111 / 171 | 70 / 71 | 88 / 88 | 103 / 130 | 88 / 90 | 101 / 134 | 71 / 112 |
-| 30 | 112 / 164 | 84 / 152 | 72 / 142 | 167 / 225 | 116 / 178 | 72 / 73 | 91 / 91 | 108 / 135 | 91 / 93 | 106 / 141 | 73 / 115 |
-| 31 | 115 / 168 | 88 / 158 | 74 / 146 | 171 / 231 | 119 / 182 | 74 / 75 | 94 / 94 | 111 / 139 | 94 / 96 | 108 / 144 | 76 / 120 |
-| 32 | 124 / 179 | 91 / 163 | 76 / 152 | 186 / 247 | 129 / 197 | 76 / 77 | 97 / 97 | 115 / 144 | 97 / 99 | 110 / 148 | 78 / 123 |
-| 33 | 127 / 192 | 93 / 169 | 79 / 156 | 189 / 252 | 131 / 201 | 79 / 79 | 100 / 100 | 118 / 148 | 101 / 104 | 115 / 153 | 81 / 128 |
-| 34 | 133 / 197 | 97 / 174 | 82 / 162 | 195 / 261 | 135 / 208 | 82 / 82 | 105 / 105 | 123 / 154 | 105 / 107 | 117 / 157 | 83 / 131 |
-| 35 | 134 / 200 | 100 / 180 | 84 / 166 | 199 / 267 | 138 / 212 | 84 / 85 | 108 / 108 | 126 / 159 | 108 / 110 | 122 / 164 | 86 / 136 |
-| 36 | 141 / 208 | 102 / 185 | 86 / 172 | 208 / 279 | 144 / 222 | 86 / 87 | 111 / 111 | 130 / 164 | 111 / 113 | 125 / 168 | 88 / 139 |
-| 37 | 142 / 215 | 106 / 191 | 89 / 176 | 211 / 285 | 146 / 226 | 88 / 89 | 114 / 114 | 133 / 168 | 113 / 116 | 130 / 173 | 91 / 144 |
-| 38 | 146 / 216 | 109 / 196 | 92 / 182 | 218 / 293 | 151 / 233 | 90 / 91 | 117 / 117 | 137 / 173 | 117 / 119 | 132 / 177 | 93 / 147 |
-| 39 | 149 / 223 | 111 / 202 | 94 / 186 | 222 / 298 | 154 / 237 | 92 / 93 | 120 / 120 | 140 / 177 | 120 / 122 | 137 / 182 | 96 / 152 |
-| 40 | 157 / 234 | 115 / 207 | 96 / 192 | 234 / 320 | 162 / 250 | 94 / 95 | 123 / 123 | 145 / 182 | 123 / 125 | 143 / 186 | 98 / 155 |
-| 41 | 161 / 244 | 118 / 213 | 99 / 196 | 237 / 325 | 164 / 254 | 96 / 98 | 126 / 126 | 148 / 186 | 126 / 128 | 145 / 191 | 101 / 160 |
-| 42 | 165 / 248 | 120 / 218 | 102 / 202 | 243 / 334 | 168 / 261 | 99 / 101 | 129 / 129 | 152 / 191 | 129 / 131 | 147 / 195 | 103 / 163 |
-| 43 | 168 / 251 | 124 / 224 | 104 / 206 | 247 / 339 | 171 / 265 | 102 / 103 | 131 / 132 | 155 / 195 | 132 / 134 | 152 / 200 | 106 / 168 |
-| 44 | 174 / 259 | 127 / 229 | 106 / 212 | 257 / 352 | 178 / 275 | 104 / 105 | 135 / 135 | 160 / 201 | 135 / 137 | 156 / 205 | 108 / 171 |
-| 45 | 176 / 266 | 129 / 235 | 109 / 216 | 260 / 358 | 180 / 279 | 106 / 107 | 138 / 138 | 163 / 206 | 138 / 140 | 160 / 211 | 111 / 176 |
-| 46 | 180 / 270 | 133 / 240 | 112 / 222 | 267 / 365 | 185 / 286 | 108 / 109 | 141 / 141 | 167 / 211 | 141 / 143 | 162 / 215 | 113 / 179 |
-| 47 | 183 / 274 | 136 / 246 | 114 / 226 | 271 / 371 | 188 / 290 | 110 / 111 | 144 / 144 | 170 / 215 | 144 / 146 | 167 / 219 | 116 / 184 |
-| 48 | 194 / 288 | 138 / 251 | 116 / 232 | 287 / 390 | 199 / 306 | 112 / 113 | 147 / 147 | 174 / 220 | 147 / 149 | 172 / 223 | 118 / 187 |
-| 49 | 200 / 302 | 142 / 257 | 119 / 236 | 290 / 396 | 201 / 310 | 114 / 116 | 150 / 150 | 177 / 224 | 150 / 152 | 176 / 228 | 121 / 192 |
-| 50 | 203 / 307 | 145 / 262 | 122 / 242 | 296 / 406 | 205 / 317 | 116 / 119 | 153 / 153 | 181 / 229 | 153 / 155 | 178 / 233 | 123 / 195 |
-| 51 | 205 / 311 | 147 / 268 | 124 / 246 | 300 / 410 | 208 / 321 | 119 / 121 | 156 / 156 | 184 / 233 | 156 / 158 | 183 / 238 | 126 / 200 |
-| 52 | 212 / 318 | 151 / 273 | 126 / 252 | 309 / 422 | 214 / 331 | 122 / 123 | 159 / 159 | 189 / 238 | 159 / 161 | 186 / 242 | 128 / 203 |
-| 53 | 215 / 323 | 154 / 279 | 129 / 256 | 312 / 427 | 216 / 335 | 124 / 125 | 162 / 162 | 192 / 242 | 162 / 164 | 190 / 247 | 131 / 208 |
-| 54 | 219 / 328 | 156 / 284 | 132 / 262 | 319 / 435 | 221 / 342 | 126 / 127 | 165 / 165 | 196 / 247 | 165 / 167 | 193 / 252 | 133 / 211 |
-| 55 | 221 / 331 | 160 / 290 | 134 / 266 | 323 / 440 | 224 / 346 | 128 / 129 | 168 / 168 | 199 / 251 | 168 / 170 | 197 / 256 | 136 / 216 |
-| 56 | 228 / 343 | 163 / 295 | 136 / 272 | 336 / 460 | 233 / 359 | 130 / 131 | 171 / 171 | 204 / 258 | 171 / 173 | 203 / 262 | 138 / 219 |
-| 57 | 232 / 353 | 165 / 301 | 139 / 276 | 339 / 465 | 235 / 363 | 132 / 133 | 174 / 174 | 207 / 262 | 174 / 176 | 206 / 267 | 141 / 224 |
-| 58 | 237 / 357 | 169 / 306 | 142 / 282 | 345 / 473 | 239 / 370 | 134 / 136 | 177 / 177 | 211 / 267 | 177 / 179 | 210 / 271 | 143 / 227 |
-| 59 | 239 / 361 | 172 / 312 | 144 / 286 | 349 / 478 | 242 / 374 | 136 / 139 | 180 / 180 | 214 / 271 | 180 / 182 | 212 / 274 | 146 / 232 |
-| 60 | 244 / 367 | 174 / 317 | 146 / 292 | 359 / 491 | 249 / 384 | 138 / 141 | 183 / 183 | 218 / 276 | 183 / 185 | 215 / 278 | 148 / 235 |
-| 61 | 248 / 375 | 178 / 323 | 149 / 296 | 362 / 496 | 251 / 388 | 141 / 143 | 186 / 186 | 221 / 280 | 186 / 188 | 221 / 283 | 151 / 240 |
-| 62 | 251 / 379 | 181 / 328 | 152 / 302 | 369 / 505 | 256 / 395 | 144 / 145 | 189 / 189 | 225 / 284 | 189 / 191 | 222 / 287 | 153 / 243 |
-| 63 | 254 / 382 | 183 / 334 | 154 / 306 | 373 / 510 | 259 / 399 | 146 / 147 | 192 / 192 | 228 / 289 | 192 / 194 | 227 / 291 | 156 / 248 |
+| 5 | **9** / 10 | **10** / 15 | **9** / 14 | 15 / 18 | 11 / 17 | 10 / 10 | **9** / 10 | 10 / 10 | **9** / 14 | **9** / 14 | 11 / 16 |
+| 6 | 13 / 15 | **12** / 21 | **12** / 20 | 21 / 24 | 16 / 24 | 13 / 13 | 13 / 15 | 13 / 15 | 13 / 17 | **11** / 19 | 13 / 19 |
+| 7 | 16 / 20 | **16** / 26 | **14** / 26 | 27 / 32 | 19 / 28 | 16 / 16 | 17 / 18 | 16 / 20 | 17 / 20 | 16 / 24 | 16 / 24 |
+| 8 | 21 / 25 | **19** / 31 | **16** / 32 | 33 / 38 | 25 / 37 | 19 / 19 | 21 / 21 | 21 / 25 | 20 / 23 | 20 / 29 | 18 / 27 |
+| 9 | 23 / 30 | **21** / 37 | **19** / 36 | 37 / 46 | 27 / 41 | 21 / 21 | 24 / 24 | 24 / 30 | 23 / 28 | 24 / 34 | 21 / 32 |
+| 10 | 28 / 35 | **25** / 42 | **22** / 42 | 43 / 58 | 31 / 48 | 24 / 24 | 28 / 29 | 29 / 35 | 28 / 31 | 27 / 39 | 23 / 35 |
+| 11 | 31 / 42 | **28** / 48 | **24** / 46 | 49 / 63 | 34 / 52 | 27 / 27 | 31 / 32 | 32 / 40 | 30 / 34 | 32 / 44 | 26 / 40 |
+| 12 | 38 / 49 | **30** / 53 | **26** / 52 | 56 / 73 | 41 / 62 | 29 / 29 | 34 / 35 | 37 / 45 | 34 / 37 | 35 / 49 | 28 / 43 |
+| 13 | 39 / 54 | **34** / 59 | **29** / 56 | 62 / 78 | 43 / 66 | 32 / 32 | 38 / 38 | 39 / 50 | 38 / 40 | 40 / 54 | 31 / 48 |
+| 14 | 44 / 61 | **37** / 64 | **32** / 62 | 65 / 90 | 48 / 73 | 34 / 35 | 41 / 41 | 44 / 55 | 41 / 43 | 44 / 59 | 33 / 51 |
+| 15 | 47 / 66 | **39** / 70 | **34** / 66 | 73 / 95 | 51 / 77 | 37 / 37 | 44 / 44 | 47 / 60 | 44 / 46 | 48 / 64 | 36 / 56 |
+| 16 | 55 / 74 | **43** / 75 | **36** / 72 | 79 / 108 | 59 / 89 | 39 / 39 | 47 / 47 | 52 / 65 | 47 / 49 | 51 / 69 | 38 / 59 |
+| 17 | 57 / 84 | **46** / 81 | **39** / 76 | 88 / 113 | 61 / 93 | 42 / 42 | 50 / 50 | 54 / 70 | 51 / 54 | 55 / 74 | 41 / 64 |
+| 18 | 61 / 86 | **48** / 86 | **42** / 82 | 93 / 122 | 65 / 100 | 44 / 45 | 54 / 55 | 62 / 75 | 54 / 57 | 59 / 79 | 43 / 67 |
+| 19 | 64 / 93 | **52** / 92 | **44** / 86 | 98 / 127 | 68 / 104 | 46 / 47 | 57 / 58 | 65 / 80 | 57 / 60 | 64 / 84 | 46 / 72 |
+| 20 | 71 / 100 | **55** / 97 | **46** / 92 | 107 / 143 | 74 / 114 | 49 / 49 | 61 / 61 | 70 / 85 | 61 / 63 | 66 / 89 | 48 / 75 |
+| 21 | 73 / 108 | **57** / 103 | **49** / 96 | 110 / 148 | 76 / 118 | 51 / 51 | 64 / 64 | 73 / 90 | 64 / 66 | 70 / 94 | 51 / 80 |
+| 22 | 77 / 112 | **61** / 108 | **52** / 102 | 117 / 157 | 81 / 125 | 54 / 54 | 67 / 67 | 75 / 95 | 67 / 69 | 73 / 99 | 53 / 83 |
+| 23 | 80 / 116 | **64** / 114 | **54** / 106 | 121 / 162 | 84 / 129 | 56 / 57 | 70 / 70 | 81 / 100 | 70 / 72 | 78 / 106 | 56 / 88 |
+| 24 | 89 / 126 | **66** / 119 | **56** / 112 | 134 / 178 | 93 / 142 | 58 / 59 | 73 / 73 | 85 / 106 | 73 / 75 | 81 / 109 | 58 / 91 |
+| 25 | 92 / 137 | **70** / 125 | **59** / 116 | 137 / 183 | 95 / 146 | 60 / 61 | 76 / 76 | 88 / 110 | 76 / 78 | 86 / 114 | 61 / 96 |
+| 26 | 97 / 140 | **73** / 130 | **62** / 122 | 143 / 192 | 99 / 153 | 63 / 63 | 79 / 79 | 93 / 115 | 79 / 81 | 89 / 121 | 63 / 99 |
+| 27 | 99 / 145 | **75** / 136 | **64** / 126 | 147 / 197 | 102 / 157 | 65 / 65 | 82 / 82 | 96 / 120 | 82 / 84 | 94 / 126 | 66 / 104 |
+| 28 | 105 / 152 | **79** / 141 | **66** / 132 | 157 / 212 | 109 / 167 | 68 / 68 | 85 / 85 | 100 / 125 | 85 / 87 | 98 / 131 | 68 / 107 |
+| 29 | 108 / 160 | **82** / 147 | **69** / 136 | 160 / 217 | 111 / 171 | 70 / 71 | 88 / 88 | 103 / 130 | 88 / 90 | 101 / 134 | 71 / 112 |
+| 30 | 112 / 164 | **84** / 152 | **72** / 142 | 167 / 225 | 116 / 178 | 72 / 73 | 91 / 91 | 108 / 135 | 91 / 93 | 106 / 141 | 73 / 115 |
+| 31 | 115 / 168 | **88** / 158 | **74** / 146 | 171 / 231 | 119 / 182 | 74 / 75 | 94 / 94 | 111 / 139 | 94 / 96 | 108 / 144 | 76 / 120 |
+| 32 | 124 / 179 | **91** / 163 | **76** / 152 | 186 / 247 | 129 / 197 | 76 / 77 | 97 / 97 | 115 / 144 | 97 / 99 | 110 / 148 | 78 / 123 |
+| 33 | 127 / 192 | **93** / 169 | **79** / 156 | 189 / 252 | 131 / 201 | 79 / 79 | 100 / 100 | 118 / 148 | 101 / 104 | 115 / 153 | 81 / 128 |
+| 34 | 133 / 197 | **97** / 174 | **82** / 162 | 195 / 261 | 135 / 208 | 82 / 82 | 105 / 105 | 123 / 154 | 105 / 107 | 117 / 157 | 83 / 131 |
+| 35 | 134 / 200 | **100** / 180 | **84** / 166 | 199 / 267 | 138 / 212 | 84 / 85 | 108 / 108 | 126 / 159 | 108 / 110 | 122 / 164 | 86 / 136 |
+| 36 | 141 / 208 | **102** / 185 | **86** / 172 | 208 / 279 | 144 / 222 | 86 / 87 | 111 / 111 | 130 / 164 | 111 / 113 | 125 / 168 | 88 / 139 |
+| 37 | 142 / 215 | **106** / 191 | **89** / 176 | 211 / 285 | 146 / 226 | 88 / 89 | 114 / 114 | 133 / 168 | 113 / 116 | 130 / 173 | 91 / 144 |
+| 38 | 146 / 216 | **109** / 196 | **92** / 182 | 218 / 293 | 151 / 233 | 90 / 91 | 117 / 117 | 137 / 173 | 117 / 119 | 132 / 177 | 93 / 147 |
+| 39 | 149 / 223 | **111** / 202 | **94** / 186 | 222 / 298 | 154 / 237 | 92 / 93 | 120 / 120 | 140 / 177 | 120 / 122 | 137 / 182 | 96 / 152 |
+| 40 | 157 / 234 | **115** / 207 | **96** / 192 | 234 / 320 | 162 / 250 | 94 / 95 | 123 / 123 | 145 / 182 | 123 / 125 | 143 / 186 | 98 / 155 |
+| 41 | 161 / 244 | **118** / 213 | **99** / 196 | 237 / 325 | 164 / 254 | 96 / 98 | 126 / 126 | 148 / 186 | 126 / 128 | 145 / 191 | 101 / 160 |
+| 42 | 165 / 248 | **120** / 218 | **102** / 202 | 243 / 334 | 168 / 261 | 99 / 101 | 129 / 129 | 152 / 191 | 129 / 131 | 147 / 195 | 103 / 163 |
+| 43 | 168 / 251 | **124** / 224 | **104** / 206 | 247 / 339 | 171 / 265 | 102 / 103 | 131 / 132 | 155 / 195 | 132 / 134 | 152 / 200 | 106 / 168 |
+| 44 | 174 / 259 | **127** / 229 | **106** / 212 | 257 / 352 | 178 / 275 | 104 / 105 | 135 / 135 | 160 / 201 | 135 / 137 | 156 / 205 | 108 / 171 |
+| 45 | 176 / 266 | **129** / 235 | **109** / 216 | 260 / 358 | 180 / 279 | 106 / 107 | 138 / 138 | 163 / 206 | 138 / 140 | 160 / 211 | 111 / 176 |
+| 46 | 180 / 270 | **133** / 240 | **112** / 222 | 267 / 365 | 185 / 286 | 108 / 109 | 141 / 141 | 167 / 211 | 141 / 143 | 162 / 215 | 113 / 179 |
+| 47 | 183 / 274 | **136** / 246 | **114** / 226 | 271 / 371 | 188 / 290 | 110 / 111 | 144 / 144 | 170 / 215 | 144 / 146 | 167 / 219 | 116 / 184 |
+| 48 | 194 / 288 | **138** / 251 | **116** / 232 | 287 / 390 | 199 / 306 | 112 / 113 | 147 / 147 | 174 / 220 | 147 / 149 | 172 / 223 | 118 / 187 |
+| 49 | 200 / 302 | **142** / 257 | **119** / 236 | 290 / 396 | 201 / 310 | 114 / 116 | 150 / 150 | 177 / 224 | 150 / 152 | 176 / 228 | 121 / 192 |
+| 50 | 203 / 307 | **145** / 262 | **122** / 242 | 296 / 406 | 205 / 317 | 116 / 119 | 153 / 153 | 181 / 229 | 153 / 155 | 178 / 233 | 123 / 195 |
+| 51 | 205 / 311 | **147** / 268 | **124** / 246 | 300 / 410 | 208 / 321 | 119 / 121 | 156 / 156 | 184 / 233 | 156 / 158 | 183 / 238 | 126 / 200 |
+| 52 | 212 / 318 | **151** / 273 | **126** / 252 | 309 / 422 | 214 / 331 | 122 / 123 | 159 / 159 | 189 / 238 | 159 / 161 | 186 / 242 | 128 / 203 |
+| 53 | 215 / 323 | **154** / 279 | **129** / 256 | 312 / 427 | 216 / 335 | 124 / 125 | 162 / 162 | 192 / 242 | 162 / 164 | 190 / 247 | 131 / 208 |
+| 54 | 219 / 328 | **156** / 284 | **132** / 262 | 319 / 435 | 221 / 342 | 126 / 127 | 165 / 165 | 196 / 247 | 165 / 167 | 193 / 252 | 133 / 211 |
+| 55 | 221 / 331 | **160** / 290 | **134** / 266 | 323 / 440 | 224 / 346 | 128 / 129 | 168 / 168 | 199 / 251 | 168 / 170 | 197 / 256 | 136 / 216 |
+| 56 | 228 / 343 | **163** / 295 | **136** / 272 | 336 / 460 | 233 / 359 | 130 / 131 | 171 / 171 | 204 / 258 | 171 / 173 | 203 / 262 | 138 / 219 |
+| 57 | 232 / 353 | **165** / 301 | **139** / 276 | 339 / 465 | 235 / 363 | 132 / 133 | 174 / 174 | 207 / 262 | 174 / 176 | 206 / 267 | 141 / 224 |
+| 58 | 237 / 357 | **169** / 306 | **142** / 282 | 345 / 473 | 239 / 370 | 134 / 136 | 177 / 177 | 211 / 267 | 177 / 179 | 210 / 271 | 143 / 227 |
+| 59 | 239 / 361 | **172** / 312 | **144** / 286 | 349 / 478 | 242 / 374 | 136 / 139 | 180 / 180 | 214 / 271 | 180 / 182 | 212 / 274 | 146 / 232 |
+| 60 | 244 / 367 | **174** / 317 | **146** / 292 | 359 / 491 | 249 / 384 | 138 / 141 | 183 / 183 | 218 / 276 | 183 / 185 | 215 / 278 | 148 / 235 |
+| 61 | 248 / 375 | **178** / 323 | **149** / 296 | 362 / 496 | 251 / 388 | 141 / 143 | 186 / 186 | 221 / 280 | 186 / 188 | 221 / 283 | 151 / 240 |
+| 62 | 251 / 379 | **181** / 328 | **152** / 302 | 369 / 505 | 256 / 395 | 144 / 145 | 189 / 189 | 225 / 284 | 189 / 191 | 222 / 287 | 153 / 243 |
+| 63 | 254 / 382 | **183** / 334 | **154** / 306 | 373 / 510 | 259 / 399 | 146 / 147 | 192 / 192 | 228 / 289 | 192 / 194 | 227 / 291 | 156 / 248 |
 
 ## How the circuits were found
 

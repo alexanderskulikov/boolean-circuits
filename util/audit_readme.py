@@ -1,7 +1,8 @@
 """Check README generation, stored sizes, finite bounds and forecasts.
 
 Run with --replay-small-sat to re-run every smaller size for every bold
-record. This checks solver outcomes again; it is not DRAT proof checking.
+record without a literature reference. This checks solver outcomes again;
+it is not DRAT proof checking.
 Literature checks and their source levels are recorded in data/bounds.json.
 """
 
@@ -117,7 +118,7 @@ def main():
                 ok, msg = check(c, fname, n)
                 assert ok, msg
                 report['bold_functional_checks'] += 1
-                if args.replay_small_sat:
+                if args.replay_small_sat and 'reference' not in e:
                     rows = symmetric_rows(spec(fname, n), n)
                     statuses = []
                     for s in range(size):
