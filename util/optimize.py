@@ -45,6 +45,9 @@ def job(args):
             r = tools.eslim(r0, basis, T=T, seed=seed) if r0 is not None else None
             if r is not None and r0.size() < r.size():
                 r = r0
+        elif tool == 'mt_from_b2':
+            cb = best_circuit(fname, 'b2', n)
+            r = tools.mockturtle(cb, 'u2', T=T, seed=seed) if cb is not None else None
         elif tool == 'mt_from_u2':
             cu = best_circuit(fname, 'u2', n)
             r = tools.mockturtle(cu, 'b2', T=T, seed=seed) if cu is not None else None
@@ -83,6 +86,8 @@ def make_jobs(funcs, bases, ns, eslim_T, abc_T, rnd, ci_T=0, mt_T=0, mte_T=0):
                     jobs.append((f, b, n, 'mt', mt_T, seed))
                     if b == 'b2' and rnd == 0:
                         jobs.append((f, b, n, 'mt_from_u2', mt_T, seed))
+                    if b == 'u2' and rnd == 0:
+                        jobs.append((f, b, n, 'mt_from_b2', mt_T, seed))
                 if b == 'u2':
                     if abc_T:
                         jobs.append((f, b, n, 'abc_u2:deep', abc_T, seed))
