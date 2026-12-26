@@ -136,3 +136,57 @@ def circuit_improvement(c, basis, T=120, speed='easy', timeout=None):
         return r
     finally:
         shutil.rmtree(d, ignore_errors=True)
+
+
+MTX = os.environ.get('MTX', HOME + '/github/mockturtle/build/examples/mtx')
+
+
+def mockturtle(c, basis, T=60, seed=1, timeout=None, alt=False):
+    """Random walk of mockturtle XAG (b2) / AIG (u2) rewriting, resubstitution
+    and LUT remapping (util/mtx/mtx.cpp).  With alt=True a different (possibly
+    larger) equivalent circuit is returned when no smaller one is found, as a
+    new starting point for other tools."""
+    d = _tmpdir()
+    try:
+        if basis == 'u2' and not c.is_aig():
+            c = xor_to_and(c)
+        c = c.cleanup()
+        inp = os.path.join(d, 'in.txt')
+        out = os.path.join(d, 'out.txt')
+        gates = list(range(c.n + 1, len(c.nodes)))
+        with open(inp, 'w') as f:
+            f.write('%d %d %d\n' % (c.n, len(gates), len(c.outputs)))
+            for v in gates:
+                k, a, b = c.nodes[v]
+                f.write('%s %d %d\n' % ('A' if k == 'AND' else 'X', a, b))
+            for l in c.outputs:
+                f.write('%d\n' % l)
+        p = None
+        try:
+            p = subprocess.run([MTX, 'xag' if basis == 'b2' else 'aig', inp, out, str(T), str(seed)],
+                               cwd=d, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                               timeout=timeout or (2 * T + 120),
+                               env=dict(os.environ, MTX_ALT='1') if alt else None)
+        except subprocess.TimeoutExpired:
+            pass
+        if p is None or p.returncode != 0 or not os.path.exists(out):
+            return None
+        from xaig import XAIG
+        with open(out) as f:
+            tok = f.read().split()
+        n, g, o = int(tok[0]), int(tok[1]), int(tok[2])
+        r = XAIG(n)
+        m = {0: 0}
+        for i in range(1, n + 1):
+            m[i] = 2 * i
+        lit = lambda l: m[l >> 1] ^ (l & 1)
+        pos = 3
+        for k in range(g):
+            t, a, b = tok[pos], int(tok[pos + 1]), int(tok[pos + 2])
+            pos += 3
+            m[n + 1 + k] = r.AND(lit(a), lit(b)) if t == 'A' else r.XOR(lit(a), lit(b))
+        r.outputs = [lit(int(tok[pos + k])) for k in range(o)]
+        r.output_names = c.output_names
+        return r
+    finally:
+        shutil.rmtree(d, ignore_errors=True)

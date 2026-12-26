@@ -5,7 +5,7 @@ tool on it and stores the result if it is smaller (after exhaustive
 verification).  A U2 result is also tried as a B2 circuit.
 
 Usage: python optimize.py [--jobs J] [--rounds R] [--eslim T] [--abc-T T]
-                          [--funcs f1,f2] [--bases b2,u2] [--nmin a] [--nmax b]
+                          [--mt T] [--funcs f1,f2] [--bases b2,u2] [--nmin a] [--nmax b]
 """
 
 import argparse
@@ -37,6 +37,20 @@ def job(args):
         elif tool == 'eslim_from_u2':
             cu = best_circuit(fname, 'u2', n)
             r = tools.eslim(cu, 'b2', T=T, seed=seed) if cu is not None else None
+        elif tool == 'mt':
+            r = tools.mockturtle(c, basis, T=T, seed=seed)
+        elif tool == 'mt_eslim':
+            # perturb with mockturtle, then reoptimize with eSLIM
+            r0 = tools.mockturtle(c, basis, T=max(10, T // 6), seed=seed, alt=True)
+            r = tools.eslim(r0, basis, T=T, seed=seed) if r0 is not None else None
+            if r is not None and r0.size() < r.size():
+                r = r0
+        elif tool == 'mt_from_b2':
+            cb = best_circuit(fname, 'b2', n)
+            r = tools.mockturtle(cb, 'u2', T=T, seed=seed) if cb is not None else None
+        elif tool == 'mt_from_u2':
+            cu = best_circuit(fname, 'u2', n)
+            r = tools.mockturtle(cu, 'b2', T=T, seed=seed) if cu is not None else None
         elif tool == 'ci':
             r = tools.circuit_improvement(c, basis, T=T)
         elif tool.startswith('abc_u2:'):
@@ -58,7 +72,7 @@ def job(args):
         return None
 
 
-def make_jobs(funcs, bases, ns, eslim_T, abc_T, rnd, ci_T=0):
+def make_jobs(funcs, bases, ns, eslim_T, abc_T, rnd, ci_T=0, mt_T=0, mte_T=0):
     jobs = []
     for f in funcs:
         for n in ns:
@@ -66,6 +80,14 @@ def make_jobs(funcs, bases, ns, eslim_T, abc_T, rnd, ci_T=0):
                 continue
             for b in bases:
                 seed = random.randint(1, 10 ** 6)
+                if mte_T:
+                    jobs.append((f, b, n, 'mt_eslim', mte_T, seed))
+                if mt_T:
+                    jobs.append((f, b, n, 'mt', mt_T, seed))
+                    if b == 'b2' and rnd == 0:
+                        jobs.append((f, b, n, 'mt_from_u2', mt_T, seed))
+                    if b == 'u2' and rnd == 0:
+                        jobs.append((f, b, n, 'mt_from_b2', mt_T, seed))
                 if b == 'u2':
                     if abc_T:
                         jobs.append((f, b, n, 'abc_u2:deep', abc_T, seed))
@@ -95,6 +117,8 @@ def main():
     ap.add_argument('--eslim', type=int, default=120)
     ap.add_argument('--abc-T', type=int, default=30)
     ap.add_argument('--ci', type=int, default=0, help='circuit_improvement time limit (0 = off)')
+    ap.add_argument('--mt', type=int, default=0, help='mockturtle random-walk time limit (0 = off)')
+    ap.add_argument('--mt-eslim', type=int, default=0, help='mockturtle perturbation + eSLIM time limit')
     ap.add_argument('--funcs', default=','.join(FUNCTIONS))
     ap.add_argument('--bases', default='b2,u2')
     ap.add_argument('--nmin', type=int, default=2)
@@ -104,7 +128,7 @@ def main():
     bases = a.bases.split(',')
     ns = list(range(a.nmin, a.nmax + 1))
     for rnd in range(a.rounds):
-        jobs = make_jobs(funcs, bases, ns, a.eslim, a.abc_T, rnd, a.ci)
+        jobs = make_jobs(funcs, bases, ns, a.eslim, a.abc_T, rnd, a.ci, a.mt, a.mt_eslim)
         # larger n first: they take longest
         jobs.sort(key=lambda j: -j[2])
         print('round %d: %d jobs' % (rnd, len(jobs)), flush=True)
