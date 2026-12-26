@@ -74,9 +74,8 @@ in [Plots](#plots) do not predict exact optimal complexities.
 | $`\mathrm{AOX}`$ | b2 | $`2n-2`$ for $`n\ge1`$ (gate elimination on AND and XOR [AOX]) | $`\lfloor5n/2\rfloor-2+[n\text{ odd}]`$ for $`n\ge2`$ (adjacent XORs [AOX]) |
 |  | u2 | $`3n-3`$ [Sc76], from the XOR output | $`4n-5+[n\text{ odd}]`$ for $`n\ge2`$ (pairs and (AND, OR, XOR) triples [AOX]) |
 
-These bounds determine the optimal complexity of MOD3 and MOD4 in B2
-exactly, for $`n\ge3`$ and $`n\ge5`$ [KCKG26, Ko26], and its leading coefficient
-for THR2 in both bases (2). In the other rows a gap remains.
+These bounds determine the exact complexity of MOD3 and MOD4 in B2 and the
+leading coefficient for THR2 in both bases (2). In the other rows a gap remains.
 An empirical fit to stored circuits cannot close such a gap or supply a
 lower bound, even if it matches every observed size exactly.
 
@@ -314,17 +313,13 @@ Notes.
   `util/chain.py` searches such chains with optimized ends; their observed
   sizes for $`7 \le n \le 63`$ are listed below.
 * Knuth [Kn15] conjectured that $`C(\mathrm{MOD}_n^{3,r}) = 3n - 5 - [(n + r) \equiv 0 \pmod 3]`$
-  for $`n \ge 3`$ and every $`r`$. [KCKG26] proves it for every $`n \ge 3`$ and
-  every $`r`$, so the circuits here, which match it for $`r = 0`$ and
-  $`3 \le n \le 63`$, are optimal. Earlier, for $`r \ne 0`$ the conjectured value
-  was shown exact at $`n = 6`$ ($`r = 1, 2`$: 13 gates) and at $`n = 7`$ for
-  $`r = 2`$ (15 gates) [CV26]; these lower bounds rest on LRAT-checked SAT
-  proofs joined in Lean 4 and are not peer reviewed.
+  for $`n \ge 3`$ and every $`r`$; [KCKG26] proves it. Earlier, for $`r \ne 0`$ the
+  conjectured value was shown exact at $`n = 6`$ ($`r = 1, 2`$: 13 gates) and at
+  $`n = 7`$ for $`r = 2`$ (15 gates) [CV26]; these lower bounds rest on
+  LRAT-checked SAT proofs joined in Lean 4 and are not peer reviewed.
 * [Ko26] proves $`C(\mathrm{MOD}_n^{4,r}) = \lfloor 5n/2 \rfloor - 3 - [n \equiv 2r \pmod 4]`$
-  for $`n \ge 5`$ and every $`r`$. For $`r = 0`$ this is the [Uniform] upper bound
-  above, so the stored MOD4/B2 circuits for $`5 \le n \le 63`$ are optimal.
-  Both [KCKG26] and [Ko26] are formalized in Lean 4 and use no SAT solver or
-  circuit enumeration; the preprints are not peer reviewed.
+  for $`n \ge 5`$ and every $`r`$. Both proofs are formalized in Lean 4 without
+  SAT solvers.
 * The last weight-one block of the stored $`\mathrm{SUM}_{63}`$/B2 circuit adds one bit and
   three encoded pairs, and outputs one sum bit, one carry bit and one encoded
   carry pair, in 12 gates (the cost of an MDFA plus a Stockmeyer block). As a
@@ -342,8 +337,7 @@ Notes.
   coefficient above 2.5 in B2 or 4 in U2 for a **single-output**
   symmetric function; multi-output operators SUM and SORT are separate.
 * Exact values are the **bold** entries of [Sizes](#sizes) (SAT-based exact
-  synthesis for small $`n`$, or matching lower bounds [B2Lower], [Kn15],
-  [KCKG26], [Ko26]). The repeatable numeric and SAT audit is
+  synthesis or matching lower bounds [B2Lower, Kn15, KCKG26, Ko26]). The repeatable numeric and SAT audit is
   [util/audit_readme.py](util/audit_readme.py); its latest results are in
   [util/data/readme_audit.json](util/data/readme_audit.json).
 
@@ -405,8 +399,7 @@ known, the plots use a weaker bound with an explicit constant: for MAJ/B2
 and SUM/B2 (its top output is $`\mathrm{THR}_{2^{m-1}}`$) Stockmeyer's
 $`2n+\min\{k,n-k\}-5`$ as quoted in [Se26]; for MOD3/U2 and MOD4/U2 Theorem 3.3 of [Zw91],
 $`4n-13`$ and $`4n-17`$. For MOD3/B2 and MOD4/B2 the lower points are the
-exact sizes for $`n\ge3`$ and $`n\ge5`$ [KCKG26, Ko26], and Schnorr's $`2n-3`$
-[Sc74] below that. Asymptotic upper bounds are drawn by their integer
+exact sizes [KCKG26, Ko26], or $`2n-3`$ [Sc74] for small $`n`$. Asymptotic upper bounds are drawn by their integer
 recurrences. Every B2 lower bound is drawn for U2 too, and every U2 upper
 bound for B2, whichever is better. Neither an exact fit nor an
 estimated coefficient establishes an exact complexity or its asymptotic
@@ -482,12 +475,12 @@ Several sequences have exact descriptions **on the observed range**:
 Both AOX formulas are the constructions of [Known bounds](#known-bounds), so they
 hold for every $`n\ge2`$. The SUM formula is a constructive upper bound for every $`n`$; it does not
 prove that coefficient 7 is optimal. The MOD3/B2 formula has a proof as an
-upper bound [KPS22] and is optimal for $`n\ge3`$ [KCKG26]. The MOD3/U2 and both
+upper bound [KPS22]. The MOD3/U2 and both
 MOD4 formulas are constructive upper bounds over
 the entire corresponding range $`n\ge7`$ or $`n\ge5`$: [Uniform] verifies a
 short initial chain in each residue and an insertable cycle, proving the
-extension to every larger $`n`$. This does not prove optimality; for MOD4/B2
-optimality for $`n\ge5`$ is proved in [Ko26].
+extension to every larger $`n`$. Both B2 formulas are optimal [KCKG26, Ko26];
+for the U2 formulas optimality is open.
 
 The former finite-range pattern MAJ/B2 $`\le4.5n-2m-4`$ now has a proof
 for every $`n\ge2`$ from the refined MDFA terminals above, with the stronger
@@ -534,7 +527,7 @@ with the specification.
 Each cell is `b2 / u2`. **Bold**: proven optimal by exact SAT-based
 synthesis or by a matching proved lower bound [B2Lower].
 The MOD3/B2 entries for residue 0 at n = 5 and n = 6 are exact by Knuth [Kn15] (answer to exercise 480, §7.2.2.2 of Vol. 4B; see also [KPS22]).
-All MOD3/B2 entries for n ≥ 3 and all MOD4/B2 entries for n ≥ 5 are exact by [KCKG26] and [Ko26].
+MOD3/B2 for n ≥ 3 and MOD4/B2 for n ≥ 5 are exact by [KCKG26, Ko26].
 
 | n | majority | mod3 | mod4 | sort | sum | threshold2 | threshold3 | threshold4 | exact2 | exact3 | aox |
 |---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
