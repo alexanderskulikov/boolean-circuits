@@ -17,6 +17,7 @@ from consequences import block_rows
 from exact import SAT, UNSAT, check_rows, synth, symmetric_rows
 from make_readme import render
 from mod3_bounds import mod3_b2_size
+from optimality import is_optimal
 from lower_bounds import sort_lower, sum_lower
 from threshold_lower_bounds import exact_lower, majority_lower, threshold_lower
 from b2_lower_bounds import (exact_lower as b2_exact_lower,
@@ -122,7 +123,7 @@ def main():
                 small_exact = bool(e and e.get('optimal'))
                 if small_exact:
                     assert e['size'] == size == e['lower_bound']
-                if theorem_exact or small_exact:
+                if is_optimal(fname, basis, n, size):
                     ok, msg = check(c, fname, n)
                     assert ok, msg
                     report['bold_functional_checks'] += 1
