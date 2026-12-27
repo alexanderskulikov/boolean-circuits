@@ -51,7 +51,7 @@ in [Plots](#plots) do not predict exact optimal complexities.
 
 | function | basis | lower bound | upper bound |
 |---|---|---|---|
-| $`\mathrm{SUM}`$ | b2 | $`2.5n+\Omega(\log n)`$ [St77, Se26] | $`4n+\lfloor n/2\rfloor-2m-2p-d_{10}`$ (MDFA columns, odd columns opened by Stockmeyer [Uniform]) |
+| $`\mathrm{SUM}`$ | b2 | $`3n-3m+[n\not\equiv\lfloor3m/2\rfloor \pmod 3]`$ for $`n\ge4`$, from MOD3 [KCKG26]; $`\lfloor5n/2\rfloor-4`$ for $`n\ge5`$, from MOD4 [Ko26]; earlier $`2.5n+\Omega(\log n)`$ [St77, Se26] | $`4n+\lfloor n/2\rfloor-2m-2p-d_{10}`$ (MDFA columns, odd columns opened by Stockmeyer [Uniform]) |
 |  | u2 | $`4n-5`$ for $`n\ge2`$ (vector gate elimination [Lower]) | $`7n-4m-3p`$ (FA/HA construction) |
 | $`\mathrm{MAJ}`$ | b2 | $`2.5n-O(1)`$ [St77] | $`4n+\lfloor n/2\rfloor-2m-3p-v+1+[p=1]-2e`$ (refined MDFA terminals [Uniform]) |
 |  | u2 | $`3n-6-[n\text{ even}]`$ for $`n\ge3`$ [ThresholdLower] | $`7n-3m-7p-3v+3`$ (carry-only offset construction [Uniform]) |
@@ -329,6 +329,22 @@ Notes.
   over B2 for $`n \ge 5`$ and every $`r`$. The proof is also formalized in Lean 4;
   the preprint has not been peer reviewed. All stored B2 circuits for $`r=0`$
   and $`n \ge 5`$ attain this bound.
+* Both theorems bound $`\mathrm{SUM}`$ over B2 from below. Since
+  $`2^j \equiv (-1)^j \pmod 3`$, the predicate $`[s \equiv r \pmod 3]`$ is
+  $`\mathrm{MOD}_m^{3,r'}`$ of the literals $`s_0, \neg s_1, s_2, \neg s_3, \dots`$
+  with $`r' = r + \lfloor m/2 \rfloor`$. Appending such a circuit to a SUM
+  circuit computes $`\mathrm{MOD}_n^{3,r}`$, so
+  $`C(\mathrm{SUM}_n) \ge C(\mathrm{MOD}_n^{3,r}) - C(\mathrm{MOD}_m^{3,r'})`$.
+  The best $`r`$ gives
+  $`C(\mathrm{SUM}_n) \ge 3n - 3m + [n \not\equiv \lfloor 3m/2 \rfloor \pmod 3]`$
+  for $`n \ge 4`$ [KCKG26]. This raises the B2 lower coefficient of SUM
+  from 2.5 [St77, Se26] to 3; the appended circuit costs $`3m - O(1)`$, so
+  the deduction gives $`3n - O(\log n)`$ rather than $`3n - O(1)`$. Likewise
+  $`[s \equiv r \pmod 4]`$ is one AND of literals of $`s_0`$ and $`s_1`$; with
+  $`n \not\equiv 2r \pmod 4`$ this gives
+  $`C(\mathrm{SUM}_n) \ge \lfloor 5n/2 \rfloor - 4`$ for $`n \ge 5`$ [Ko26].
+  The MOD3 bound is the larger one for $`n = 21`$ and every $`n \ge 23`$.
+  Over U2, $`4n-5`$ [Lower] remains stronger than both.
 * The last weight-one block of the stored $`\mathrm{SUM}_{63}`$/B2 circuit adds one bit and
   three encoded pairs, and outputs one sum bit, one carry bit and one encoded
   carry pair, in 12 gates (the cost of an MDFA plus a Stockmeyer block). As a
@@ -344,7 +360,8 @@ Notes.
   [LR01]). These functions are not symmetric. Apart from MOD3 in B2
   (coefficient 3 [KCKG26]), the listed bounds give no leading lower
   coefficient above 2.5 in B2 or 4 in U2 for a **single-output**
-  symmetric function; multi-output operators SUM and SORT are separate.
+  symmetric function; the multi-output operators SUM (from MOD3) and
+  SORT [B2Lower] reach 3 in B2.
 * Exact values are the **bold** entries of [Sizes](#sizes)
   (SAT-based exact synthesis or matching lower bounds [B2Lower, Kn15, KCKG26, Ko26]).
   The repeatable numeric and small-instance SAT audit is
@@ -408,9 +425,11 @@ points are the explicit lower and upper bounds from
 [Known bounds](#known-bounds), computed by
 [util/known_bounds.py](util/known_bounds.py). Where only $`cn-O(1)`$ is
 known, the plots use a weaker bound with an explicit constant: for MAJ/B2
-and SUM/B2 (its top output is $`\mathrm{THR}_{2^{m-1}}`$) Stockmeyer's
-$`2n+\min\{k,n-k\}-5`$ as quoted in [Se26]; for MOD3/U2 and MOD4/U2 Theorem 3.3
-of [Zw91], $`4n-13`$ and $`4n-17`$. For MOD3/B2, and for MOD4/B2 with $`n\ge5`$,
+Stockmeyer's $`2n+\min\{k,n-k\}-5`$ as quoted in [Se26]; for MOD3/U2 and
+MOD4/U2 Theorem 3.3 of [Zw91], $`4n-13`$ and $`4n-17`$. For SUM/B2 the lower
+points are the larger of the MOD3 and MOD4 deductions above and, at small
+$`n`$, of the bounds for its top output $`\mathrm{THR}_{2^{m-1}}`$.
+For MOD3/B2, and for MOD4/B2 with $`n\ge5`$,
 the lower and upper points coincide at the exact sizes [KCKG26, Ko26],
 including the green stored points; for MOD4/B2 with $`n\le4`$ the lower points
 use $`2n-3`$ [Sc74]. Asymptotic upper bounds are drawn by their integer
@@ -459,7 +478,7 @@ redraws plots and recomputes these data.
 |  | U2 | 4 | 5 | 5 |
 | sort | B2 | 3 | 6.5 | 6.5 |
 |  | U2 | 4 | 9 | 9 |
-| sum | B2 | 2.5 | 4.5 | 4.5 |
+| sum | B2 | 3 | 4.5 | 4.5 |
 |  | U2 | 4 | 7 | 7 |
 | threshold2 | B2 | 2 | 2.1359 | 2 |
 |  | U2 | 2 | 2.2012 | 2 |

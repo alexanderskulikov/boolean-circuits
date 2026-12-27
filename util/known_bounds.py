@@ -6,7 +6,9 @@ c*n - O(1), an explicit weaker bound with a known constant is used:
 
 * MAJ/B2: Stockmeyer's THR_k bound in the weaker of its two quoted forms
   (Se26 table), 2n + min{k, n-k} - 5 with k = floor(n/2) + 1.
-* SUM/B2: its top output is THR_k for k = 2^(m-1), so the same bound applies.
+* SUM/B2: the larger of the deductions from MOD3 [KCKG26] and MOD4 [Ko26]
+  (see sum_b2_lower); for small n also the bound for its top output, which
+  is THR_k for k = 2^(m-1).
 * MOD3/B2: the exact size proved in KCKG26.
 * MOD4/B2: the exact size floor(5n/2) - 3 - [4 | n] for n >= 5 [Ko26]; for
   smaller n, Schnorr's 2n - 3.
@@ -42,10 +44,32 @@ def stockmeyer_threshold(n, k):
     return 2 * n + min(k, n - k) - 5
 
 
+def sum_b2_lower(n):
+    """SUM/B2 lower bounds deduced from the exact MOD3 and MOD4 sizes.
+
+    Since 2^j = (-1)^j (mod 3), [s = r (mod 3)] is MOD3 with residue
+    r + floor(m/2) of the m literals s_0, not s_1, s_2, not s_3, ... A SUM
+    circuit followed by that circuit computes MOD3 with residue r on n
+    inputs, so C(SUM_n) >= C(MOD3^r_n) - C(MOD3^{r+floor(m/2)}_m). The
+    best r gives 3n - 3m + [n != floor(3m/2) (mod 3)] for n >= 4 (m >= 3).
+    Likewise [s = r (mod 4)] is one AND of literals of s_0 and s_1; with
+    n != 2r (mod 4) this gives floor(5n/2) - 3 - 1 for n >= 5.
+    """
+    best = 0
+    m = m_of(n)
+    if n >= 4:
+        best = max(mod3_b2_size(n, r) - mod3_b2_size(m, (r + m // 2) % 3)
+                   for r in range(3))
+    if n >= 5:
+        best = max(best, 5 * n // 2 - 4)
+    return best
+
+
 def lower_b2(f, n):
     if f == 'sum':
         k = 1 << (m_of(n) - 1)
-        return max(b2l.threshold_lower(n, k), stockmeyer_threshold(n, k))
+        return max(b2l.threshold_lower(n, k), stockmeyer_threshold(n, k),
+                   sum_b2_lower(n))
     if f == 'majority':
         k = n // 2 + 1
         return max(b2l.threshold_lower(n, k), stockmeyer_threshold(n, k))
