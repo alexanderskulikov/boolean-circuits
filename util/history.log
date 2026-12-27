@@ -5293,3 +5293,5 @@
 2026-12-27 17:39:30 threshold4 b2 n=43 155 -> 152  [mt seeded from SORT_43 cone (T=40, seed=95004)]
 2026-12-27 17:42:52 exact3 b2 n=44 156 -> 155  [mt seeded from exact3_46(x,00) (T=40, seed=886495)]
 2026-12-27 17:43:34 threshold4 b2 n=44 160 -> 157  [mt seeded from SORT_44 cone (T=40, seed=222128)]
+2026-12-27 17:47:39 threshold4 b2 n=45 163 -> 160  [mt seeded from SORT_45 cone (T=40, seed=129642)]
+2026-12-27 17:48:20 threshold3 b2 n=46 141 -> 140  [mt seeded from threshold3_47(x,0) (T=40, seed=850609)]
