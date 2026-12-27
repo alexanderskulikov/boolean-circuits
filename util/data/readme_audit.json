@@ -1,6 +1,6 @@
 {
   "stored_sizes_checked": 1356,
-  "bold_functional_checks": 116,
+  "bold_functional_checks": 175,
   "finite_bound_checks": 1165,
   "patterns": [
     {
@@ -697,8 +697,8 @@
   "forecast_evaluation": {
     "target": "continuation of stored upper bounds, not optimal complexity",
     "heldout_predictions": 880,
-    "new_mae": 0.818843257152633,
-    "aicc_mae": 1.037873608492145,
+    "new_mae": 0.7272494555460528,
+    "aicc_mae": 0.921203520899966,
     "sequences_improved": 9,
     "sequences_worse": 6
   },
