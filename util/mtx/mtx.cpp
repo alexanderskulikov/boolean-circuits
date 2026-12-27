@@ -208,6 +208,7 @@ int run( const char* in, const char* out, double T, uint32_t seed )
   Ntk cur = best.clone();
   opt.compress( cur );
   uint32_t step = 0, last = 0;
+  uint32_t slack = getenv( "MTX_SLACK" ) ? atoi( getenv( "MTX_SLACK" ) ) : 2;
   while ( el() < T )
   {
     ++step;
@@ -222,7 +223,7 @@ int run( const char* in, const char* out, double T, uint32_t seed )
       write_txt( best, out );
     }
     // accept: walk with slack
-    if ( nxt.num_gates() <= best.num_gates() + 2 + ( opt.rnd() % 3 ) )
+    if ( nxt.num_gates() <= best.num_gates() + slack + ( opt.rnd() % 3 ) )
       cur = nxt;
     else if ( step - last > 30 && opt.rnd() % 4 == 0 )
       cur = best.clone();
