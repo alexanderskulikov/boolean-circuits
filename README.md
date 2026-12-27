@@ -329,15 +329,14 @@ Notes.
   over B2 for $`n \ge 5`$ and every $`r`$. The proof is also formalized in Lean 4;
   the preprint has not been peer reviewed. All stored B2 circuits for $`r=0`$
   and $`n \ge 5`$ attain this bound.
-* The SUM/B2 lower bound follows from [KCKG26]: since
-  $`2^j \equiv (-1)^j \pmod 3`$, $`[s \equiv r \pmod 3]`$ is
-  $`\mathrm{MOD}_m^{3,r'}`$ of $`s_0, \neg s_1, s_2, \neg s_3, \dots`$ with
-  $`r' = r + \lfloor m/2 \rfloor`$, so
-  $`C(\mathrm{SUM}_n) \ge C(\mathrm{MOD}_n^{3,r}) - C(\mathrm{MOD}_m^{3,r'})`$;
-  take the best $`r`$. This raises the coefficient from 2.5 [St77, Se26]
-  to 3. Similarly, one AND of $`s_0, s_1`$ literals gives MOD4, so
-  $`C(\mathrm{SUM}_n) \ge \lfloor 5n/2 \rfloor - 4`$ for $`n \ge 5`$ [Ko26],
-  which is at least as large for $`n \le 22`$, $`n \ne 21`$.
+* SUM/B2 from MOD3 and MOD4. As $`2^j \equiv (-1)^j \pmod 3`$,
+  $`[s \equiv r \pmod 3] = \mathrm{MOD}_m^{3,r'}(s_0, \neg s_1, s_2, \neg s_3, \dots)`$
+  with $`r' = r + \lfloor m/2 \rfloor`$. Appending this circuit to a SUM
+  circuit gives $`C(\mathrm{SUM}_n) \ge C(\mathrm{MOD}_n^{3,r}) - C(\mathrm{MOD}_m^{3,r'})`$;
+  [KCKG26] with the best $`r`$ gives the table bound (coefficient 3 instead
+  of 2.5 [St77, Se26]). As $`[s \equiv r \pmod 4]`$ is one AND of literals
+  of $`s_0, s_1`$, [Ko26] gives $`\lfloor 5n/2 \rfloor - 4`$ for $`n \ge 5`$;
+  this is at least as large for $`n \le 22`$, $`n \ne 21`$.
 * The last weight-one block of the stored $`\mathrm{SUM}_{63}`$/B2 circuit adds one bit and
   three encoded pairs, and outputs one sum bit, one carry bit and one encoded
   carry pair, in 12 gates (the cost of an MDFA plus a Stockmeyer block). As a
@@ -420,8 +419,8 @@ points are the explicit lower and upper bounds from
 known, the plots use a weaker bound with an explicit constant: for MAJ/B2
 Stockmeyer's $`2n+\min\{k,n-k\}-5`$ as quoted in [Se26]; for MOD3/U2 and
 MOD4/U2 Theorem 3.3 of [Zw91], $`4n-13`$ and $`4n-17`$. For SUM/B2 the lower
-points are the larger of the MOD3 and MOD4 deductions above and, at small
-$`n`$, of the bounds for its top output $`\mathrm{THR}_{2^{m-1}}`$.
+points are the largest of the MOD3 and MOD4 bounds from the notes and, for
+$`n \le 5`$, the bounds for its top output $`\mathrm{THR}_{2^{m-1}}`$.
 For MOD3/B2, and for MOD4/B2 with $`n\ge5`$,
 the lower and upper points coincide at the exact sizes [KCKG26, Ko26],
 including the green stored points; for MOD4/B2 with $`n\le4`$ the lower points
