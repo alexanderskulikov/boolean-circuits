@@ -3,7 +3,7 @@
   "functions": {
     "sum": {
       "b2": {
-        "lower": "$3n-3m+[n\\not\\equiv\\lfloor3m/2\\rfloor \\pmod 3]$ for $n\\ge4$, from MOD3 [KCKG26]; $\\lfloor5n/2\\rfloor-4$ for $n\\ge5$, from MOD4 [Ko26]; earlier $2.5n+\\Omega(\\log n)$ [St77, Se26]",
+        "lower": "$3n-3m+[n\\not\\equiv\\lfloor3m/2\\rfloor \\pmod 3]$ for $n\\ge4$, from MOD3 [KCKG26]",
         "upper": "$4n+\\lfloor n/2\\rfloor-2m-2p-d_{10}$ (MDFA columns, odd columns opened by Stockmeyer [Uniform])",
         "lower_coefficient": 3,
         "upper_coefficient": 4.5

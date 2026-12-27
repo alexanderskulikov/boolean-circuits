@@ -307,22 +307,15 @@ Notes.
   over B2 for $n \ge 5$ and every $r$. The proof is also formalized in Lean 4;
   the preprint has not been peer reviewed. All stored B2 circuits for $r=0$
   and $n \ge 5$ attain this bound.
-* Both theorems bound $\mathrm{SUM}$ over B2 from below. Since
-  $2^j \equiv (-1)^j \pmod 3$, the predicate $[s \equiv r \pmod 3]$ is
-  $\mathrm{MOD}_m^{3,r'}$ of the literals $s_0, \neg s_1, s_2, \neg s_3, \dots$
-  with $r' = r + \lfloor m/2 \rfloor$. Appending such a circuit to a SUM
-  circuit computes $\mathrm{MOD}_n^{3,r}$, so
-  $C(\mathrm{SUM}_n) \ge C(\mathrm{MOD}_n^{3,r}) - C(\mathrm{MOD}_m^{3,r'})$.
-  The best $r$ gives
-  $C(\mathrm{SUM}_n) \ge 3n - 3m + [n \not\equiv \lfloor 3m/2 \rfloor \pmod 3]$
-  for $n \ge 4$ [KCKG26]. This raises the B2 lower coefficient of SUM
-  from 2.5 [St77, Se26] to 3; the appended circuit costs $3m - O(1)$, so
-  the deduction gives $3n - O(\log n)$ rather than $3n - O(1)$. Likewise
-  $[s \equiv r \pmod 4]$ is one AND of literals of $s_0$ and $s_1$; with
-  $n \not\equiv 2r \pmod 4$ this gives
-  $C(\mathrm{SUM}_n) \ge \lfloor 5n/2 \rfloor - 4$ for $n \ge 5$ [Ko26].
-  The MOD3 bound is the larger one for $n = 21$ and every $n \ge 23$.
-  Over U2, $4n-5$ [Lower] remains stronger than both.
+* The SUM/B2 lower bound follows from [KCKG26]: since
+  $2^j \equiv (-1)^j \pmod 3$, $[s \equiv r \pmod 3]$ is
+  $\mathrm{MOD}_m^{3,r'}$ of $s_0, \neg s_1, s_2, \neg s_3, \dots$ with
+  $r' = r + \lfloor m/2 \rfloor$, so
+  $C(\mathrm{SUM}_n) \ge C(\mathrm{MOD}_n^{3,r}) - C(\mathrm{MOD}_m^{3,r'})$;
+  take the best $r$. This raises the coefficient from 2.5 [St77, Se26]
+  to 3. Similarly, one AND of $s_0, s_1$ literals gives MOD4, so
+  $C(\mathrm{SUM}_n) \ge \lfloor 5n/2 \rfloor - 4$ for $n \ge 5$ [Ko26],
+  which is at least as large for $n \le 22$, $n \ne 21$.
 * The last weight-one block of the stored $\mathrm{SUM}_{63}$/B2 circuit adds one bit and
   three encoded pairs, and outputs one sum bit, one carry bit and one encoded
   carry pair, in 12 gates (the cost of an MDFA plus a Stockmeyer block). As a
