@@ -51,9 +51,8 @@ in [Plots](#plots) do not predict exact optimal complexities.
 
 {{BOUNDS}}
 
-These bounds determine the leading coefficient of optimal complexity for
-THR2 in both bases (2), MOD3 in B2 (3), and MOD4 in B2 (2.5).
-In the other rows a gap remains.
+These bounds determine the exact complexity of MOD3 and MOD4 in B2 and the
+leading coefficient for THR2 in both bases (2). In the other rows a gap remains.
 An empirical fit to stored circuits cannot close such a gap or supply a
 lower bound, even if it matches every observed size exactly.
 
@@ -304,6 +303,10 @@ Notes.
   The earlier exact small cases (including 13 gates for $n=6$, $r=1,2$,
   and 15 for $n=7$, $r=2$ [CV26]) preceded the general theorem.
   The theorem does not establish optimality of the stored U2 circuits.
+* [Ko26] proves $C(\mathrm{MOD}_n^{4,r}) = \lfloor 5n/2 \rfloor - 3 - [n \equiv 2r \pmod 4]$
+  over B2 for $n \ge 5$ and every $r$. The proof is also formalized in Lean 4;
+  the preprint has not been peer reviewed. All stored B2 circuits for $r=0$
+  and $n \ge 5$ attain this bound.
 * The last weight-one block of the stored $\mathrm{SUM}_{63}$/B2 circuit adds one bit and
   three encoded pairs, and outputs one sum bit, one carry bit and one encoded
   carry pair, in 12 gates (the cost of an MDFA plus a Stockmeyer block). As a
@@ -316,11 +319,12 @@ Notes.
   and gives no lower bound for $\mathrm{SUM}$ itself.
 * For comparison, known lower bounds for general explicit functions include $3.1n - o(n)$ over b2 [LY22] (before that, $(3 + 1/86)n - o(n)$
   [FGHK16]) and $5n - o(n)$ over u2 [IM02] (before that, $4.5n - o(n)$
-  [LR01]). These functions are not symmetric. The listed bounds give no
-  leading lower coefficient above 3 in B2 or 4 in U2 for a **single-output**
+  [LR01]). These functions are not symmetric. Apart from MOD3 in B2
+  (coefficient 3 [KCKG26]), the listed bounds give no leading lower
+  coefficient above 2.5 in B2 or 4 in U2 for a **single-output**
   symmetric function; multi-output operators SUM and SORT are separate.
 * Exact values are the **bold** entries of [Sizes](#sizes)
-  (SAT-based exact synthesis or matching lower bounds [B2Lower, KCKG26]).
+  (SAT-based exact synthesis or matching lower bounds [B2Lower, Kn15, KCKG26, Ko26]).
   The repeatable numeric and small-instance SAT audit is
   [util/audit_readme.py](util/audit_readme.py); its latest results are in
   [util/data/readme_audit.json](util/data/readme_audit.json).
@@ -335,8 +339,9 @@ References.
 * [IM02] K. Iwama, H. Morizumi. An explicit lower bound of 5n − o(n) for Boolean circuits. *MFCS 2002*, LNCS 2420, 353–364.
 * [KM65] B. M. Kloss, V. A. Malyshev. Complexity bounds for some classes of functions. *Vestnik Moskov. Univ. Ser. 1 Mat. Mekh.* (4):44–51, 1965 (in Russian).
 * [KKY09] A. Kojevnikov, A. S. Kulikov, G. Yaroslavtsev. Finding efficient circuits using SAT-solvers. *SAT 2009*, LNCS 5584, 32–44. [doi:10.1007/978-3-642-02777-2_5](https://doi.org/10.1007/978-3-642-02777-2_5)
-* [KCKG26] A. Kojevnikov, N. Chukhin, A. S. Kulikov, A. Golovnev. Knuth's conjecture on the gate complexity of MOD 3. 2026. [Hexagon preprint](https://hexagonmath.org/2612.06711v1), [Lean release v0.1.0](https://github.com/aristk/knuth-conjecture/releases/tag/v0.1.0), [independent build and axiom audit](https://shoal.club/shoal/p-vs-np/issues/13#issuecomment-127023).
+* [KCKG26] A. Kojevnikov, N. Chukhin, A. S. Kulikov, A. Golovnev. Knuth's conjecture on the gate complexity of MOD 3. Preprint, version 0.1.0, 2026. [doi:10.5281/zenodo.25577356](https://doi.org/10.5281/zenodo.25577356), [hexagon:2612.06711](https://hexagonmath.org/2612.06711v1), [Lean release v0.1.0](https://github.com/aristk/knuth-conjecture/releases/tag/v0.1.0), [independent build and axiom audit](https://shoal.club/shoal/p-vs-np/issues/13#issuecomment-127023).
 * [Kn15] D. E. Knuth. *The Art of Computer Programming, Vol. 4, Fascicle 6: Satisfiability.* Addison-Wesley, 2015.
+* [Ko26] A. Kojevnikov. The exact circuit size of modulo-four predicates. Preprint, version 0.1.0, 2026. [doi:10.5281/zenodo.25651784](https://doi.org/10.5281/zenodo.25651784), [hexagon:2612.08315](https://hexagonmath.org/2612.08315v1). Lean 4 proof: [github.com/aristk/mod4b2](https://github.com/aristk/mod4b2)
 * [KPS22] A. S. Kulikov, D. Pechenev, N. Slezkin. SAT-based circuit local improvement. *MFCS 2022*, LIPIcs 241, 67:1–67:15. [arXiv:2102.12579](https://arxiv.org/abs/2102.12579)
 * [KPS26] A. Krapivin, B. Przybocki, B. Subercaseaux. Near-Optimal Encodings of Cardinality Constraints. 2026. [arXiv:2603.28954](https://arxiv.org/abs/2603.28954), Theorem 6.
 * [LR01] O. Lachish, R. Raz. Explicit lower bound of 4.5n − o(n) for Boolean circuits. *STOC 2001*, 399–408.
@@ -380,11 +385,12 @@ points are the explicit lower and upper bounds from
 [util/known_bounds.py](util/known_bounds.py). Where only $cn-O(1)$ is
 known, the plots use a weaker bound with an explicit constant: for MAJ/B2
 and SUM/B2 (its top output is $\mathrm{THR}_{2^{m-1}}$) Stockmeyer's
-$2n+\min\{k,n-k\}-5$ as quoted in [Se26]; for MOD4/B2 the
-bound $2n-3$ [Sc74]; for MOD3/U2 and MOD4/U2 Theorem 3.3 of [Zw91],
-$4n-13$ and $4n-17$. For MOD3/B2 the lower and upper points coincide at the
-exact size [KCKG26], including the red stored points. Asymptotic upper bounds
-are drawn by their integer recurrences. Every B2 lower bound is drawn for U2 too, and every U2 upper
+$2n+\min\{k,n-k\}-5$ as quoted in [Se26]; for MOD3/U2 and MOD4/U2 Theorem 3.3
+of [Zw91], $4n-13$ and $4n-17$. For MOD3/B2, and for MOD4/B2 with $n\ge5$,
+the lower and upper points coincide at the exact sizes [KCKG26, Ko26],
+including the red stored points; for MOD4/B2 with $n\le4$ the lower points
+use $2n-3$ [Sc74]. Asymptotic upper bounds are drawn by their integer
+recurrences. Every B2 lower bound is drawn for U2 too, and every U2 upper
 bound for B2, whichever is better. Neither an exact fit nor an
 estimated coefficient establishes an exact complexity or its asymptotic
 coefficient. The old AICc fit suggested 3.77 for EXACT3/B2, although a
@@ -440,7 +446,8 @@ complexity for all $n\ge2$ [KCKG26]. The MOD3/U2 and both
 MOD4 formulas are constructive upper bounds over
 the entire corresponding range $n\ge7$ or $n\ge5$: [Uniform] verifies a
 short initial chain in each residue and an insertable cycle, proving the
-extension to every larger $n$. This does not prove optimality.
+extension to every larger $n$. Both B2 formulas are optimal [KCKG26, Ko26];
+for the U2 formulas optimality is open.
 
 The former finite-range pattern MAJ/B2 $\le4.5n-2m-4$ now has a proof
 for every $n\ge2$ from the refined MDFA terminals above, with the stronger
@@ -473,10 +480,11 @@ with the specification.
 ## Sizes
 
 Each cell is `b2 / u2`. **Bold**: proven optimal by exact SAT-based
-synthesis or by a matching proved lower bound [B2Lower, KCKG26].
+synthesis or by a matching proved lower bound [B2Lower, KCKG26, Ko26].
 All MOD3/B2 entries are exact by [KCKG26] (residue 0); the entries for
 n = 5 and n = 6 were already known to be exact by Knuth [Kn15] (answer to
-exercise 480, §7.2.2.2 of Vol. 4B; see also [KPS22]).
+exercise 480, §7.2.2.2 of Vol. 4B; see also [KPS22]). The MOD4/B2 entries
+for n ≥ 5 are exact by [Ko26].
 
 {{TABLE}}
 

@@ -8,8 +8,8 @@ c*n - O(1), an explicit weaker bound with a known constant is used:
   (Se26 table), 2n + min{k, n-k} - 5 with k = floor(n/2) + 1.
 * SUM/B2: its top output is THR_k for k = 2^(m-1), so the same bound applies.
 * MOD3/B2: the exact size proved in KCKG26.
-* MOD4/B2: Schnorr's 2n - 3 (St77's 2.5n - O(1) has no explicit
-  constant in our sources).
+* MOD4/B2: the exact size floor(5n/2) - 3 - [4 | n] for n >= 5 [Ko26]; for
+  smaller n, Schnorr's 2n - 3.
 * MOD3/U2, MOD4/U2: Zwick 1991, Theorem 3.3, C >= 4(n - m) - 1 with
   m = max{k+1, l}; MOD3 is in MN_{2,3} (4n - 13), MOD4 in MN_{3,3} (4n - 17).
 
@@ -52,6 +52,8 @@ def lower_b2(f, n):
     if f == 'mod3':
         return mod3_b2_size(n)
     if f == 'mod4':
+        if n >= 5:
+            return 5 * n // 2 - 3 - int(n % 4 == 0)  # exact [Ko26]
         # Schnorr's exceptions include NOR: MOD4 at n=3.
         return 2 * n - 3 if n >= 4 else n - 1
     if f == 'sort':
