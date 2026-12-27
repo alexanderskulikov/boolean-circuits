@@ -1,6 +1,6 @@
 {
   "stored_sizes_checked": 1356,
-  "bold_functional_checks": 59,
+  "bold_functional_checks": 116,
   "finite_bound_checks": 1165,
   "patterns": [
     {
@@ -669,6 +669,7 @@
       "all_unsat": true
     }
   ],
+  "mod3_b2_witness_checks": 62,
   "uniform_bounds": {
     "proof": "util/uniform_bounds.md",
     "periodic_families_rechecked": [

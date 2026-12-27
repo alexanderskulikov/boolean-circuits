@@ -47,7 +47,9 @@ def plot(f, basis):
     ax.set_xticks(list(range(2, max(NS) + 1, 2)))
     ax.set_xlim(min(NS) - 1, max(NS) + 1)
     ax.grid(alpha=0.3)
-    ax.set_title('%s over %s: best known sizes' % (f, basis.upper()))
+    exact = all(known_bounds.lower(f, basis, n) == size for n, size in pts)
+    ax.set_title('%s over %s: %s' % (f, basis.upper(),
+                                    'exact sizes' if exact else 'best known sizes'))
     path = os.path.join(REPO, f, '%s_%s.png' % (f, basis))
     fig.tight_layout()
     fig.savefig(path, dpi=120)

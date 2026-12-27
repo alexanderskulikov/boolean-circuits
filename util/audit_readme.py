@@ -1,7 +1,8 @@
 """Check README generation, stored sizes, finite bounds and forecasts.
 
-Run with --replay-small-sat to re-run every smaller size for every bold
-record. This checks solver outcomes again; it is not DRAT proof checking.
+Run with --replay-small-sat to re-run every smaller size for entries in
+exact_small.json marked optimal, not the all-n MOD3 theorem. This checks
+solver outcomes again; it is not DRAT proof checking.
 Literature checks and their source levels are recorded in data/bounds.json.
 """
 
@@ -14,6 +15,7 @@ from chain import deser
 from consequences import block_rows
 from exact import SAT, UNSAT, check_rows, synth, symmetric_rows
 from make_readme import render
+from mod3_bounds import mod3_b2_size
 from lower_bounds import sort_lower, sum_lower
 from threshold_lower_bounds import exact_lower, majority_lower, threshold_lower
 from b2_lower_bounds import (exact_lower as b2_exact_lower,
@@ -51,7 +53,8 @@ def main():
     assert (root / 'README.md').read_text() == render(), 'README differs from generator'
     assert '{{' not in render(), 'unexpanded README placeholder'
     report = {'stored_sizes_checked': 0, 'bold_functional_checks': 0,
-              'finite_bound_checks': 0, 'patterns': [], 'small_sat_replays': []}
+              'finite_bound_checks': 0, 'patterns': [], 'small_sat_replays': [],
+              'mod3_b2_witness_checks': 0}
     exact = json.loads((root / 'util/data/exact_small.json').read_text())
     target = root / 'util/data/readme_audit.json'
     if not args.replay_small_sat and target.exists():
@@ -108,15 +111,22 @@ def main():
                 assert best_size(fname, 'b2', n) <= best_size(fname, 'u2', n)
                 report['stored_sizes_checked'] += 1
                 e = exact.get('%s %s %d' % (fname, basis, n))
-                if not e:
+                theorem_exact = fname == 'mod3' and basis == 'b2'
+                if theorem_exact:
+                    # Check the matching stored witness, not the published Lean proof.
+                    assert size == mod3_b2_size(n), (fname, basis, n, size)
+                    report['mod3_b2_witness_checks'] += 1
+                if e:
+                    assert e['lower_bound'] <= size, (fname, basis, n, e)
+                small_exact = bool(e and e.get('optimal'))
+                if small_exact:
+                    assert e['size'] == size == e['lower_bound']
+                if theorem_exact or small_exact:
+                    ok, msg = check(c, fname, n)
+                    assert ok, msg
+                    report['bold_functional_checks'] += 1
+                if not small_exact:
                     continue
-                assert e['lower_bound'] <= size, (fname, basis, n, e)
-                if not e.get('optimal'):
-                    continue
-                assert e['size'] == size == e['lower_bound']
-                ok, msg = check(c, fname, n)
-                assert ok, msg
-                report['bold_functional_checks'] += 1
                 if args.replay_small_sat:
                     rows = symmetric_rows(spec(fname, n), n)
                     statuses = []
