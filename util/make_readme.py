@@ -7,17 +7,13 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from spec import FUNCTIONS, BASES, NS  # noqa: E402
-from mod3_bounds import mod3_b2_size  # noqa: E402
+from optimality import is_optimal  # noqa: E402
 from store import best_path, REPO  # noqa: E402
 
 HEAD = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'README_head.md')).read()
 
 
 def table():
-    exact = {}
-    p = os.path.join(REPO, 'util', 'data', 'exact_small.json')
-    if os.path.exists(p):
-        exact = json.load(open(p))
     out = ['| n | ' + ' | '.join(FUNCTIONS) + ' |', '|---:|' + ':---:|' * len(FUNCTIONS)]
     for n in NS:
         row = []
@@ -28,12 +24,7 @@ def table():
                 if not bp:
                     cells.append('–')
                     continue
-                e = exact.get('%s %s %d' % (f, b, n))
-                optimal = e and e.get('optimal') and e.get('size') == bp[0]
-                # The all-n theorem is separate from the small SAT records.
-                if f == 'mod3' and b == 'b2':
-                    optimal = bp[0] == mod3_b2_size(n)
-                mark = '**' if optimal else ''
+                mark = '**' if is_optimal(f, b, n, bp[0]) else ''
                 cells.append('%s%d%s' % (mark, bp[0], mark))
             row.append(' / '.join(cells))
         out.append('| %d | %s |' % (n, ' | '.join(row)))

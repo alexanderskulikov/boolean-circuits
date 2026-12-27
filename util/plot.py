@@ -1,6 +1,7 @@
 """Plot the best circuit sizes: one PNG per function and basis,
 <function>/<function>_<basis>.png.  x = n, y = size; red points: stored
-sizes; gray points: the explicit lower and upper bounds of known_bounds.py.
+sizes, green if proved optimal (optimality.py); gray points: the explicit
+lower and upper bounds of known_bounds.py.
 Also fits the finite-size forecast model chosen by rolling validation and
 writes util/data/coefficients.json, including the whole outer backtest, for
 make_readme.py.
@@ -23,6 +24,7 @@ from spec import FUNCTIONS, BASES, NS  # noqa: E402
 from store import best_path, REPO  # noqa: E402
 from forecast import estimate  # noqa: E402
 import known_bounds  # noqa: E402
+from optimality import is_optimal  # noqa: E402
 
 
 def label(est):
@@ -41,15 +43,16 @@ def plot(f, basis):
         bp = [(n, bound(f, basis, n)) for n in NS]
         bp = [(n, v) for n, v in bp if v is not None]
         ax.scatter([p[0] for p in bp], [p[1] for p in bp], color='gray', s=14, zorder=1)
-    ax.scatter(x, y, color='red', s=28, zorder=2)
+    proved = np.array([is_optimal(f, basis, n, size) for n, size in pts])
+    ax.scatter(x[~proved], y[~proved], color='red', s=28, zorder=2)
+    ax.scatter(x[proved], y[proved], color='green', s=28, zorder=2)
     ax.set_xlabel('n')
     ax.set_ylabel('circuit size')
     ax.set_xticks(list(range(2, max(NS) + 1, 2)))
     ax.set_xlim(min(NS) - 1, max(NS) + 1)
     ax.grid(alpha=0.3)
-    exact = all(known_bounds.lower(f, basis, n) == size for n, size in pts)
     ax.set_title('%s over %s: %s' % (f, basis.upper(),
-                                    'exact sizes' if exact else 'best known sizes'))
+                                    'exact sizes' if proved.all() else 'best known sizes'))
     path = os.path.join(REPO, f, '%s_%s.png' % (f, basis))
     fig.tight_layout()
     fig.savefig(path, dpi=120)

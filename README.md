@@ -401,7 +401,9 @@ the circuit on all $`2^n`$ inputs and checks the size in the file name.
 
 ## Plots
 
-Red points are the **stored upper bounds**. For every $`n`$, the two gray
+Red and green points are the **stored upper bounds**; green ones are proved
+optimal (by SAT solvers or by a matching lower bound, the **bold** entries
+of [Sizes](#sizes)). For every $`n`$, the two gray
 points are the explicit lower and upper bounds from
 [Known bounds](#known-bounds), computed by
 [util/known_bounds.py](util/known_bounds.py). Where only $`cn-O(1)`$ is
@@ -410,7 +412,7 @@ and SUM/B2 (its top output is $`\mathrm{THR}_{2^{m-1}}`$) Stockmeyer's
 $`2n+\min\{k,n-k\}-5`$ as quoted in [Se26]; for MOD3/U2 and MOD4/U2 Theorem 3.3
 of [Zw91], $`4n-13`$ and $`4n-17`$. For MOD3/B2, and for MOD4/B2 with $`n\ge5`$,
 the lower and upper points coincide at the exact sizes [KCKG26, Ko26],
-including the red stored points; for MOD4/B2 with $`n\le4`$ the lower points
+including the green stored points; for MOD4/B2 with $`n\le4`$ the lower points
 use $`2n-3`$ [Sc74]. Asymptotic upper bounds are drawn by their integer
 recurrences. Every B2 lower bound is drawn for U2 too, and every U2 upper
 bound for B2, whichever is better. Neither an exact fit nor an
@@ -547,7 +549,7 @@ for n ≥ 5 are exact by [Ko26].
 |---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | 2 | **1** / **1** | **1** / **1** | **1** / **1** | **2** / **2** | **2** / **3** | **1** / **1** | – / – | – / – | **1** / **1** | – / – | **3** / **3** |
 | 3 | **4** / **4** | **3** / **5** | **2** / **2** | **6** / **6** | **5** / **7** | **4** / **4** | **2** / **2** | – / – | **4** / **6** | **2** / **2** | **6** / **8** |
-| 4 | **7** / **7** | **7** / 10 | **5** / **7** | **10** / **10** | 9 / 13 | **7** / **7** | **7** / **7** | **3** / **3** | **6** / 9 | **7** / 9 | **8** / 11 |
+| 4 | **7** / **7** | **7** / 10 | **5** / **7** | **10** / **10** | 9 / 13 | **7** / **7** | **7** / **7** | **3** / **3** | **6** / **9** | **7** / 9 | **8** / 11 |
 | 5 | **9** / 10 | **10** / 15 | **9** / 14 | 15 / 18 | 11 / 17 | 10 / 10 | **9** / 10 | 10 / 10 | **9** / 14 | **9** / 14 | 11 / 16 |
 | 6 | 13 / 15 | **12** / 21 | **12** / 20 | 21 / 24 | 16 / 24 | 13 / 13 | 13 / 15 | 13 / 15 | 13 / 17 | **11** / 19 | 13 / 19 |
 | 7 | 16 / 20 | **16** / 26 | **14** / 26 | 27 / 32 | 19 / 28 | 16 / 16 | 17 / 18 | 16 / 20 | 17 / 20 | 16 / 24 | 16 / 24 |

@@ -379,7 +379,9 @@ the circuit on all $2^n$ inputs and checks the size in the file name.
 
 ## Plots
 
-Red points are the **stored upper bounds**. For every $n$, the two gray
+Red and green points are the **stored upper bounds**; green ones are proved
+optimal (by SAT solvers or by a matching lower bound, the **bold** entries
+of [Sizes](#sizes)). For every $n$, the two gray
 points are the explicit lower and upper bounds from
 [Known bounds](#known-bounds), computed by
 [util/known_bounds.py](util/known_bounds.py). Where only $cn-O(1)$ is
@@ -388,7 +390,7 @@ and SUM/B2 (its top output is $\mathrm{THR}_{2^{m-1}}$) Stockmeyer's
 $2n+\min\{k,n-k\}-5$ as quoted in [Se26]; for MOD3/U2 and MOD4/U2 Theorem 3.3
 of [Zw91], $4n-13$ and $4n-17$. For MOD3/B2, and for MOD4/B2 with $n\ge5$,
 the lower and upper points coincide at the exact sizes [KCKG26, Ko26],
-including the red stored points; for MOD4/B2 with $n\le4$ the lower points
+including the green stored points; for MOD4/B2 with $n\le4$ the lower points
 use $2n-3$ [Sc74]. Asymptotic upper bounds are drawn by their integer
 recurrences. Every B2 lower bound is drawn for U2 too, and every U2 upper
 bound for B2, whichever is better. Neither an exact fit nor an
