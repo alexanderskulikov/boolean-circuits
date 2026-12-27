@@ -7,7 +7,8 @@ c*n - O(1), an explicit weaker bound with a known constant is used:
 * MAJ/B2: Stockmeyer's THR_k bound in the weaker of its two quoted forms
   (Se26 table), 2n + min{k, n-k} - 5 with k = floor(n/2) + 1.
 * SUM/B2: its top output is THR_k for k = 2^(m-1), so the same bound applies.
-* MOD3/B2, MOD4/B2: Schnorr's 2n - 3 (St77's 2.5n - O(1) has no explicit
+* MOD3/B2: the exact size proved in KCKG26.
+* MOD4/B2: Schnorr's 2n - 3 (St77's 2.5n - O(1) has no explicit
   constant in our sources).
 * MOD3/U2, MOD4/U2: Zwick 1991, Theorem 3.3, C >= 4(n - m) - 1 with
   m = max{k+1, l}; MOD3 is in MN_{2,3} (4n - 13), MOD4 in MN_{3,3} (4n - 17).
@@ -23,6 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import b2_lower_bounds as b2l  # noqa: E402
 import threshold_lower_bounds as u2l  # noqa: E402
 from mdfa_bounds import leading_ten  # noqa: E402
+from mod3_bounds import mod3_b2_size  # noqa: E402
 from sum_columns import sum_bound  # noqa: E402
 from mdfa_terminals import majority_bound as majority_b2_bound  # noqa: E402
 from uniform_bounds import exact2_b2_bound, exact2_bound  # noqa: E402
@@ -47,9 +49,11 @@ def lower_b2(f, n):
     if f == 'majority':
         k = n // 2 + 1
         return max(b2l.threshold_lower(n, k), stockmeyer_threshold(n, k))
-    if f in ('mod3', 'mod4'):
-        # Schnorr's exceptions include NOR: MOD3 at n=2, MOD4 at n=3.
-        return 2 * n - 3 if n >= int(f[-1]) else n - 1
+    if f == 'mod3':
+        return mod3_b2_size(n)
+    if f == 'mod4':
+        # Schnorr's exceptions include NOR: MOD4 at n=3.
+        return 2 * n - 3 if n >= 4 else n - 1
     if f == 'sort':
         return b2l.sort_lower(n)
     if f.startswith('threshold'):
@@ -129,7 +133,7 @@ def upper_b2(f, n):
     if f == 'majority':
         return majority_b2_bound(n)
     if f == 'mod3':
-        return 3 * n - 5 - int(n % 3 == 0) if n >= 3 else None
+        return mod3_b2_size(n)
     if f == 'mod4':
         return 5 * n // 2 - 3 - int(n % 4 == 0) if n >= 5 else None
     if f == 'sort':
