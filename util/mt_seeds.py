@@ -5,12 +5,16 @@ circuits from other stored circuits and let mtx compress them:
   * restrictions: g_{n+j}(x, consts) for g in {f, the next threshold/exact
     function} and j = 1, 2 (e.g. THR4_{n+1}(x, 1) = THR3_n);
   * SORT cones: [s >= k] is an output of SORT_n, EXACT_k = y_k & ~y_{k+1};
+  * cones of SORT_{n+j}(x, consts) and of SUM_n (compare the binary sum
+    with k); MT_SEEDS_ONLY=<regex> keeps only matching seeds,
+    MT_SEEDS_SHUFFLE=1 shuffles the jobs;
   * cross formulas: EXACT_k = THR_k & ~THR_{k+1}, THR_{k+1} = THR_k & ~EXACT_k.
 Each candidate is checked before the walk; results go through store.save.
 
 Usage: python mt_seeds.py funcs nmin nmax T [jobs]
 """
 import itertools
+import re
 import multiprocessing as mp
 import os
 import random
@@ -75,6 +79,42 @@ def seeds(f, n):
             b = d.compose(sc, d.inputs())[n - k - 1] if k + 1 <= n else 0
             a = d.AND(a, neg(b))
         res.append(('SORT_%d cone' % n, single(d, a, names)))
+    # SORT cones of restricted SORT_{n+j}
+    if k is not None and k <= n:
+        for j in (1, 2):
+            sc2 = best_circuit('sort', 'b2', n + j)
+            if sc2 is None:
+                continue
+            for ones in range(j + 1):
+                consts = [1] * ones + [0] * (j - ones)
+                N = n + j
+                if k + ones > N:
+                    continue
+                d = XAIG(n)
+                o = d.compose(sc2, d.inputs() + consts)
+                a = o[N - (k + ones)]
+                if f in EXK:
+                    b = o[N - (k + ones) - 1] if k + ones + 1 <= N else 0
+                    a = d.AND(a, neg(b))
+                res.append(('SORT_%d(x,%s) cone' % (N, ''.join(map(str, consts))), single(d, a, names)))
+    # SUM cone: compare the binary sum with a constant
+    sm = best_circuit('sum', 'b2', n)
+    if sm is not None and (f in KTH or f in EXK or f == 'majority'):
+        k = KTH.get(f) or EXK.get(f) or n // 2 + 1
+        d = XAIG(n)
+        bits = d.compose(sm, d.inputs())
+
+        def ge(t):
+            if t > n:
+                return 0
+            r = 1
+            for j in range(len(bits)):
+                r = d.AND(bits[j], r) if (t >> j) & 1 else d.OR(bits[j], r)
+            return r
+        a = ge(k)
+        if f in EXK:
+            a = d.AND(a, neg(ge(k + 1)))
+        res.append(('SUM_%d cone' % n, single(d, a, names)))
     # cross formulas
     if f in EXK:
         k = EXK[f]
@@ -120,7 +160,11 @@ def main():
             for name, _ in seeds(f, n):
                 if name.endswith(',10)'):
                     continue
+                if os.environ.get('MT_SEEDS_ONLY') and not re.search(os.environ['MT_SEEDS_ONLY'], name):
+                    continue
                 jobs.append((f, n, name, T))
+    if os.environ.get('MT_SEEDS_SHUFFLE'):
+        random.shuffle(jobs)
     print(len(jobs), 'jobs', flush=True)
     with mp.Pool(J) as p:
         for r in p.imap_unordered(job, jobs):
