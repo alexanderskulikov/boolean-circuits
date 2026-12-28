@@ -34,10 +34,8 @@ FUNCS5 = 'threshold4,exact3,majority,threshold3,exact2'
 PHASES2 = [
     ('restricted SORT / SUM cone seeds', [PY, 'mt_seeds.py', FUNCS5, '8', '63', '30'], 7200,
      {'MT_SEEDS_ONLY': r'SORT_\d+\(x|SUM_', 'MT_SEEDS_SHUFFLE': '1'}),
-    ('seeds THR4/EXACT3/MAJ T=80', [PY, 'mt_seeds.py', 'threshold4,exact3,majority', '8', '63', '80'], 5400,
-     {'MT_SEEDS_ONLY': r'SORT_\d+ cone|\(x,', 'MT_SEEDS_SHUFFLE': '1'}),
-    ('annealing walk', [PY, 'optimize.py', '--jobs', '4', '--eslim', '0', '--abc-T', '0', '--mt', '60', '--bases', 'b2',
-                        '--funcs', 'threshold4,majority,exact3', '--nmin', '10', '--nmax', '63'], 5400, {'MTX_SLACK': '8'}),
+    ('SUM cone seeds T=60', [PY, 'mt_seeds.py', FUNCS5 + ',threshold2', '8', '63', '60'], 7200,
+     {'MT_SEEDS_ONLY': r'SUM_', 'MT_SEEDS_SHUFFLE': '1'}),
     ('eSLIM on large SORT', [PY, 'optimize.py', '--jobs', '4', '--eslim', '600', '--abc-T', '0', '--bases', 'b2',
                              '--funcs', 'sort', '--nmin', '40', '--nmax', '63'], 5400),
 ]
