@@ -15,6 +15,7 @@ from pathlib import Path
 from chain import deser
 from consequences import block_rows
 from exact import SAT, UNSAT, check_rows, synth, symmetric_rows
+from known_bounds import sum_b2_lower
 from make_readme import render
 from mod3_bounds import mod3_b2_size
 from optimality import is_optimal
@@ -153,8 +154,9 @@ def main():
                 assert best_size('exact3', b, n) >= b2_exact_lower(n, 3)
             report['finite_bound_checks'] += 2 + (n >= 3) + (n >= 4)
         assert best_size('sum', 'b2', n) <= mdfa_sum_bound(n)
+        assert best_size('sum', 'b2', n) >= sum_b2_lower(n)
         assert best_size('sum', 'u2', n) >= sum_lower(n)
-        report['finite_bound_checks'] += 1
+        report['finite_bound_checks'] += 2
         assert best_size('majority', 'u2', n) >= majority_lower(n)
         report['finite_bound_checks'] += 1
         assert best_size('majority', 'b2', n) >= b2_threshold_lower(n, n // 2 + 1)

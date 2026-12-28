@@ -1,7 +1,7 @@
 {
   "stored_sizes_checked": 1356,
   "bold_functional_checks": 176,
-  "finite_bound_checks": 1165,
+  "finite_bound_checks": 1227,
   "patterns": [
     {
       "function": "sum",
