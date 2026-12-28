@@ -5344,3 +5344,4 @@
 2026-12-28 02:35:04 threshold4 b2 n=57 205 -> 204  [mt seeded from SORT_57 cone (T=40, seed=417100)]
 2026-12-28 02:42:43 threshold4 b2 n=61 221 -> 219  [mt seeded from SORT_61 cone (T=40, seed=176505)]
 2026-12-28 02:44:09 threshold4 b2 n=62 225 -> 224  [mt seeded from SORT_62 cone (T=40, seed=497605)]
+2026-12-28 02:47:43 threshold4 b2 n=48 174 -> 173  [restriction of threshold4_49(x,0)]
