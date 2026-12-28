@@ -5323,3 +5323,7 @@
 2026-12-27 20:17:01 threshold4 b2 n=34 123 -> 120  [restriction of threshold4_35(x,0)]
 2026-12-27 20:17:08 threshold3 b2 n=27 82 -> 81  [restriction of threshold3_28(x,0)]
 2026-12-27 20:17:08 exact2 b2 n=27 82 -> 81  [restriction of exact2_28(x,0)]
+2026-12-28 00:06:53 sort b2 n=39 221 -> 220  [eslim (T=300, seed=677312)]
+2026-12-28 00:21:53 sort b2 n=33 188 -> 187  [eslim (T=300, seed=189977)]
+2026-12-28 00:36:55 sort b2 n=26 143 -> 142  [eslim (T=300, seed=681431)]
+2026-12-28 00:46:55 sort b2 n=23 120 -> 119  [eslim (T=300, seed=146276)]

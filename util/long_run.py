@@ -19,14 +19,15 @@ LOG = os.environ.get('LONG_RUN_LOG', '/mnt/project-files/mt_run/run.log')
 
 FUNCS_ALL = 'threshold2,threshold3,threshold4,exact2,exact3,majority'
 PHASES = [
-    ('seeds THR4/EXACT3', [PY, 'mt_seeds.py', 'threshold4,exact3', '8', '63', '40']),
-    ('seeds THR3/EXACT2', [PY, 'mt_seeds.py', 'threshold3,exact2', '8', '63', '40']),
-    ('seeds MAJ/THR2', [PY, 'mt_seeds.py', 'majority,threshold2', '8', '63', '40']),
+    ('eSLIM on SORT', [PY, 'optimize.py', '--jobs', '4', '--eslim', '300', '--abc-T', '0', '--bases', 'b2',
+                       '--funcs', 'sort', '--nmin', '16', '--nmax', '39']),
+    ('seeds THR4/EXACT3/MAJ', [PY, 'mt_seeds.py', 'threshold4,exact3,majority', '8', '63', '40']),
     ('cascade', [PY, 'restrict_cascade.py', FUNCS_ALL]),
     ('cross THR3/EXACT2', [PY, 'mt_cross.py', 'threshold3,exact2', '10', '63', '120']),
     ('mt walk', [PY, 'optimize.py', '--jobs', '4', '--eslim', '0', '--abc-T', '0', '--mt', '60', '--bases', 'b2',
                  '--funcs', 'sort,majority,threshold4,exact3,threshold3,exact2', '--nmin', '10', '--nmax', '63']),
     ('cascade', [PY, 'restrict_cascade.py', FUNCS_ALL]),
+    ('restriction seeds of any circuit', [PY, 'mt_seeds2.py', FUNCS_ALL, '8', '63', '30', '3'], 5400),
 ]
 
 
@@ -66,14 +67,16 @@ def main():
         st = {'deadline': time.time() + a.hours * 3600, 'phase': 0}
         json.dump(st, open(STATE, 'w'))
     while time.time() < st['deadline']:
-        name, cmd = PHASES[st['phase'] % len(PHASES)]
+        ph = PHASES[st['phase'] % len(PHASES)]
+        name, cmd = ph[0], ph[1]
         left = st['deadline'] - time.time()
+        limit = min(left, ph[2]) if len(ph) > 2 else left
         log('phase %d (%s) start, %.1f h left' % (st['phase'], name, left / 3600))
         try:
-            p = subprocess.run(cmd, cwd=UTIL, timeout=left, stdout=open(LOG + '.phase', 'w'), stderr=subprocess.STDOUT)
+            p = subprocess.run(cmd, cwd=UTIL, timeout=limit, stdout=open(LOG + '.phase', 'w'), stderr=subprocess.STDOUT)
             log('phase %d (%s) done rc=%s' % (st['phase'], name, p.returncode))
         except subprocess.TimeoutExpired:
-            log('phase %d (%s) stopped at deadline' % (st['phase'], name))
+            log('phase %d (%s) stopped at its time limit' % (st['phase'], name))
         commit_push(a.branch, 'Long run: %s (phase %d)' % (name, st['phase']))
         st['phase'] += 1
         json.dump(st, open(STATE, 'w'))
