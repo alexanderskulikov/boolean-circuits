@@ -32,7 +32,7 @@ PHASES = [
 FUNCS5 = 'threshold4,exact3,majority,threshold3,exact2'
 # second plan (Dec 28): new seed families, longer walks, annealing, eSLIM on large SORT
 PHASES2 = [
-    ('restricted SORT / SUM cone seeds', [PY, 'mt_seeds.py', FUNCS5, '8', '63', '30'], 10800,
+    ('restricted SORT / SUM cone seeds', [PY, 'mt_seeds.py', FUNCS5, '8', '63', '30'], 7200,
      {'MT_SEEDS_ONLY': r'SORT_\d+\(x|SUM_', 'MT_SEEDS_SHUFFLE': '1'}),
     ('seeds THR4/EXACT3/MAJ T=80', [PY, 'mt_seeds.py', 'threshold4,exact3,majority', '8', '63', '80'], 5400,
      {'MT_SEEDS_ONLY': r'SORT_\d+ cone|\(x,', 'MT_SEEDS_SHUFFLE': '1'}),
