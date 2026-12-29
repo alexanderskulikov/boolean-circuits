@@ -52,7 +52,8 @@ def sort_lit(d, sc, n, k):
     return outs[n - k]
 
 
-def seeds(f, n):
+def seeds(f, n, only=None, do_check=True):
+    """Candidates as (name, circuit); only=name keeps one, do_check=False skips the check."""
     names = best_circuit(f, BASIS, n).output_names
     res = []
     # restrictions of f and of the next function in the family
@@ -147,13 +148,14 @@ def seeds(f, n):
         a = d.compose(best_circuit(A, BASIS, n), d.inputs())[0]
         b = d.compose(best_circuit(B, BASIS, n), d.inputs())[0]
         res.append(('%s&~%s' % (A, B), single(d, d.AND(a, neg(b)), names)))
-    return [(name, c) for name, c in res if check(c, f, n)[0]]
+    res = [(name, c) for name, c in res if only is None or name == only]
+    return [(name, c) for name, c in res if not do_check or check(c, f, n)[0]]
 
 
 def job(a):
     f, n, name, T = a
     try:
-        cands = dict(seeds(f, n))
+        cands = dict(seeds(f, n, only=name))
     except Exception as e:  # noqa: BLE001
         return f, n, name, None, None, False, repr(e)
     if name not in cands:
@@ -162,7 +164,7 @@ def job(a):
     seed = random.randint(1, 10 ** 6)
     before = best_size(f, BASIS, n)
     r = tools.mockturtle(c, BASIS, T=T, seed=seed)
-    ok = r is not None and save(r, f, BASIS, n, 'mt seeded from %s (T=%d, seed=%d)' + (' [AIG]' if BASIS == 'u2' else '') % (name, T, seed), verbose=False)
+    ok = r is not None and save(r, f, BASIS, n, ('mt seeded from %s (T=%d, seed=%d)' + (' [AIG]' if BASIS == 'u2' else '')) % (name, T, seed), verbose=False)
     return f, n, name, before, (c.size(), r.size() if r else None), ok, ''
 
 
@@ -173,7 +175,7 @@ def main():
     jobs = []
     for n in range(n0, n1 + 1):
         for f in funcs:
-            for name, _ in seeds(f, n):
+            for name, _ in seeds(f, n, do_check=False):
                 if name.endswith(',10)'):
                     continue
                 if os.environ.get('MT_SEEDS_ONLY') and not re.search(os.environ['MT_SEEDS_ONLY'], name):
