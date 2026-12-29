@@ -42,8 +42,8 @@ PHASES2 = [
 # third plan (Dec 29): more SUM-cone variants (restricted SUM_{n+j}, equality tests for EXACT)
 FUNCS6 = FUNCS5 + ',threshold2'
 PHASES3 = [
-    ('restricted SUM / SUM eq cone seeds', [PY, 'mt_seeds.py', FUNCS6, '8', '63', '30'], 10800,
-     {'MT_SEEDS_ONLY': r'SUM_\d+\(x|eq cone', 'MT_SEEDS_SHUFFLE': '1'}),
+    ('SUM / restricted SORT cone seeds', [PY, 'mt_seeds.py', FUNCS6, '8', '63', '30'], 7200,
+     {'MT_SEEDS_ONLY': r'SUM_\d+ cone|SORT_\d+\(x', 'MT_SEEDS_SHUFFLE': '1'}),
     ('SUM cone seeds T=120', [PY, 'mt_seeds.py', FUNCS6, '8', '63', '120'], 7200,
      {'MT_SEEDS_ONLY': r'SUM_\d+ cone', 'MT_SEEDS_SHUFFLE': '1'}),
     ('restricted SORT cone seeds', [PY, 'mt_seeds.py', FUNCS5, '8', '63', '30'], 7200,
