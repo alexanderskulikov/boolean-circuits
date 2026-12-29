@@ -97,24 +97,39 @@ def seeds(f, n):
                     b = o[N - (k + ones) - 1] if k + ones + 1 <= N else 0
                     a = d.AND(a, neg(b))
                 res.append(('SORT_%d(x,%s) cone' % (N, ''.join(map(str, consts))), single(d, a, names)))
-    # SUM cone: compare the binary sum with a constant
-    sm = best_circuit('sum', 'b2', n)
-    if sm is not None and (f in KTH or f in EXK or f == 'majority'):
+    # SUM cones: compare the binary sum of SUM_N(x, consts) with a constant
+    if f in KTH or f in EXK or f == 'majority':
         k = KTH.get(f) or EXK.get(f) or n // 2 + 1
-        d = XAIG(n)
-        bits = d.compose(sm, d.inputs())
+        for j in (0, 1, 2):
+            sm = best_circuit('sum', 'b2', n + j)
+            if sm is None:
+                continue
+            for ones in range(j + 1):
+                consts = [1] * ones + [0] * (j - ones)
+                N, t0 = n + j, k + ones
+                d = XAIG(n)
+                bits = d.compose(sm, d.inputs() + consts)
 
-        def ge(t):
-            if t > n:
-                return 0
-            r = 1
-            for j in range(len(bits)):
-                r = d.AND(bits[j], r) if (t >> j) & 1 else d.OR(bits[j], r)
-            return r
-        a = ge(k)
-        if f in EXK:
-            a = d.AND(a, neg(ge(k + 1)))
-        res.append(('SUM_%d cone' % n, single(d, a, names)))
+                def ge(t):
+                    if t > N:
+                        return 0
+                    r = 1
+                    for i in range(len(bits)):
+                        r = d.AND(bits[i], r) if (t >> i) & 1 else d.OR(bits[i], r)
+                    return r
+                tag = 'SUM_%d cone' % n if j == 0 else 'SUM_%d(x,%s) cone' % (N, ''.join(map(str, consts)))
+                a = ge(t0)
+                if f in EXK:
+                    a = d.AND(a, neg(ge(t0 + 1)))
+                res.append((tag, single(d, a, names)))
+                if f in EXK:
+                    # equality test: every bit of the sum matches t0
+                    d = XAIG(n)
+                    bits = d.compose(sm, d.inputs() + consts)
+                    e = 1
+                    for i in range(len(bits)):
+                        e = d.AND(e, bits[i] if (t0 >> i) & 1 else neg(bits[i]))
+                    res.append((tag.replace('cone', 'eq cone'), single(d, e, names)))
     # cross formulas
     if f in EXK:
         k = EXK[f]

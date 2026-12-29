@@ -39,6 +39,18 @@ PHASES2 = [
     ('eSLIM on large SORT', [PY, 'optimize.py', '--jobs', '4', '--eslim', '600', '--abc-T', '0', '--bases', 'b2',
                              '--funcs', 'sort', '--nmin', '40', '--nmax', '63'], 5400),
 ]
+# third plan (Dec 29): more SUM-cone variants (restricted SUM_{n+j}, equality tests for EXACT)
+FUNCS6 = FUNCS5 + ',threshold2'
+PHASES3 = [
+    ('restricted SUM / SUM eq cone seeds', [PY, 'mt_seeds.py', FUNCS6, '8', '63', '30'], 10800,
+     {'MT_SEEDS_ONLY': r'SUM_\d+\(x|eq cone', 'MT_SEEDS_SHUFFLE': '1'}),
+    ('SUM cone seeds T=120', [PY, 'mt_seeds.py', FUNCS6, '8', '63', '120'], 7200,
+     {'MT_SEEDS_ONLY': r'SUM_\d+ cone', 'MT_SEEDS_SHUFFLE': '1'}),
+    ('restricted SORT cone seeds', [PY, 'mt_seeds.py', FUNCS5, '8', '63', '30'], 7200,
+     {'MT_SEEDS_ONLY': r'SORT_\d+\(x', 'MT_SEEDS_SHUFFLE': '1'}),
+]
+if os.environ.get('LONG_RUN_PLAN') == '3':
+    PHASES = PHASES3
 if os.environ.get('LONG_RUN_PLAN') == '2':
     PHASES = PHASES2
 
