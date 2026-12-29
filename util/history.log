@@ -5353,3 +5353,5 @@
 2026-12-28 19:07:25 exact3 b2 n=48 172 -> 171  [mt seeded from SUM_48 cone (T=30, seed=114782)]
 2026-12-28 19:33:32 threshold4 b2 n=18 60 -> 59  [mt seeded from SUM_18 cone (T=30, seed=732512)]
 2026-12-28 19:35:07 exact3 b2 n=16 51 -> 50  [mt seeded from SUM_16 cone (T=30, seed=321141)]
+2026-12-28 23:38:45 threshold4 b2 n=49 175 -> 174  [mt seeded from SUM_49 cone (T=60, seed=728860)]
+2026-12-29 00:29:08 threshold4 b2 n=22 75 -> 74  [mt seeded from SUM_22 cone (T=60, seed=446640)]
