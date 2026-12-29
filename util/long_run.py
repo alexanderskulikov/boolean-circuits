@@ -44,8 +44,8 @@ FUNCS6 = FUNCS5 + ',threshold2'
 PHASES3 = [
     ('SUM / restricted SORT cone seeds', [PY, 'mt_seeds.py', FUNCS6, '8', '63', '30'], 7200,
      {'MT_SEEDS_ONLY': r'SUM_\d+ cone|SORT_\d+\(x', 'MT_SEEDS_SHUFFLE': '1'}),
-    ('SUM cone seeds T=120', [PY, 'mt_seeds.py', FUNCS6, '8', '63', '120'], 7200,
-     {'MT_SEEDS_ONLY': r'SUM_\d+ cone', 'MT_SEEDS_SHUFFLE': '1'}),
+    ('U2 SUM / SORT cone seeds', [PY, 'mt_seeds.py', 'majority,threshold4,exact3,threshold3,exact2', '8', '63', '60'],
+     7200, {'MT_SEEDS_ONLY': r'SUM_\d+ cone|SORT_\d+ cone|SORT_\d+\(x', 'MT_SEEDS_SHUFFLE': '1', 'MT_BASIS': 'u2'}),
     ('restricted SORT cone seeds', [PY, 'mt_seeds.py', FUNCS5, '8', '63', '30'], 7200,
      {'MT_SEEDS_ONLY': r'SORT_\d+\(x', 'MT_SEEDS_SHUFFLE': '1'}),
 ]

@@ -28,6 +28,7 @@ from verify import check  # noqa: E402
 
 KTH = {'threshold2': 2, 'threshold3': 3, 'threshold4': 4}
 EXK = {'exact2': 2, 'exact3': 3}
+BASIS = os.environ.get('MT_BASIS', 'b2')
 THR_NAME = {1: None, 2: 'threshold2', 3: 'threshold3', 4: 'threshold4'}
 EX_NAME = {2: 'exact2', 3: 'exact3'}
 
@@ -52,7 +53,7 @@ def sort_lit(d, sc, n, k):
 
 
 def seeds(f, n):
-    names = best_circuit(f, 'b2', n).output_names
+    names = best_circuit(f, BASIS, n).output_names
     res = []
     # restrictions of f and of the next function in the family
     srcs = [f]
@@ -62,7 +63,7 @@ def seeds(f, n):
         srcs.append(EX_NAME[EXK[f] + 1])
     for g in srcs:
         for j in (1, 2):
-            c = best_circuit(g, 'b2', n + j)
+            c = best_circuit(g, BASIS, n + j)
             if c is None:
                 continue
             for consts in itertools.product((0, 1), repeat=j):
@@ -70,7 +71,7 @@ def seeds(f, n):
                 if len(d.outputs) == 1:
                     res.append(('%s_%d(x,%s)' % (g, n + j, ''.join(map(str, consts))), single(d, d.outputs[0], names)))
     # SORT cone
-    sc = best_circuit('sort', 'b2', n)
+    sc = best_circuit('sort', BASIS, n)
     k = KTH.get(f) or EXK.get(f) or (n // 2 + 1 if f == 'majority' else None)
     if sc is not None and k is not None and k <= n:
         d = XAIG(n)
@@ -82,7 +83,7 @@ def seeds(f, n):
     # SORT cones of restricted SORT_{n+j}
     if k is not None and k <= n:
         for j in (1, 2):
-            sc2 = best_circuit('sort', 'b2', n + j)
+            sc2 = best_circuit('sort', BASIS, n + j)
             if sc2 is None:
                 continue
             for ones in range(j + 1):
@@ -101,7 +102,7 @@ def seeds(f, n):
     if f in KTH or f in EXK or f == 'majority':
         k = KTH.get(f) or EXK.get(f) or n // 2 + 1
         for j in (0, 1, 2):
-            sm = best_circuit('sum', 'b2', n + j)
+            sm = best_circuit('sum', BASIS, n + j)
             if sm is None:
                 continue
             for ones in range(j + 1):
@@ -136,15 +137,15 @@ def seeds(f, n):
         A, B = THR_NAME[k], THR_NAME.get(k + 1)
         if A and B:
             d = XAIG(n)
-            a = d.compose(best_circuit(A, 'b2', n), d.inputs())[0]
-            b = d.compose(best_circuit(B, 'b2', n), d.inputs())[0]
+            a = d.compose(best_circuit(A, BASIS, n), d.inputs())[0]
+            b = d.compose(best_circuit(B, BASIS, n), d.inputs())[0]
             res.append(('%s&~%s' % (A, B), single(d, d.AND(a, neg(b)), names)))
     if f in KTH and EX_NAME.get(KTH[f] - 1):
         k = KTH[f]
         A, B = THR_NAME[k - 1], EX_NAME[k - 1]
         d = XAIG(n)
-        a = d.compose(best_circuit(A, 'b2', n), d.inputs())[0]
-        b = d.compose(best_circuit(B, 'b2', n), d.inputs())[0]
+        a = d.compose(best_circuit(A, BASIS, n), d.inputs())[0]
+        b = d.compose(best_circuit(B, BASIS, n), d.inputs())[0]
         res.append(('%s&~%s' % (A, B), single(d, d.AND(a, neg(b)), names)))
     return [(name, c) for name, c in res if check(c, f, n)[0]]
 
@@ -159,9 +160,9 @@ def job(a):
         return f, n, name, None, None, False, 'n/a'
     c = cands[name]
     seed = random.randint(1, 10 ** 6)
-    before = best_size(f, 'b2', n)
-    r = tools.mockturtle(c, 'b2', T=T, seed=seed)
-    ok = r is not None and save(r, f, 'b2', n, 'mt seeded from %s (T=%d, seed=%d)' % (name, T, seed), verbose=False)
+    before = best_size(f, BASIS, n)
+    r = tools.mockturtle(c, BASIS, T=T, seed=seed)
+    ok = r is not None and save(r, f, BASIS, n, 'mt seeded from %s (T=%d, seed=%d)' + (' [AIG]' if BASIS == 'u2' else '') % (name, T, seed), verbose=False)
     return f, n, name, before, (c.size(), r.size() if r else None), ok, ''
 
 
