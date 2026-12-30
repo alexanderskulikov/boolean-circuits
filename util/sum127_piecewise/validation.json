@@ -1,0 +1,46 @@
+[
+  {
+    "file": "sum_b2_n127_size543.bench",
+    "sha256": "5be8a85d13d68a7d6b0d6e897cac7f3004dfbffa4f0032d0184c0e33dbe5578b",
+    "inputs": 127,
+    "outputs_lsb_first": [
+      "s0",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "binary_gates": 543,
+    "xor_gates": 411,
+    "and_type_gates": 132,
+    "u2_compatible": false,
+    "binary_depth": 127,
+    "free_inversions": true,
+    "exact_bdd_passed": true,
+    "abc_size_and_depth_passed": true
+  },
+  {
+    "file": "sum_u2_n127_size840.bench",
+    "sha256": "ac4d68d16d1fc50b4437e01030d445fa4e8e6e5c9384416a3d47247c11c4c5d0",
+    "inputs": 127,
+    "outputs_lsb_first": [
+      "s0",
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+    ],
+    "binary_gates": 840,
+    "xor_gates": 0,
+    "and_type_gates": 840,
+    "u2_compatible": true,
+    "binary_depth": 34,
+    "free_inversions": true,
+    "exact_bdd_passed": true,
+    "abc_size_and_depth_passed": true
+  }
+]
