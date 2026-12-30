@@ -317,14 +317,17 @@ Notes.
   this is at least as large for $n \le 22$, $n \ne 21$.
 * The last weight-one block of the stored $\mathrm{SUM}_{63}$/B2 circuit adds one bit and
   three encoded pairs, and outputs one sum bit, one carry bit and one encoded
-  carry pair, in 12 gates (the cost of an MDFA plus a Stockmeyer block). As a
-  relation, where any outputs with the right total are allowed, 12 is optimal:
-  no B2 circuit with at most 11 gates satisfies it [WC26]. This rests on 1,983
-  SAT instances whose proofs were checked when they were produced. Most proofs
-  were not kept; 13 retained size-11 proofs (10 kept from the original runs,
-  3 from later replays) were checked again, and the package includes their
-  verification records and one size-zero proof. The work is not peer reviewed
-  and gives no lower bound for $\mathrm{SUM}$ itself.
+  carry pair, in 12 gates (the cost of an MDFA plus a Stockmeyer block).
+  These 12 gates are optimal even for the relation that allows any outputs
+  with the right total [WC26]. The package reconstructs all 1,983 SAT instances
+  and documents the proof checks, including rechecks of 13 retained 11-gate
+  proofs. The authors have since published DRAT proofs for
+  [all 284 cases with 0–10 gates](https://github.com/kazooie64/circuit-lower-bounds/releases/tag/p2-proofs-0-10).
+  The [first release for 11 gates](https://github.com/kazooie64/circuit-lower-bounds/releases/tag/p2-proofs-11-part1)
+  covers 327 of the 1,699 cases, with more in [later releases](https://github.com/kazooie64/circuit-lower-bounds/releases).
+  The original checks for 873 of the 11-gate cases
+  used LRAT streams that were not saved. The work is not peer reviewed and
+  gives no lower bound for $\mathrm{SUM}$ itself.
 * For comparison, known lower bounds for general explicit functions include $3.1n - o(n)$ over b2 [LY22] (before that, $(3 + 1/86)n - o(n)$
   [FGHK16]) and $5n - o(n)$ over u2 [IM02] (before that, $4.5n - o(n)$
   [LR01]). These functions are not symmetric. Apart from MOD3 in B2
