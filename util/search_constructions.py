@@ -85,6 +85,9 @@ class Constructors:
             c.outputs = bits[:n.bit_length()]
         elif fname == 'sort':
             c.outputs = ge_decoder(c, bits, range(n, 0, -1), n)
+        elif fname == 'aox':
+            # AND and OR are thresholds n and 1. Parity is the low count bit.
+            c.outputs = ge_decoder(c, bits, [n, 1], n) + [bits[0]]
         elif threshold is not None:
             c.outputs = ge_decoder(c, bits, [threshold], n)
         elif fname.startswith('exact'):
