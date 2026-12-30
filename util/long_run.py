@@ -42,12 +42,12 @@ PHASES2 = [
 # third plan (Dec 29): more SUM-cone variants (restricted SUM_{n+j}, equality tests for EXACT)
 FUNCS6 = FUNCS5 + ',threshold2'
 PHASES3 = [
-    ('SUM / restricted SORT cone seeds', [PY, 'mt_seeds.py', FUNCS6, '8', '63', '30'], 7200,
-     {'MT_SEEDS_ONLY': r'SUM_\d+ cone|SORT_\d+\(x', 'MT_SEEDS_SHUFFLE': '1'}),
+    ('U2 MAJ/THR4/EXACT3 cone seeds T=120', [PY, 'mt_seeds.py', 'majority,threshold4,exact3', '8', '63', '120'],
+     7200, {'MT_SEEDS_ONLY': r'SUM_\d+ cone|SORT_\d+ cone|SORT_\d+\(x', 'MT_SEEDS_SHUFFLE': '1', 'MT_BASIS': 'u2'}),
     ('U2 SUM / SORT cone seeds', [PY, 'mt_seeds.py', 'majority,threshold4,exact3,threshold3,exact2', '8', '63', '60'],
      7200, {'MT_SEEDS_ONLY': r'SUM_\d+ cone|SORT_\d+ cone|SORT_\d+\(x', 'MT_SEEDS_SHUFFLE': '1', 'MT_BASIS': 'u2'}),
-    ('restricted SORT cone seeds', [PY, 'mt_seeds.py', FUNCS5, '8', '63', '30'], 7200,
-     {'MT_SEEDS_ONLY': r'SORT_\d+\(x', 'MT_SEEDS_SHUFFLE': '1'}),
+    ('SUM / restricted SORT cone seeds', [PY, 'mt_seeds.py', FUNCS6, '8', '63', '30'], 7200,
+     {'MT_SEEDS_ONLY': r'SUM_\d+ cone|SORT_\d+\(x', 'MT_SEEDS_SHUFFLE': '1'}),
 ]
 if os.environ.get('LONG_RUN_PLAN') == '3':
     PHASES = PHASES3

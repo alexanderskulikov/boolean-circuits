@@ -5356,3 +5356,4 @@
 2026-12-28 23:38:45 threshold4 b2 n=49 175 -> 174  [mt seeded from SUM_49 cone (T=60, seed=728860)]
 2026-12-29 00:29:08 threshold4 b2 n=22 75 -> 74  [mt seeded from SUM_22 cone (T=60, seed=446640)]
 2026-12-29 03:57:07 exact3 b2 n=18 59 -> 57  [mt seeded from SUM_18 cone (T=30, seed=915698)]
+2026-12-29 23:47:45 majority u2 n=12 49 -> 48  [mt seeded from SORT_14(x,11) cone (T=60, seed=425265) [AIG]]
