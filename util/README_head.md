@@ -532,6 +532,9 @@ CaDiCaL are external).
 * `thr4_carries.py`: $s = c_0 + 2S$, where $c_0$ is the parity and $S$ is the
   number of carries of a chain of full adders, so
   $\mathrm{THR}_4(x) = \mathrm{THR}_2(\text{carries})$ (about 3.5n in B2).
+* `pr19_constructions.py`: deterministic encoded-carry constructions for
+  EXACT3/B2, THR4/B2 and MAJ/B2, with exact BDD checks and 12 new EXACT3
+  records. See [the proofs and analysis](util/pr19_constructions.md).
 * `sumtree.py`: SUM_n as a compressor tree built from the best known SUM_k
   blocks (k ≤ 16), chosen by a dynamic program over column heights; the other
   functions as SUM_n followed by an exactly synthesized function of the count
