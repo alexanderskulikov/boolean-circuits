@@ -377,15 +377,26 @@ def make_report(run, state):
             counts[e['kind']] += 1
             if e['kind'] == 'improvement':
                 own.append(e)
-            if e['kind'] == 'job-error':
+            if e['kind'] in ('job-error', 'controller-error', 'cleanup-blocked'):
                 errors.append(e)
+    own_targets = {(e['function'], e['basis'], e['n']) for e in own}
+    # The first circuit for a target has no previous size to compare with.
+    own_saved = sum(e['before'] - e['after'] for e in own if e['before'] is not None)
+    methods = Counter(e['method'].split('-')[0] for e in own)
     atomic_json(run / 'progress.json', {'state': state, 'event_counts': dict(counts),
                 'own_improvements': own, 'all_changes_since_start': improvements,
+                'own_targets': len(own_targets), 'own_gates_saved': own_saved,
+                'improvements_by_method': dict(methods),
                 'recent_errors': errors[-10:]})
     lines = ['# Circuit search', '', 'Updated: ' + now(), '',
              'State: **%s**. Deadline: %s.' % (state['status'], state['until']), '',
              'Completed jobs: %d. New verified records found by this search: %d.' % (
                  state['completed'], len(own)), '',
+             'This search improved %d distinct circuits and saved %d gates.' % (
+                 len(own_targets), own_saved), '',
+             'Finished: %s.' % state.get('finished', 'still running'), '',
+             'Controller errors: %d. Worker errors: %d.' % (
+                 counts['controller-error'], counts['job-error']), '',
              'The following comparison includes changes made by concurrent searches.', '',
              '| Function / basis / n | At start | Now | Saved gates |',
              '|---|---:|---:|---:|']
@@ -393,7 +404,7 @@ def make_report(run, state):
         lines.append('| %s | %d | %d | %d |' % (
             x['target'], x['before'], x['size'], x['before'] - x['size']))
     if errors:
-        lines += ['', 'Worker errors: %d; details are in events.jsonl.' % len(errors)]
+        lines += ['', 'Errors and cleanup issues: %d; details are in events.jsonl.' % len(errors)]
     (run / 'REPORT.md').write_text('\n'.join(lines) + '\n')
 
 
@@ -408,26 +419,29 @@ def alive(pid):
 
 
 def kill_group(proc):
+    """Stop a live job group; return False if the OS refuses cleanup.
+
+    poll() reaps exited children. Their process groups can already be gone,
+    and signalling such a group on macOS can return EPERM instead of ESRCH.
+    An exited child must never make the entire search fail.
+    """
+    if proc.poll() is not None:
+        return True
     try:
-        os.killpg(proc.pid, signal.SIGTERM)
-    except ProcessLookupError:
-        return
-    # Reap after a short grace period, then kill the entire group, including
-    # SAT solvers started by tools whose nominal timeout did not return.
-    try:
-        proc.wait(timeout=1)
-    except subprocess.TimeoutExpired:
-        pass
-    try:
+        # Signal the entire group at once, before reaping its leader, so that
+        # solvers cannot outlive the job through a SIGTERM/reparenting race.
         os.killpg(proc.pid, signal.SIGKILL)
     except ProcessLookupError:
         pass
     except PermissionError:
-        # macOS can reject a second signal to a group containing only
-        # reparented zombies after SIGTERM has already terminated its leader.
-        if proc.poll() is None:
-            raise
-    proc.wait()
+        # The child can have exited between poll and killpg. Otherwise retain
+        # the job in the controller's active set and retry without adding load.
+        return proc.poll() is not None
+    try:
+        proc.wait(timeout=3)
+    except subprocess.TimeoutExpired:
+        return False
+    return True
 
 
 def memory_by_group():
@@ -477,6 +491,7 @@ def run_controller(args):
     last_report = 0
     last_memory_check = 0
     memory = {}
+    cleanup_warned = set()
     next_job = max((int(p.stem.split('_')[1]) for p in (run / 'logs').glob('job_*.log')),
                    default=-1) + 1
     event(run, kind='controller-start', config=config)
@@ -500,8 +515,12 @@ def run_controller(args):
                 timed_out = code is None
                 if over_memory:
                     event(run, kind='memory-limit', task=task, rss_kib=memory[pid])
-                # Also dispose of orphaned solvers after an unexpected exit.
-                kill_group(proc)
+                # Keep the worker slot occupied until cleanup succeeds.
+                if not kill_group(proc):
+                    if pid not in cleanup_warned:
+                        event(run, kind='cleanup-blocked', job_pid=pid, task=task)
+                        cleanup_warned.add(pid)
+                    continue
                 out.close()
                 shutil.rmtree(run / 'scratch' / str(pid), ignore_errors=True)
                 state['completed'] += 1
@@ -541,13 +560,19 @@ def run_controller(args):
         event(run, kind='controller-error', error=traceback.format_exc())
         raise
     finally:
+        unclean = []
         for proc, task, started, out in running.values():
-            kill_group(proc)
+            cleaned = kill_group(proc)
             out.close()
-            shutil.rmtree(run / 'scratch' / str(proc.pid), ignore_errors=True)
+            if cleaned:
+                shutil.rmtree(run / 'scratch' / str(proc.pid), ignore_errors=True)
+            else:
+                unclean.append({'pid': proc.pid, 'task': task})
+                event(run, kind='cleanup-blocked', job_pid=proc.pid, task=task)
         if state['status'] != 'error':
-            state['status'] = 'deadline-reached' if time.time() >= deadline else 'stopped'
-        state['active'] = []
+            state['status'] = ('cleanup-blocked' if unclean else
+                               'deadline-reached' if time.time() >= deadline else 'stopped')
+        state['active'] = unclean
         state['finished'] = now()
         atomic_json(run / 'state.json', state)
         event(run, kind='controller-stop', status=state['status'])

@@ -11,6 +11,7 @@ Rows that are not listed are don't cares.
 """
 
 import itertools
+from contextvars import ContextVar
 import os
 import sys
 import threading
@@ -21,6 +22,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from xaig import XAIG  # noqa: E402
 
 SAT, UNSAT, UNKNOWN = 'sat', 'unsat', 'unknown'
+
+# Opt-in per worker. Existing synthesis calls retain their original encoding.
+SELECTION_ONEHOT = ContextVar('circuit_synthesis_selection_onehot', default=False)
 
 
 CADICAL = os.environ.get('CADICAL', os.path.expanduser('~/github/cadical/build/cadical'))
@@ -78,8 +82,35 @@ class _Vars:
         return self.n
 
 
-def synth(n_in, m, rows, size, basis='b2', timeout=60, solver='ext'):
-    """Returns (status, circuit or None)."""
+def _at_most_one(clauses, variables, literals):
+    """Linear-size sequential AMO, with fresh variables from the shared pool."""
+    if len(literals)<2:
+        return
+    previous=variables.new()
+    clauses.append([-literals[0],previous])
+    for literal in literals[1:-1]:
+        current=variables.new()
+        clauses.extend(([-literal,current],[-previous,current],[-literal,-previous]))
+        previous=current
+    clauses.append([-literals[-1],-previous])
+
+
+def synth(n_in, m, rows, size, basis='b2', timeout=60, solver='ext',
+          first_gate_pair=None, ordered_outputs=(), first_gate_tt=None,
+          selection_onehot=None):
+    """Returns (status, circuit or None).
+
+    Optional symmetry restrictions are caller-supplied. A restricted UNSAT
+    result only covers those restrictions unless their completeness has
+    been established for the particular relation.
+
+    selection_onehot optionally normalizes fanin/output selectors to exactly
+    one choice, using sequential cardinality constraints. Every actual
+    circuit of the requested size still has a representation. The default
+    is the per-worker SELECTION_ONEHOT context (False unless opted in).
+    """
+    if selection_onehot is None:
+        selection_onehot=SELECTION_ONEHOT.get()
     V = _Vars()
     clauses = []
     R = len(rows)
@@ -103,12 +134,23 @@ def synth(n_in, m, rows, size, basis='b2', timeout=60, solver='ext'):
         clauses.append([-f01, f10, -f11])
         if basis == 'u2':
             clauses.append([-f01, -f10, f11])  # no XOR
+    if first_gate_tt is not None:
+        assert size>0 and len(first_gate_tt)==4 and first_gate_tt[0]=='0'
+        assert set(first_gate_tt)<={'0','1'}
+        for p in (1,2,3):
+            clauses.append([f[n_in,p] if first_gate_tt[p]=='1' else -f[n_in,p]])
     sel = {}
     for i in range(n_in, N):
         pairs = list(itertools.combinations(range(i), 2))
         for (j, k) in pairs:
             sel[i, j, k] = V.new()
         clauses.append([sel[i, j, k] for (j, k) in pairs])
+        if selection_onehot:
+            _at_most_one(clauses,V,[sel[i,j,k] for j,k in pairs])
+    if first_gate_pair is not None:
+        j,k=sorted(first_gate_pair)
+        assert size>0 and 0<=j<k<n_in
+        clauses.append([sel[n_in,j,k]])
 
     def lit_eq(node, r, v):
         """Literal 'value of node on row r == v'; True/False for inputs."""
@@ -163,6 +205,13 @@ def synth(n_in, m, rows, size, basis='b2', timeout=60, solver='ext'):
         for i in range(N):
             out[h, i] = V.new()
         clauses.append([out[h, i] for i in range(N)])
+        if selection_onehot:
+            _at_most_one(clauses,V,[out[h,i] for i in range(N)])
+    for a,b in ordered_outputs:
+        assert 0<=a<b<m
+        for i in range(N):
+            for j in range(i):
+                clauses.append([-out[a,i],-out[b,j]])
     relation = any(isinstance(o, (set, frozenset)) for _, o in rows)
     if relation:
         y = {}

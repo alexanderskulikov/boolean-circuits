@@ -1,0 +1,377 @@
+{
+  "n": 127,
+  "basis": "u2",
+  "fallback_edge_count": 81,
+  "saved_edges": [
+    {
+      "source": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "target": [
+        0,
+        1,
+        2,
+        9
+      ],
+      "fallback_size": 17,
+      "saved_size": 17
+    },
+    {
+      "source": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "target": [
+        0,
+        2,
+        9,
+        1
+      ],
+      "fallback_size": 17,
+      "saved_size": 17
+    },
+    {
+      "source": [
+        0,
+        1,
+        2,
+        9
+      ],
+      "target": [
+        0,
+        2,
+        9,
+        1
+      ],
+      "fallback_size": 18,
+      "saved_size": 11
+    },
+    {
+      "source": [
+        0,
+        2,
+        9,
+        1
+      ],
+      "target": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "fallback_size": 16,
+      "saved_size": 8
+    }
+  ],
+  "source_results": [
+    {
+      "encoding": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "preparation_size": 2,
+      "terminal_size": 5,
+      "best_charged_size": 1026
+    },
+    {
+      "encoding": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "preparation_size": 0,
+      "terminal_size": 7,
+      "best_charged_size": 840
+    },
+    {
+      "encoding": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "preparation_size": 3,
+      "terminal_size": 6,
+      "best_charged_size": 1152
+    },
+    {
+      "encoding": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "preparation_size": 3,
+      "terminal_size": 5,
+      "best_charged_size": 1058
+    },
+    {
+      "encoding": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "preparation_size": 2,
+      "terminal_size": 5,
+      "best_charged_size": 995
+    },
+    {
+      "encoding": [
+        0,
+        1,
+        2,
+        9
+      ],
+      "preparation_size": 3,
+      "terminal_size": 4,
+      "best_charged_size": 840
+    },
+    {
+      "encoding": [
+        0,
+        1,
+        9,
+        2
+      ],
+      "preparation_size": 2,
+      "terminal_size": 5,
+      "best_charged_size": 964
+    },
+    {
+      "encoding": [
+        0,
+        2,
+        2,
+        1
+      ],
+      "preparation_size": 3,
+      "terminal_size": 6,
+      "best_charged_size": 1183
+    },
+    {
+      "encoding": [
+        0,
+        2,
+        9,
+        1
+      ],
+      "preparation_size": 3,
+      "terminal_size": 4,
+      "best_charged_size": 840
+    }
+  ],
+  "minimum_charged_size": 840,
+  "initial_encoding": [
+    0,
+    1,
+    1,
+    2
+  ],
+  "successor_encodings": [
+    [
+      0,
+      1,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      1,
+      2
+    ],
+    [
+      0,
+      0,
+      1,
+      2
+    ]
+  ],
+  "components": [
+    {
+      "kind": "preparation",
+      "encoding": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "count": 63,
+      "unit_size": 0
+    },
+    {
+      "kind": "macro",
+      "source": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "target": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "count": 31,
+      "unit_size": 14
+    },
+    {
+      "kind": "terminal",
+      "encoding": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "count": 1,
+      "unit_size": 7
+    },
+    {
+      "kind": "macro",
+      "source": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "target": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "count": 15,
+      "unit_size": 14
+    },
+    {
+      "kind": "terminal",
+      "encoding": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "count": 1,
+      "unit_size": 7
+    },
+    {
+      "kind": "macro",
+      "source": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "target": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "count": 7,
+      "unit_size": 14
+    },
+    {
+      "kind": "terminal",
+      "encoding": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "count": 1,
+      "unit_size": 7
+    },
+    {
+      "kind": "macro",
+      "source": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "target": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "count": 3,
+      "unit_size": 14
+    },
+    {
+      "kind": "terminal",
+      "encoding": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "count": 1,
+      "unit_size": 7
+    },
+    {
+      "kind": "macro",
+      "source": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "target": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "count": 1,
+      "unit_size": 16
+    },
+    {
+      "kind": "terminal",
+      "encoding": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "count": 1,
+      "unit_size": 7
+    },
+    {
+      "kind": "terminal",
+      "encoding": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "count": 1,
+      "unit_size": 5
+    }
+  ],
+  "checks": "All preparation, edge and terminal witnesses checked on every valid local input.",
+  "scope": "Finite homogeneous-column encoding library only; component costs before any cross-component simplification. No unrestricted lower bound or global optimality claim."
+}

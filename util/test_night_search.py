@@ -11,9 +11,10 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
 
 from exact import check_rows
-from night_search import REPO, ZONE, kill_group
+from night_search import REPO, ZONE, event, kill_group, make_report
 from search_constructions import Constructors, identify_outputs, restrict_inputs
 from search_cuts import random_cut, replace
 from spec import FUNCTIONS, is_trivial
@@ -101,6 +102,40 @@ class ConstructionTests(unittest.TestCase):
 
 
 class LifecycleTests(unittest.TestCase):
+    def test_report_counts_new_and_improved_targets(self):
+        with tempfile.TemporaryDirectory() as directory, patch('night_search.snapshot', return_value={}):
+            run = Path(directory)
+            (run / 'baseline.json').write_text('{}')
+            for before, after in ((None, 8), (8, 6)):
+                event(run, kind='improvement', function='sum', basis='b2', n=3,
+                      before=before, after=after, method='cuts-test')
+            event(run, kind='cleanup-blocked', job_pid=1234)
+            make_report(run, {'status': 'stopped', 'until': 'now', 'completed': 2})
+            progress = json.loads((run / 'progress.json').read_text())
+            self.assertEqual(progress['own_targets'], 1)
+            self.assertEqual(progress['own_gates_saved'], 2)
+            self.assertEqual(progress['improvements_by_method'], {'cuts': 2})
+            self.assertEqual(progress['recent_errors'][0]['kind'], 'cleanup-blocked')
+
+    def test_completed_job_is_not_signalled(self):
+        proc = Mock(pid=1234)
+        proc.poll.return_value = 0
+        with patch('night_search.os.killpg', side_effect=PermissionError) as send:
+            self.assertTrue(kill_group(proc))
+        send.assert_not_called()
+
+    def test_exit_race_during_cleanup(self):
+        proc = Mock(pid=1234)
+        proc.poll.side_effect = [None, 0]
+        with patch('night_search.os.killpg', side_effect=PermissionError):
+            self.assertTrue(kill_group(proc))
+
+    def test_permission_failure_keeps_live_job_pending(self):
+        proc = Mock(pid=1234)
+        proc.poll.return_value = None
+        with patch('night_search.os.killpg', side_effect=PermissionError):
+            self.assertFalse(kill_group(proc))
+
     def test_kills_descendants(self):
         code = ('import subprocess,sys,time; '
                 'p=subprocess.Popen([sys.executable,"-c","import time; time.sleep(60)"]); '
@@ -108,10 +143,10 @@ class LifecycleTests(unittest.TestCase):
         proc = subprocess.Popen([sys.executable, '-c', code], start_new_session=True,
                                 stdout=subprocess.PIPE, text=True)
         self.assertTrue(proc.stdout.readline().strip().isdigit())
-        kill_group(proc)
+        self.assertTrue(kill_group(proc))
         # A living descendant would keep the inherited stdout pipe open.
-        self.assertEqual(proc.stdout.read(), '')
-        proc.stdout.close()
+        remaining, _ = proc.communicate(timeout=3)
+        self.assertEqual(remaining, '')
         self.assertIsNotNone(proc.returncode)
 
     def test_detached_deadline(self):

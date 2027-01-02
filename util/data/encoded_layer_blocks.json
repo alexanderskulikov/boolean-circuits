@@ -1,0 +1,458 @@
+{
+  "description": "Verified U2 pair-token transitions. These give coefficient 7 with known bridges; 16-gate bridges remain conditional targets, not achieved bounds.",
+  "proof": "util/encoded_adders.md",
+  "preparations": [
+    {
+      "encoding": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "size": 0,
+      "circuit": {
+        "n": 2,
+        "nodes": [],
+        "outputs": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "encoding": [
+        0,
+        1,
+        2,
+        9
+      ],
+      "size": 3,
+      "circuit": {
+        "n": 2,
+        "nodes": [
+          [
+            "AND",
+            3,
+            5
+          ],
+          [
+            "AND",
+            2,
+            4
+          ],
+          [
+            "AND",
+            7,
+            9
+          ]
+        ],
+        "outputs": [
+          10,
+          8
+        ]
+      }
+    },
+    {
+      "encoding": [
+        0,
+        2,
+        9,
+        1
+      ],
+      "size": 3,
+      "circuit": {
+        "n": 2,
+        "nodes": [
+          [
+            "AND",
+            3,
+            5
+          ],
+          [
+            "AND",
+            2,
+            4
+          ],
+          [
+            "AND",
+            7,
+            9
+          ]
+        ],
+        "outputs": [
+          7,
+          10
+        ]
+      }
+    }
+  ],
+  "macros": [
+    {
+      "source": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "target": [
+        0,
+        1,
+        2,
+        9
+      ],
+      "size": 17,
+      "circuit": {
+        "n": 5,
+        "nodes": [
+          [
+            "AND",
+            9,
+            11
+          ],
+          [
+            "AND",
+            8,
+            10
+          ],
+          [
+            "AND",
+            13,
+            15
+          ],
+          [
+            "AND",
+            3,
+            5
+          ],
+          [
+            "AND",
+            2,
+            4
+          ],
+          [
+            "AND",
+            19,
+            21
+          ],
+          [
+            "AND",
+            7,
+            23
+          ],
+          [
+            "AND",
+            6,
+            22
+          ],
+          [
+            "AND",
+            25,
+            27
+          ],
+          [
+            "AND",
+            17,
+            29
+          ],
+          [
+            "AND",
+            16,
+            28
+          ],
+          [
+            "AND",
+            31,
+            33
+          ],
+          [
+            "AND",
+            15,
+            33
+          ],
+          [
+            "AND",
+            21,
+            27
+          ],
+          [
+            "AND",
+            36,
+            38
+          ],
+          [
+            "AND",
+            37,
+            39
+          ],
+          [
+            "AND",
+            41,
+            43
+          ]
+        ],
+        "outputs": [
+          34,
+          44,
+          42
+        ]
+      }
+    },
+    {
+      "source": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "target": [
+        0,
+        2,
+        9,
+        1
+      ],
+      "size": 17,
+      "circuit": {
+        "n": 5,
+        "nodes": [
+          [
+            "AND",
+            9,
+            11
+          ],
+          [
+            "AND",
+            8,
+            10
+          ],
+          [
+            "AND",
+            13,
+            15
+          ],
+          [
+            "AND",
+            2,
+            4
+          ],
+          [
+            "AND",
+            3,
+            5
+          ],
+          [
+            "AND",
+            19,
+            21
+          ],
+          [
+            "AND",
+            6,
+            23
+          ],
+          [
+            "AND",
+            7,
+            22
+          ],
+          [
+            "AND",
+            25,
+            27
+          ],
+          [
+            "AND",
+            16,
+            28
+          ],
+          [
+            "AND",
+            13,
+            31
+          ],
+          [
+            "AND",
+            17,
+            29
+          ],
+          [
+            "AND",
+            31,
+            35
+          ],
+          [
+            "AND",
+            21,
+            27
+          ],
+          [
+            "AND",
+            33,
+            39
+          ],
+          [
+            "AND",
+            32,
+            38
+          ],
+          [
+            "AND",
+            41,
+            43
+          ]
+        ],
+        "outputs": [
+          37,
+          41,
+          44
+        ]
+      }
+    },
+    {
+      "source": [
+        0,
+        1,
+        2,
+        9
+      ],
+      "target": [
+        0,
+        2,
+        9,
+        1
+      ],
+      "size": 11,
+      "circuit": {
+        "n": 5,
+        "nodes": [
+          [
+            "AND",
+            2,
+            8
+          ],
+          [
+            "AND",
+            3,
+            9
+          ],
+          [
+            "AND",
+            13,
+            15
+          ],
+          [
+            "AND",
+            5,
+            17
+          ],
+          [
+            "AND",
+            4,
+            16
+          ],
+          [
+            "AND",
+            7,
+            21
+          ],
+          [
+            "AND",
+            11,
+            13
+          ],
+          [
+            "AND",
+            19,
+            21
+          ],
+          [
+            "AND",
+            23,
+            25
+          ],
+          [
+            "AND",
+            22,
+            24
+          ],
+          [
+            "AND",
+            29,
+            31
+          ]
+        ],
+        "outputs": [
+          26,
+          31,
+          32
+        ]
+      }
+    },
+    {
+      "source": [
+        0,
+        2,
+        9,
+        1
+      ],
+      "target": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "size": 8,
+      "circuit": {
+        "n": 5,
+        "nodes": [
+          [
+            "AND",
+            3,
+            10
+          ],
+          [
+            "AND",
+            2,
+            11
+          ],
+          [
+            "AND",
+            13,
+            15
+          ],
+          [
+            "AND",
+            7,
+            17
+          ],
+          [
+            "AND",
+            6,
+            16
+          ],
+          [
+            "AND",
+            4,
+            21
+          ],
+          [
+            "AND",
+            8,
+            13
+          ],
+          [
+            "AND",
+            19,
+            21
+          ]
+        ],
+        "outputs": [
+          27,
+          24,
+          22
+        ]
+      }
+    }
+  ],
+  "all_valid_source_codes_verified": true,
+  "literature_novelty_established": false
+}
