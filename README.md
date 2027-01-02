@@ -496,7 +496,7 @@ Several sequences have exact descriptions **on the observed range**:
 | MOD3 / B2 | $`3n-5-[3\mid n]`$ | $`2\le n\le63`$ |
 | MOD3 / U2 | $`(11n-26+[n\text{ odd}])/2`$ | $`7\le n\le63`$ |
 | MOD4 / B2 | $`\lfloor5n/2\rfloor-3-[4\mid n]`$ | $`5\le n\le63`$ |
-| MOD4 / U2 | $`5n-8-[n\text{ odd}]`$ | $`7\le n\le63`$ |
+| MOD4 / U2 | $`5n-8-[n\text{ odd}]`$ | $`9\le n\le63`$ (one gate less at $`n=7,8`$) |
 | AOX / B2 | $`\lfloor5n/2\rfloor-2+[n\text{ odd}]`$ | $`2\le n\le63`$ |
 | AOX / U2 | $`4n-5+[n\text{ odd}]`$ | $`2\le n\le63`$ |
 
@@ -505,7 +505,8 @@ hold for every $`n\ge2`$. The SUM formula is a constructive upper bound for ever
 prove that coefficient 7 is optimal. The MOD3/B2 formula is the proved exact
 complexity for all $`n\ge2`$ [KCKG26]. The MOD3/U2 and both
 MOD4 formulas are constructive upper bounds over
-the entire corresponding range $`n\ge7`$ or $`n\ge5`$: [Uniform] verifies a
+the entire corresponding range $`n\ge7`$ or $`n\ge5`$ (for MOD4/U2 the stored
+circuits for $`n=7,8`$ are one gate smaller, with 25 and 31 gates): [Uniform] verifies a
 short initial chain in each residue and an insertable cycle, proving the
 extension to every larger $`n`$. Both B2 formulas are optimal [KCKG26, Ko26];
 for the U2 formulas optimality is open.

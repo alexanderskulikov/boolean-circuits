@@ -1,6 +1,6 @@
 {
   "stored_sizes_checked": 1356,
-  "bold_functional_checks": 176,
+  "bold_functional_checks": 185,
   "finite_bound_checks": 1227,
   "patterns": [
     {
@@ -47,7 +47,7 @@
       "function": "mod4",
       "basis": "u2",
       "range": [
-        7,
+        9,
         63
       ],
       "formula": "5n-8-[n odd]",
@@ -697,10 +697,10 @@
   "forecast_evaluation": {
     "target": "continuation of stored upper bounds, not optimal complexity",
     "heldout_predictions": 880,
-    "new_mae": 0.7272494555460528,
-    "aicc_mae": 0.921203520899966,
-    "sequences_improved": 9,
-    "sequences_worse": 6
+    "new_mae": 0.5851544413320626,
+    "aicc_mae": 0.778827539216393,
+    "sequences_improved": 12,
+    "sequences_worse": 3
   },
   "small_sat_scope": "Solver outcome replay, not independently checked proof certificates."
 }
